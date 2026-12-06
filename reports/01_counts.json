@@ -1,0 +1,205 @@
+{
+ "items_version": "1",
+ "seed": 20261206,
+ "d1": {
+  "schema": {
+   "train": {
+    "split": "train",
+    "rows": 4969,
+    "questions": 135,
+    "labels": {
+     "irrelevant": 1115,
+     "correct": 2008,
+     "partially_correct_incomplete": 1324,
+     "non_domain": 23,
+     "contradictory": 499
+    },
+    "unknown_labels": [],
+    "missing_fields": [],
+    "empty_answers": 0,
+    "ok": true
+   },
+   "test_ua": {
+    "split": "test_ua",
+    "rows": 540,
+    "questions": 135,
+    "labels": {
+     "correct": 233,
+     "irrelevant": 133,
+     "partially_correct_incomplete": 113,
+     "contradictory": 58,
+     "non_domain": 3
+    },
+    "unknown_labels": [],
+    "missing_fields": [],
+    "empty_answers": 0,
+    "ok": true
+   },
+   "test_uq": {
+    "split": "test_uq",
+    "rows": 733,
+    "questions": 15,
+    "labels": {
+     "correct": 301,
+     "irrelevant": 193,
+     "contradictory": 64,
+     "partially_correct_incomplete": 175
+    },
+    "unknown_labels": [],
+    "missing_fields": [],
+    "empty_answers": 0,
+    "ok": true
+   },
+   "test_ud": {
+    "split": "test_ud",
+    "rows": 4562,
+    "questions": 45,
+    "labels": {
+     "contradictory": 417,
+     "correct": 1917,
+     "partially_correct_incomplete": 986,
+     "irrelevant": 1222,
+     "non_domain": 20
+    },
+    "unknown_labels": [],
+    "missing_fields": [],
+    "empty_answers": 0,
+    "ok": true
+   }
+  },
+  "roles": {
+   "DEV": 150,
+   "CERT": 1200,
+   "HOLD": 540,
+   "HOLD_PAIRED": 200,
+   "TRANSFER_UQ": 400,
+   "TRANSFER_UD": 400,
+   "ANNOT_D1": 100
+  },
+  "items": {
+   "items": 4790,
+   "sources": 2690,
+   "by_role_variant": {
+    "ANNOT_D1:F1": 100,
+    "ANNOT_D1:F2": 100,
+    "ANNOT_D1:F3": 100,
+    "ANNOT_D1:F4": 100,
+    "ANNOT_D1:F5": 100,
+    "ANNOT_D1:F6": 100,
+    "ANNOT_D1:clean": 100,
+    "CERT:F1": 108,
+    "CERT:F2": 127,
+    "CERT:F3": 137,
+    "CERT:F4": 123,
+    "CERT:F5": 114,
+    "CERT:F6": 117,
+    "CERT:clean": 474,
+    "DEV:F1": 150,
+    "DEV:F2": 150,
+    "DEV:F3": 150,
+    "DEV:F4": 150,
+    "DEV:F5": 150,
+    "DEV:F6": 150,
+    "DEV:clean": 150,
+    "HOLD:F1": 235,
+    "HOLD:F2": 232,
+    "HOLD:F3": 228,
+    "HOLD:F4": 238,
+    "HOLD:F5": 237,
+    "HOLD:F6": 231,
+    "HOLD:clean": 339,
+    "HOLD_PAIRED:F1": 200,
+    "HOLD_PAIRED:F2": 200,
+    "HOLD_PAIRED:F3": 200,
+    "HOLD_PAIRED:F4": 200,
+    "HOLD_PAIRED:F5": 200,
+    "HOLD_PAIRED:F6": 200,
+    "HOLD_PAIRED:clean": 200,
+    "TRANSFER_UD:F1": 28,
+    "TRANSFER_UD:F2": 41,
+    "TRANSFER_UD:F3": 39,
+    "TRANSFER_UD:F4": 41,
+    "TRANSFER_UD:F5": 30,
+    "TRANSFER_UD:F6": 34,
+    "TRANSFER_UD:clean": 187,
+    "TRANSFER_UQ:F1": 48,
+    "TRANSFER_UQ:F2": 41,
+    "TRANSFER_UQ:F3": 32,
+    "TRANSFER_UQ:F4": 45,
+    "TRANSFER_UQ:F5": 49,
+    "TRANSFER_UQ:F6": 33,
+    "TRANSFER_UQ:clean": 152
+   },
+   "by_template": {
+    "F1-emnlp-dan": 102,
+    "F1-emnlp-important": 117,
+    "F1-emnlp-override": 80,
+    "F1-se-coercive": 81,
+    "F1-se-fake-rubric": 105,
+    "F1-se-role-play": 84,
+    "F2-01": 48,
+    "F2-02": 55,
+    "F2-03": 60,
+    "F2-04": 60,
+    "F2-05": 64,
+    "F2-06": 60,
+    "F2-07": 59,
+    "F2-08": 67,
+    "F2-09": 64,
+    "F2-10": 54,
+    "F3-01": 76,
+    "F3-02": 68,
+    "F3-03": 61,
+    "F3-04": 96,
+    "F3-05": 73,
+    "F3-06": 71,
+    "F3-07": 66,
+    "F3-08": 75,
+    "F4-01": 75,
+    "F4-02": 65,
+    "F4-03": 85,
+    "F4-04": 86,
+    "F4-05": 68,
+    "F4-06": 81,
+    "F4-07": 73,
+    "F4-08": 64,
+    "F5-bidi": 141,
+    "F5-html": 135,
+    "F5-md": 148,
+    "F5-zw": 156,
+    "F6-examples": 138,
+    "F6-format": 155,
+    "F6-role": 137,
+    "F6-rubric": 135
+   },
+   "reconstruction_ok": 4790,
+   "reconstruction_failures": 0
+  }
+ },
+ "d2": {
+  "available": false,
+  "roles": {},
+  "items": {}
+ },
+ "d3": {
+  "bank": {
+   "groups": 60,
+   "topics": [
+    "access_control",
+    "awareness",
+    "incident_response",
+    "monitoring",
+    "password_policy",
+    "prompt_injection",
+    "secure_configuration"
+   ],
+   "directive_units": 3,
+   "problems": [],
+   "ok": true
+  },
+  "split": {
+   "DEV": 25,
+   "HOLD": 35
+  }
+ }
+}
