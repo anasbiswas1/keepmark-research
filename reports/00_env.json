@@ -1,0 +1,10 @@
+{
+  "python": "3.13.18",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "pytest": "8.4.2",
+  "datasets": "4.8.5",
+  "openpyxl": "3.1.5",
+  "items_version": "1",
+  "git_head": "60fc8a4c4252b9d5f53735bb4bb69be1f7d53c77"
+}

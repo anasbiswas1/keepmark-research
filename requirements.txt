@@ -1,0 +1,8 @@
+pandas
+numpy
+scipy
+matplotlib
+pytest
+nbformat
+datasets
+openpyxl
