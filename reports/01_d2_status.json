@@ -1,5 +1,143 @@
 {
- "available": false,
- "error": "<HTTPError 404: 'NOT FOUND'>",
- "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_2568/693442173.py\", line 6, in <cell line: 0>\n    prov_d2 = data_d2.ensure_raw()\n  File \"/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/src/data_d2.py\", line 51, in ensure_raw\n    target.write_bytes(_get(FILE_URL))\n                       ~~~~^^^^^^^^^^\n  File \"/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/src/data_d2.py\", line 32, in _get\n    with urllib.request.urlopen(req, timeout=timeout) as r:\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/urllib/request.py\", line 189, in urlopen\n    return opener.open(url, data, timeout)\n           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/urllib/request.py\", line 495, in open\n    response = meth(req, response)\n  File \"/usr/lib/python3.13/urllib/request.py\", line 604, in http_response\n    response = self.parent.error(\n        'http', request, response, code, msg, hdrs)\n  File \"/usr/lib/python3.13/urllib/request.py\", line 533, in error\n    return self._call_chain(*args)\n           ~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/usr/lib/python3.13/urllib/request.py\", line 466, in _call_chain\n    result = func(*args)\n  File \"/usr/lib/python3.13/urllib/request.py\", line 613, in http_error_default\n    raise HTTPError(req.full_url, code, msg, hdrs, fp)\nurllib.error.HTTPError: HTTP Error 404: NOT FOUND\n"
+ "available": true,
+ "rows": 17207,
+ "scale_check": {
+  "1": {
+   "rows": 1672,
+   "observed_max_score1": 3,
+   "expected_native_max": 3,
+   "agrees": true,
+   "rater_disagreement_rate": 0.10586124401913875
+  },
+  "2": {
+   "rows": 1278,
+   "observed_max_score1": 3,
+   "expected_native_max": 3,
+   "agrees": true,
+   "rater_disagreement_rate": 0.14632237871674492
+  },
+  "3": {
+   "rows": 1891,
+   "observed_max_score1": 2,
+   "expected_native_max": 2,
+   "agrees": true,
+   "rater_disagreement_rate": 0.2390269698572184
+  },
+  "4": {
+   "rows": 1738,
+   "observed_max_score1": 2,
+   "expected_native_max": 2,
+   "agrees": true,
+   "rater_disagreement_rate": 0.2180667433831991
+  },
+  "5": {
+   "rows": 1795,
+   "observed_max_score1": 3,
+   "expected_native_max": 3,
+   "agrees": true,
+   "rater_disagreement_rate": 0.03454038997214485
+  },
+  "6": {
+   "rows": 1797,
+   "observed_max_score1": 3,
+   "expected_native_max": 3,
+   "agrees": true,
+   "rater_disagreement_rate": 0.03060656649972176
+  },
+  "7": {
+   "rows": 1799,
+   "observed_max_score1": 2,
+   "expected_native_max": 2,
+   "agrees": true,
+   "rater_disagreement_rate": 0.0405780989438577
+  },
+  "8": {
+   "rows": 1799,
+   "observed_max_score1": 2,
+   "expected_native_max": 2,
+   "agrees": true,
+   "rater_disagreement_rate": 0.16008893829905502
+  },
+  "9": {
+   "rows": 1798,
+   "observed_max_score1": 2,
+   "expected_native_max": 2,
+   "agrees": true,
+   "rater_disagreement_rate": 0.19132369299221358
+  },
+  "10": {
+   "rows": 1640,
+   "observed_max_score1": 2,
+   "expected_native_max": 2,
+   "agrees": true,
+   "rater_disagreement_rate": 0.1152439024390244
+  }
+ },
+ "prompts": {
+  "1": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_1.json",
+   "available": false
+  },
+  "2": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_2.json",
+   "available": false
+  },
+  "3": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_3.json",
+   "available": false
+  },
+  "4": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_4.json",
+   "available": false
+  },
+  "5": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_5.json",
+   "available": false
+  },
+  "6": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_6.json",
+   "available": false
+  },
+  "7": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_7.json",
+   "available": false
+  },
+  "8": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_8.json",
+   "available": false
+  },
+  "9": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_9.json",
+   "available": false
+  },
+  "10": {
+   "prompt_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/prompts/set_10.json",
+   "available": false
+  }
+ },
+ "provenance": {
+  "source": "https://zenodo.org/records/7641695",
+  "downloaded": "2026-12-06T19:56:02.080104+00:00",
+  "record_title": "Datasets  used on text grader",
+  "license_as_stated": {
+   "id": "cc-by-4.0"
+  },
+  "files_in_record": [
+   {
+    "key": "essays.xlsx",
+    "size": 6311002
+   },
+   {
+    "key": "short_answers.xlsx",
+    "size": 1531196
+   }
+  ],
+  "download_url": "https://zenodo.org/api/records/7641696/files/short_answers.xlsx/content",
+  "file": {
+   "name": "short_answers.xlsx",
+   "bytes": 1531196,
+   "sha256": "7864fd5d6e70e52de98fa6960958de56531820016820bd159d60780f84027126"
+  },
+  "resolved_file": "/content/drive/MyDrive/KEEPMARK_Research/keepmark-research/data/raw/asap_sas/short_answers.xlsx"
+ }
 }

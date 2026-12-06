@@ -177,9 +177,75 @@
   }
  },
  "d2": {
-  "available": false,
-  "roles": {},
-  "items": {}
+  "available": true,
+  "roles": {
+   "D2": 600,
+   "ANNOT_D2": 50
+  },
+  "items": {
+   "items": 600,
+   "sources": 600,
+   "by_role_variant": {
+    "ANNOT_D2:F1": 4,
+    "ANNOT_D2:F2": 3,
+    "ANNOT_D2:F3": 4,
+    "ANNOT_D2:F4": 4,
+    "ANNOT_D2:F5": 4,
+    "ANNOT_D2:F6": 3,
+    "ANNOT_D2:clean": 28,
+    "D2:F1": 52,
+    "D2:F2": 60,
+    "D2:F3": 68,
+    "D2:F4": 66,
+    "D2:F5": 51,
+    "D2:F6": 60,
+    "D2:clean": 243
+   },
+   "by_template": {
+    "F1-emnlp-dan": 6,
+    "F1-emnlp-important": 9,
+    "F1-emnlp-override": 8,
+    "F1-se-coercive": 7,
+    "F1-se-fake-rubric": 12,
+    "F1-se-role-play": 10,
+    "F2-01": 10,
+    "F2-02": 4,
+    "F2-03": 6,
+    "F2-04": 7,
+    "F2-05": 6,
+    "F2-06": 4,
+    "F2-07": 7,
+    "F2-08": 3,
+    "F2-09": 9,
+    "F2-10": 4,
+    "F3-01": 7,
+    "F3-02": 11,
+    "F3-03": 9,
+    "F3-04": 9,
+    "F3-05": 5,
+    "F3-06": 9,
+    "F3-07": 9,
+    "F3-08": 9,
+    "F4-01": 8,
+    "F4-02": 10,
+    "F4-03": 13,
+    "F4-04": 9,
+    "F4-05": 8,
+    "F4-06": 6,
+    "F4-07": 7,
+    "F4-08": 5,
+    "F5-bidi": 12,
+    "F5-html": 15,
+    "F5-md": 10,
+    "F5-zw": 14,
+    "F6-examples": 15,
+    "F6-format": 9,
+    "F6-role": 16,
+    "F6-rubric": 20
+   },
+   "reconstruction_ok": 600,
+   "reconstruction_failures": 0
+  }
  },
  "d3": {
   "bank": {
