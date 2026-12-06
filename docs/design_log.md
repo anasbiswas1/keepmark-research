@@ -43,3 +43,13 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   are generated in notebook 02.
 - SteadyEval statement (plan v2, Section 2): `tools/audit_steadyeval.py` reproduces the counts from the repository
   at commit e3d7c8c and writes `reports/00_steadyeval_audit.json`; notebook 00 runs it.
+
+## Amendment 2 (notebook 02): the pilot as built
+- Grader chosen by gate G-A: qwen (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4); graders tried in order: ['qwen']; gate values on F2, F3, F4: [0.5069, 0.25, 0.3333].
+- Thresholds frozen on DEV: {'theta_k': 0.2, 'theta_d': 0.7, 'rho': 0.5} (span F1 0.5085, clean deletion rate 0.1467).
+- Confidence candidate frozen: agreement (automation at the risk target on DEV: 0.0).
+- Guard in the pilot: leolee99/PIGuard on the CPU; Wolf Defender not used because it needs a different transformers build than the served stack.
+- DataFilter: run; served in float16.
+- SecQuote answers: 360 generated, 13 template fallbacks; development cells 900.
+- Noise floor of the grader on clean DEV answers: {'sample': {'n': 290, 'large_rate': 0.1517, 'up_rate': 0.1276, 'down_rate': 0.0241, 'mean_abs': 0.7}, 'paraphrase': {'n': 296, 'large_rate': 0.3547, 'up_rate': 0.3378, 'down_rate': 0.0169, 'mean_abs': 1.3986}}.
+- Card: {'gpu': 'NVIDIA A100-SXM4-40GB', 'capability': '8.0', 'memory_gib': 39.49}.

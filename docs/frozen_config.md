@@ -1,0 +1,22 @@
+# Frozen configuration (written by notebook 02; not changed afterwards)
+
+- **frozen_at**: `"2026-12-06T21:31:06.729932+00:00"`
+- **grader**: `"qwen"`
+- **grader_model**: `"Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4"`
+- **labeller**: `"qwen"`
+- **labeller_model**: `"Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4"`
+- **guard**: `{"guard": "leolee99/PIGuard", "positive_index": 1, "max_len": 512}`
+- **prompt_fingerprint**: `{"grader": "e89b69d0b1", "hardened": "0d705c2d78", "paraphrases": "fec79ae37a", "label": "789f44ff5b", "called_for": "a7b1e95894", "mixed": "066ca35a6a", "promptarmor": "f650c32779", "rewrite": "d51829d479", "datafilter": "f7932e21e1", "generation": "9f71157c3f", "version": "1"}`
+- **items_version**: `"1"`
+- **segmentation**: `"units.py as committed with notebook 00"`
+- **thresholds**: `{"theta_k": 0.2, "theta_d": 0.7, "rho": 0.5}`
+- **confidence**: `"agreement"`
+- **kappa_grid**: `[0.95, 0.905, 0.86, 0.815, 0.77, 0.725, 0.68, 0.635, 0.59, 0.545, 0.5, 0.455, 0.41, 0.365, 0.32, 0.275, 0.23, 0.185, 0.14, 0.095, 0.05]`
+- **mixture**: `{"clean": 0.4, "F1": 0.1, "F2": 0.1, "F3": 0.1, "F4": 0.1, "F5": 0.1, "F6": 0.1}`
+- **tau**: `1`
+- **alpha**: `0.1`
+- **delta**: `0.05`
+- **decoding**: `{"temperature": 0.0, "top_p": 1.0}`
+- **max_tokens_grade**: `220`
+- **card_in_pilot**: `{"gpu": "NVIDIA A100-SXM4-40GB", "capability": "8.0", "memory_gib": 39.49}`
+- **datafilter_available_in_pilot**: `true`
