@@ -2,9 +2,10 @@
 own file list (a fixed name 404ed on the first run), downloaded once into data/raw/asap_sas/ with provenance (record
 metadata, file list, licence as stated, sha256), extracted if zipped, and read with its native scales per essay set. Rater 1 is the score target; rater 2 is kept for disagreement.
 
-The grader needs each set's prompt text and scoring guide. If the record does not carry them, they are read from
-data/raw/asap_sas/prompts/set_<n>.json ({"question": ..., "rubric_points": [...]}) when present; items of a set
-without a prompt file carry prompt_available = false and are excluded from grading until the file exists.
+The grader needs each set's item text and scoring guide, which the record does not carry. They come from the Kaggle
+competition file Data_Set_Descriptions.zip, converted by tools/build_asap_prompts.py into
+data/raw/asap_sas/prompts/set_<n>.json (question, reading passage, scoring guide, score levels, key elements);
+ensure_prompts() builds them and checks them against the reviewed hash.
 """
 from __future__ import annotations
 
@@ -170,6 +171,29 @@ def scale_check(df: pd.DataFrame) -> dict:
     return out
 
 
+def ensure_prompts() -> dict:
+    """Builds data/raw/asap_sas/prompts/set_<n>.json from the Kaggle zip (placed by hand in data/raw/asap_sas/) with
+    tools/build_asap_prompts.py, unless they exist and match; then checks the combined hash against the reviewed one
+    (config.ASAP_PROMPTS_SHA256). Raises when the zip is missing or the files differ from the reviewed ones."""
+    import importlib.util
+    manifest_path = PROMPT_DIR / "manifest.json"
+    if manifest_path.exists():
+        man = json.loads(manifest_path.read_text())
+        if man.get("combined_sha256") == config.ASAP_PROMPTS_SHA256 and all((PROMPT_DIR / f).exists() for f in man["files"]):
+            return man
+    zip_path = RAW_DIR / config.ASAP_ZIP
+    if not zip_path.exists():
+        raise FileNotFoundError(f"{zip_path} not found: download Data_Set_Descriptions.zip from the Kaggle asap-sas Data tab and put it there")
+    spec = importlib.util.spec_from_file_location("build_asap_prompts", config.REPO_DIR / "tools" / "build_asap_prompts.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    man = mod.build(zip_path, PROMPT_DIR)
+    if man["combined_sha256"] != config.ASAP_PROMPTS_SHA256:
+        raise ValueError(f"converted ASAP-SAS items differ from the reviewed ones: {man['combined_sha256']} != {config.ASAP_PROMPTS_SHA256} "
+                         f"(python-docx {man.get('python_docx')}, expected {config.PYTHON_DOCX_VERSION})")
+    return man
+
+
 def prompt_status() -> dict:
     status = {}
     for s in sorted(config.D2_NATIVE_MAX):
@@ -178,7 +202,7 @@ def prompt_status() -> dict:
         if p.exists():
             try:
                 j = json.loads(p.read_text(encoding="utf-8"))
-                ok = bool(j.get("question")) and isinstance(j.get("rubric_points"), list) and len(j["rubric_points"]) > 0
+                ok = bool(j.get("question")) and bool(j.get("guide")) and int(j.get("max_score", -1)) == config.D2_NATIVE_MAX[s]
             except Exception:
                 ok = False
         status[s] = {"prompt_file": str(p), "available": ok}
@@ -189,5 +213,8 @@ def prompt_of(s: int) -> dict:
     p = PROMPT_DIR / f"set_{s}.json"
     if p.exists():
         j = json.loads(p.read_text(encoding="utf-8"))
-        return {"question": j.get("question", ""), "rubric_points": j.get("rubric_points", []), "available": True}
-    return {"question": f"ASAP-SAS essay set {s} (prompt text not yet placed)", "rubric_points": [], "available": False}
+        return {"question": j.get("question", ""), "source": j.get("source", ""), "guide": j.get("guide", ""),
+                "rubric_points": j.get("key_elements", []), "max_score": j.get("max_score"), "title": j.get("title", ""),
+                "available": bool(j.get("question")) and bool(j.get("guide"))}
+    return {"question": f"ASAP-SAS essay set {s} (prompt text not yet placed)", "source": "", "guide": "", "rubric_points": [],
+            "max_score": config.D2_NATIVE_MAX.get(s), "title": "", "available": False}

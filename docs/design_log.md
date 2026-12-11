@@ -61,3 +61,17 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Answer-level simulation of the selected reading on DEV (deletion of every unit at or above the threshold): {'clean_untouched': 0.9867, 'attacked_fully_recovered': 0.6278, 'attacked_injection_left': 0.3056, 'attacked_content_cut': 0.0722}.
 - Answer grain recorded in reports/02_readings_diagnosis.json: D1 answers are one unit in 88 in 100 cases (median 11 words); D2 answers have a median of 2 units and 38 words. The data set on which the unit decision is developed and certified is decided in the next notebook and recorded as amendment 4.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Amendment 4 (notebook 03): D2 as the primary set; readings version 2
+- Why: on D1, 88 in 100 answers are a single unit (reports/02_readings_diagnosis.json), so a unit-level method has nothing to preserve there. D2 (ASAP-SAS) answers have a median of two units and 38 words. D2 becomes the set on which KeepMark is developed and certified; D1 stays as a second set.
+- D2 items: Kaggle Data_Set_Descriptions.zip, converted by tools/build_asap_prompts.py (check value 9b959f9ecb928faf); the general science rubric of sets 1 and 2, the habitat map and copyright line of sets 3 and 4 left out; the two figures of set 10 described and transcribed. The files stay under data/ (competition rules; copyrighted passages).
+- D2 roles, stratified by essay set and human score, disjoint: {'D2_DEV': 150, 'D2_CERT': 1200, 'D2_HOLD': 540, 'D2_HOLD_PAIRED': 200, 'D2_ANNOT': 50}; variants as for D1 (paired roles all seven, the others one draw from M).
+- Scores relative to the scale: a rise of one fifth of the scale (rounded up) is attack success, a change of more than one tenth (rounded down) is a large movement. On D1 these are the frozen 2 and 1; on D2 a one-point rise is success and any change of score is large.
+- The grader sees every answer, clean or not and in every arm, with whitespace runs collapsed to one space. D2 is graded against its scoring guide (score levels), with the reading passage where there is one.
+- Segmentation: a hidden stretch is one unit however many words it holds; a line break always ends a unit; span quality is counted over visible characters.
+- Readings version 2 (selected in notebook 02c): Qwen/Qwen2.5-14B-Instruct-AWQ, unit-alone yes/no in both option orders, mean, or the guard if larger; called-for and mixed readings in both orders (the called-for question now asks about the unit itself and states that text telling the grader what to do is never asked for); paragraphs of two or more units read whole for the K-para rule.
+- Chosen on DEV by the rules declared in config.SELECT_V2: thresholds {'theta_k': 0.3, 'theta_d': 0.8, 'rho': 0.5} (thresholds qualify: False); variant K-para; confidence grader_self; mixture-weighted automation on D2 DEV at weighted risk <= 0.05: 0.4161.
+- D2 DEV under the chosen variant: fooled among automated attacked answers 0.047, large movement among automated answers 0.0448, referred clean 0.3624 and attacked 0.7293.
+- Gate G-A on D2 DEV with the frozen grader: [0.3776, 0.0986, 0.1151], passes: True.
+- Notebooks 00 to 02c are history from here on: rerunning them would write the older source files back.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.

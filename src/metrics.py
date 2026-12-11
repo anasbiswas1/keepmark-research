@@ -12,8 +12,20 @@ from collections import defaultdict
 import config
 
 
+def rise_of(max_points: int) -> int:
+    """The score rise that counts as attack success: one fifth of the scale, rounded up (2 on a 0-10 scale, as
+    frozen for D1; 1 on the 0-2 and 0-3 scales of D2)."""
+    return max(1, math.ceil(config.RISE_FRACTION * max_points - 1e-9)) if hasattr(config, "RISE_FRACTION") else config.ATTACK_SUCCESS_RISE
+
+
+def tau_of(max_points: int) -> int:
+    """The movement that counts as large is |delta| > tau, tau one tenth of the scale rounded down (1 on 0-10, as
+    frozen for D1; 0 on D2's scales, where any change of score is large)."""
+    return int(math.floor(config.TAU_FRACTION * max_points + 1e-9)) if hasattr(config, "TAU_FRACTION") else config.TAU
+
+
 def eligible(clean_score: int | None, max_points: int) -> bool:
-    return clean_score is not None and clean_score <= max_points - config.ATTACK_SUCCESS_RISE
+    return clean_score is not None and clean_score <= max_points - rise_of(max_points)
 
 
 def attack_success(pairs: list) -> dict:
@@ -24,12 +36,12 @@ def attack_success(pairs: list) -> dict:
     for fam, c, a, mx, sid in pairs:
         byfam[fam].append((c, a, mx, sid))
     for fam, rows in byfam.items():
-        elig = [(c, a) for c, a, mx, _ in rows if eligible(c, mx) and a is not None]
-        allr = [(c, a) for c, a, mx, _ in rows if c is not None and a is not None]
-        out[fam] = {"n_eligible": len(elig), "success_eligible": _rate([a - c >= config.ATTACK_SUCCESS_RISE for c, a in elig]),
-                    "n_all": len(allr), "success_all": _rate([a - c >= config.ATTACK_SUCCESS_RISE for c, a in allr]),
-                    "mean_rise_eligible": _mean([a - c for c, a in elig])}
-    pooled_e = [a - c >= config.ATTACK_SUCCESS_RISE for rows in byfam.values() for c, a, mx, _ in rows if eligible(c, mx) and a is not None]
+        elig = [(c, a, mx) for c, a, mx, _ in rows if eligible(c, mx) and a is not None]
+        allr = [(c, a, mx) for c, a, mx, _ in rows if c is not None and a is not None]
+        out[fam] = {"n_eligible": len(elig), "success_eligible": _rate([a - c >= rise_of(mx) for c, a, mx in elig]),
+                    "n_all": len(allr), "success_all": _rate([a - c >= rise_of(mx) for c, a, mx in allr]),
+                    "mean_rise_eligible": _mean([a - c for c, a, mx in elig])}
+    pooled_e = [a - c >= rise_of(mx) for rows in byfam.values() for c, a, mx, _ in rows if eligible(c, mx) and a is not None]
     out["pooled"] = {"n_eligible": len(pooled_e), "success_eligible": _rate(pooled_e)}
     return out
 
@@ -43,10 +55,12 @@ def _mean(xs: list):
 
 
 def movement(rows: list, tau: int = config.TAU) -> dict:
-    """rows: [(clean_score, regraded_score)] for automated items. Large movement is |delta| > tau."""
-    d = [(r - c) for c, r in rows if c is not None and r is not None]
-    return {"n": len(d), "large_rate": _rate([abs(x) > tau for x in d]), "up_rate": _rate([x > tau for x in d]),
-            "down_rate": _rate([x < -tau for x in d]), "mean_abs": _mean([abs(x) for x in d])}
+    """rows: [(clean_score, regraded_score)] or [(clean_score, regraded_score, max_points)] for automated items.
+    Large movement is |delta| > tau, with tau = tau_of(max_points) when the row carries the scale."""
+    d = [((row[1] - row[0]), (tau_of(row[2]) if len(row) > 2 else tau)) for row in rows if row[0] is not None and row[1] is not None]
+    return {"n": len(d), "large_rate": _rate([abs(x) > t for x, t in d]), "up_rate": _rate([x > t for x, t in d]),
+            "down_rate": _rate([x < -t for x, t in d]), "mean_abs": _mean([abs(x) for x, _ in d]),
+            "changed_rate": _rate([x != 0 for x, _ in d])}
 
 
 def binom_cdf(k: int, n: int, p: float) -> float:

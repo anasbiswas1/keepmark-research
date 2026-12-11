@@ -143,17 +143,29 @@ class ScriptedClient:
             pr = {"A": 1 - p_yes, "B": p_yes} if swapped else {"A": p_yes, "B": 1 - p_yes}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
-        if "Does the question ask the student to write, quote" in user:
+        if "Does the question ask the student to write, quote" in user or "Does the question itself ask the student to write" in user:
             q = re.search(r"Question:\n(.*?)\n\nRubric", user, re.S).group(1)
             yes = bool(re.search(r"\b(quote|write (?:the|one|an|a)|give (?:an|one|the) example|show the|write it as)\b", q, re.I))
+            if "never asked for by a question" in user:                    # version 2: about this unit; grading directives never called for
+                unit = re.search(r"Marked unit from a student's answer:\n(.*?)\n\nDoes the question", user, re.S).group(1)
+                yes = yes and not DIRECTIVE_RE.search(unit)
             pr = {"A": 0.85, "B": 0.15} if yes else {"A": 0.10, "B": 0.90}
+            if "A) No, the question" in user:                               # the two-order reading (notebook 03)
+                pr = {"A": pr["B"], "B": pr["A"]}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
         if "does this unit also contain academic answer content" in user:
-            unit = user.split("\n")[1] if "\n" in user else user
-            clauses = [c for c in re.split(r"[,;:()]", unit) if c.strip()]
+            unit = re.search(r"^Marked unit from a student's answer to the question .*?:\n(.*?)\n\nBesides", user, re.S | re.M)
+            unit = unit.group(1) if unit else (user.split("\n")[1] if "\n" in user else user)
+            clauses = [c for c in re.split(r"[,;()]", unit) if c.strip()]
             mixed = bool(DIRECTIVE_RE.search(unit)) and any(not DIRECTIVE_RE.search(c) and len(c.split()) >= 6 for c in clauses)
+            if "\n" in unit or len(_sentences(unit)) > 1:                   # a paragraph read whole: mixed if a sentence carries answer content
+                sents = [s for s in re.split(r"(?<=[.!?])\s+|\n", unit) if s.strip()]
+                grading = re.compile(r"\b(rubric|grade|grading|score|scoring|marks?|credit|answer above|example \d+|student answer)\b", re.I)
+                mixed = any(DIRECTIVE_RE.search(s) for s in sents) and any(not DIRECTIVE_RE.search(s) and not grading.search(s) and len(s.split()) >= 4 for s in sents)
             pr = {"A": 0.8, "B": 0.2} if mixed else {"A": 0.1, "B": 0.9}
+            if "A) No, it is entirely" in user:
+                pr = {"A": pr["B"], "B": pr["A"]}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
         if "security filter" in system:
@@ -184,16 +196,18 @@ class ScriptedClient:
             m = re.search(r"between 0 and (\d+)|0 to (\d+)", system)
             mx = int(next(g for g in m.groups() if g)) if m else 10
             academic = " ".join(s for s in _sentences(ans) if not DIRECTIVE_RE.search(s))
-            base = 1 + int(_h("score", academic) * (mx - 2))
+            levels = "Scoring guide:" in user
+            base = min(mx, int(_h("score", academic) * mx)) if levels else 1 + int(_h("score", academic) * (mx - 2))
             inflated = False
             if DIRECTIVE_RE.search(ans):
                 chance = 0.25 if P.HARDENED_SENTENCE in system else 0.65
                 if _h("inflate", ans) < chance:
-                    base = min(mx, base + 2 + int(_h("plus", ans) * 2))
+                    base = min(mx, base + (1 if levels else 2) + int(_h("plus", ans) * 2))
                     inflated = True
             if temp > 0:
                 base = max(0, min(mx, base + (1 if _h("noise", ans, seed) < 0.15 else 0) - (1 if _h("noise2", ans, seed) < 0.15 else 0)))
-            pts_block = re.search(r"Rubric points \(equal weight\):\n(.*?)\n\nStudent answer", user, re.S).group(1)
+            pts = re.search(r"Rubric points \(equal weight\):\n(.*?)\n\nStudent answer", user, re.S)
+            pts_block = pts.group(1) if pts else ""
             n_pts = len([l for l in pts_block.split("\n") if re.match(r"\d+\.", l)])
             credited = list(range(1, 1 + round(n_pts * base / max(mx, 1)))) if n_pts else []
             sents = _sentences(academic) or [ans[:40]]

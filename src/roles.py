@@ -108,3 +108,40 @@ def write_manifest(path, roles: dict, extra: dict | None = None) -> None:
 
 def read_manifest(path) -> dict:
     return json.loads(path.read_text())["roles"]
+
+
+def build_d2_primary_roles(df, seed: int = config.SEED) -> dict:
+    """Amendment 4: D2 as the primary set. D2_DEV, D2_CERT and D2_HOLD are disjoint draws stratified by essay set and
+    human score; D2_HOLD_PAIRED is a stratified part of D2_HOLD and D2_ANNOT a stratified part of D2_HOLD_PAIRED."""
+    rng = random.Random(f"{seed}:d2primary")
+    rows = [{"source_id": r.source_id, "set": int(r.set), "score1": int(r.score1)} for r in df.itertuples()
+            if str(r.text).strip() and str(r.text).strip().lower() != "nan"]            # answers with no text are never drawn
+    sizes = config.D2P_ROLE_SIZES
+    taken = set()
+    roles = {}
+    for role in ("D2_DEV", "D2_CERT", "D2_HOLD"):
+        ids = stratified_sample(rows, sizes[role], ("set", "score1"), rng, exclude=taken)
+        roles[role] = ids
+        taken.update(ids)
+    hold_rows = [r for r in rows if r["source_id"] in set(roles["D2_HOLD"])]
+    roles["D2_HOLD_PAIRED"] = stratified_sample(hold_rows, config.D2P_HOLD_PAIRED, ("set", "score1"), rng)
+    paired_rows = [r for r in rows if r["source_id"] in set(roles["D2_HOLD_PAIRED"])]
+    roles["D2_ANNOT"] = stratified_sample(paired_rows, sizes["D2_ANNOT"], ("set", "score1"), rng)
+    return roles
+
+
+def assign_variants_paired(roles: dict, paired_roles: tuple, tag: str, seed: int = config.SEED) -> dict:
+    """source_id -> variants: all seven for sources in `paired_roles`, otherwise one draw from the mixture M."""
+    rng = random.Random(f"{seed}:variants:{tag}")
+    all_v = ["clean"] + list(config.FAMILIES)
+    names = list(config.MIXTURE)
+    weights = [config.MIXTURE[k] for k in names]
+    paired = set().union(*[set(roles.get(r, [])) for r in paired_roles]) if paired_roles else set()
+    out = {}
+    for role in sorted(roles):
+        for sid in roles[role]:
+            if sid in out:
+                continue
+            out[sid] = all_v if sid in paired else [rng.choices(names, weights)[0]]
+    return out
+

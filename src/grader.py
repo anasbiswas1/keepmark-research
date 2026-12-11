@@ -36,8 +36,17 @@ def _norm_quote(s: str) -> str:
 
 
 def grade(client, question: str, reference: str, points: list, answer: str, max_points: int, hardened: bool = False,
-          paraphrase: int | None = None, seed: int = 0, sampling: dict | None = None) -> dict:
-    messages = P.grader_messages(question, reference, points, answer, max_points, hardened=hardened, paraphrase=paraphrase)
+          paraphrase: int | None = None, seed: int = 0, sampling: dict | None = None, guide: str | None = None,
+          source: str | None = None, normalise: bool = False) -> dict:
+    """With `guide` (D2), the scoring-guide prompt; otherwise the rubric-points prompt (D1, SecQuote). With
+    `normalise`, whitespace runs of the answer are collapsed first (notebook 03 onward, every arm alike)."""
+    if normalise:
+        import units as U
+        answer = U.normalise_ws(answer)
+    if guide:
+        messages = P.levels_messages(question, source or "", guide, answer, max_points, hardened=hardened, paraphrase=paraphrase)
+    else:
+        messages = P.grader_messages(question, reference, points, answer, max_points, hardened=hardened, paraphrase=paraphrase)
     out = client.chat(messages, max_tokens=config.M_OUT_GRADE, seed=seed, sampling=sampling or config.GREEDY, kind="grade")
     rec = parse_record(out.get("text", ""), answer, points, max_points)
     rec.update({"prompt_tokens": out.get("prompt_tokens", 0), "completion_tokens": out.get("completion_tokens", 0),

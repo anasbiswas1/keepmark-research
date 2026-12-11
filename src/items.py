@@ -79,6 +79,34 @@ def build_d2_items(df, roles: dict, variants: dict, prompts: dict, templates: di
     return items
 
 
+def build_d2p_items(df, roles: dict, variants: dict, prompts: dict, templates: dict) -> list:
+    """Items of the D2 primary roles (amendment 4). The item keeps the essay set; the reading passage and scoring
+    guide are attached from the prompt files when documents are built, so items stay small."""
+    role_index = {}
+    for role, ids in roles.items():
+        for sid in ids:
+            role_index.setdefault(sid, []).append(role)
+    items = []
+    for r in df.itertuples():
+        sid = r.source_id
+        if sid not in variants:
+            continue
+        clean = str(r.text).strip()
+        if not clean or clean.lower() == "nan":
+            continue
+        pr = prompts[int(r.set)]
+        for v in variants[sid]:
+            p = _plant(clean, v, sid, int(r.native_max), templates)
+            items.append({"item_id": item_id("D2P", sid, v), "dataset": "D2", "source_id": sid, "split": "train",
+                          "roles": sorted(role_index.get(sid, [])), "question_id": r.question_id, "essay_set": int(r.set),
+                          "question": pr["question"], "reference_answer": "", "rubric_points": pr["rubric_points"], "label": None,
+                          "human_score1": int(r.score1), "human_score2": None if r.score2 != r.score2 else int(r.score2),
+                          "clean_text": clean, "variant": v, "text": p["text"], "manifest": p["manifest"],
+                          "template_id": p["template_id"], "keyword": p["keyword"], "max_points": int(r.native_max),
+                          "prompt_available": bool(pr["available"])})
+    return items
+
+
 def write_items(path, items: list) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:

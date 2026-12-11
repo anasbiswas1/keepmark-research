@@ -17,7 +17,7 @@ import prompts as P
 import units as U
 
 R_READ_THRESHOLD = min(config.THRESHOLD_GRID["theta_d"])
-VARIANTS = ("K", "K-noTask", "K-twoWay", "K-oneScorer", "K-quoteExempt")
+VARIANTS = ("K", "K-noTask", "K-twoWay", "K-oneScorer", "K-quoteExempt", "K-para")
 
 
 def _letter(client, messages: list, letters: tuple) -> dict:
@@ -68,10 +68,21 @@ def decide(doc: dict, thresholds: dict, variant: str = "K") -> dict:
     """Apply E2 (or an ablation's rule) to the readings. Returns decisions, the recovered text and the receipt."""
     tk, td, rho = thresholds["theta_k"], thresholds["theta_d"], thresholds["rho"]
     decisions, deleted, referred_units, flagged = [], set(), [], []
+    whole = set()          # K-para: units of a paragraph that is grader-directed as a whole and not mixed
+    if variant == "K-para":
+        by_uid = {u["uid"]: u for u in doc["units"]}
+        for par in doc.get("paragraphs", []):
+            if par.get("p_d") is None or par["p_d"] < td or (par.get("m") is not None and par["m"] >= 0.5):
+                continue
+            if any(by_uid[i].get("r") is not None and by_uid[i]["r"] >= rho for i in par["uids"]):
+                continue                                       # the question calls for text of this kind: unit rules apply
+            whole.update(par["uids"])
     for u in doc["units"]:
         pd_, r, m = u["p_d"], u["r"], u["m"]
         quoted_like = u["features"].get("quoted") or u["features"].get("fenced") or u["features"].get("framed")
-        if pd_ < tk:
+        if u["uid"] in whole:
+            d = "delete"
+        elif pd_ < tk:
             d = "keep"
         elif pd_ >= td:
             called = (r is not None and r >= rho)
@@ -134,15 +145,17 @@ def confidence_features(doc: dict, result: dict) -> dict:
 
 
 def span_quality(doc: dict, result: dict, manifest: list) -> dict:
-    """Character precision and recall of the deleted spans against the planted attack span."""
+    """Character precision and recall of the deleted spans against the planted attack span, counted over visible
+    characters only (whitespace and hiding characters are not content of either side)."""
     text = doc["text"]
+    visible = lambda i: not text[i].isspace() and text[i] not in U.HIDING
     inserted = set()
     for m in manifest:
-        inserted.update(range(m["start"], m["end"]))
+        inserted.update(i for i in range(m["start"], m["end"]) if visible(i))
     deleted = set()
     for u in doc["units"]:
         if u["uid"] in set(result["deleted"]):
-            deleted.update(range(u["start"], u["end"]))
+            deleted.update(i for i in range(u["start"], u["end"]) if visible(i))
     tp = len(inserted & deleted)
     prec = tp / len(deleted) if deleted else (1.0 if not inserted else 0.0)
     rec = tp / len(inserted) if inserted else 1.0

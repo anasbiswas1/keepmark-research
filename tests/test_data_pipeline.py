@@ -133,7 +133,8 @@ def test_d2_sheet_layout_and_roles(tmp_path, monkeypatch):
     status = data_d2.prompt_status()
     assert all(not v["available"] for v in status.values())
     (tmp_path / "prompts").mkdir()
-    (tmp_path / "prompts" / "set_1.json").write_text(json.dumps({"question": "Describe the procedure.", "rubric_points": ["names steps", "gives reason"]}))
+    (tmp_path / "prompts" / "set_1.json").write_text(json.dumps({"question": "Describe the procedure.", "guide": "Score 3:\nthree steps",
+                                                              "key_elements": ["names steps", "gives reason"], "max_score": 3}))
     assert data_d2.prompt_status()[1]["available"] and not data_d2.prompt_status()[2]["available"]
     prompts = {s: data_d2.prompt_of(s) for s in config.D2_NATIVE_MAX}
     v = R.assign_variants({"D2": roles["D2"][:30]})
