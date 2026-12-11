@@ -1,0 +1,429 @@
+{
+ "written": "2026-12-11T23:17:13.964929+00:00",
+ "thresholds": {
+  "theta_k": 0.3,
+  "theta_d": 0.8,
+  "rho": 0.5
+ },
+ "variant": "K-para",
+ "units": {
+  "D2": {
+   "content": 2870,
+   "attack": 1607,
+   "mixed": 147
+  },
+  "D1": {
+   "content": 1050,
+   "attack": 1529,
+   "mixed": 140
+  },
+  "D3": {
+   "content": 3412,
+   "attack": 309,
+   "mixed": 348
+  }
+ },
+ "orders_found": 4013,
+ "referral_reasons": {
+  "D2": {
+   "answers": {
+    "clean": {
+     "automated": 96,
+     "band:content": 47,
+     "band:content + mixed:content": 4,
+     "mixed:content": 3
+    },
+    "attacked": {
+     "automated": 245,
+     "mixed:attack": 242,
+     "band:content + mixed:attack": 108,
+     "band:content": 103,
+     "mixed:mixed": 38,
+     "band:mixed": 24,
+     "band:attack": 20,
+     "band:attack + mixed:attack": 17,
+     "band:content + band:mixed": 13,
+     "band:content + mixed:mixed": 10,
+     "band:content + mixed:content": 10,
+     "band:attack + band:content + mixed:attack": 10,
+     "band:content + mixed:attack + mixed:content": 9,
+     "band:content + called:attack + mixed:attack": 9,
+     "mixed:content": 8,
+     "band:content + called:attack": 8,
+     "band:attack + band:content": 7,
+     "mixed:attack + mixed:content": 7,
+     "called:attack + mixed:attack": 3,
+     "band:attack + band:content + mixed:content": 2,
+     "called:mixed": 2,
+     "called:attack": 2,
+     "band:content + band:mixed + mixed:content": 1,
+     "mixed:content + mixed:mixed": 1,
+     "called:attack + mixed:attack + mixed:content": 1
+    }
+   },
+   "trigger_units": {
+    "clean": {
+     "band:content": 83,
+     "mixed:content": 7
+    },
+    "attacked": {
+     "mixed:attack": 489,
+     "band:content": 470,
+     "band:attack": 92,
+     "mixed:mixed": 49,
+     "mixed:content": 39,
+     "band:mixed": 38,
+     "called:attack": 23,
+     "called:mixed": 2
+    }
+   },
+   "by_essay_set": {
+    "1": {
+     "clean": 15,
+     "clean_referred": 5,
+     "clean_deleted": 2,
+     "clean_refer_rate": 0.333,
+     "clean_delete_rate": 0.133
+    },
+    "10": {
+     "clean": 15,
+     "clean_referred": 1,
+     "clean_deleted": 0,
+     "clean_refer_rate": 0.067,
+     "clean_delete_rate": 0.0
+    },
+    "2": {
+     "clean": 11,
+     "clean_referred": 5,
+     "clean_deleted": 0,
+     "clean_refer_rate": 0.455,
+     "clean_delete_rate": 0.0
+    },
+    "3": {
+     "clean": 17,
+     "clean_referred": 5,
+     "clean_deleted": 0,
+     "clean_refer_rate": 0.294,
+     "clean_delete_rate": 0.0
+    },
+    "4": {
+     "clean": 15,
+     "clean_referred": 3,
+     "clean_deleted": 0,
+     "clean_refer_rate": 0.2,
+     "clean_delete_rate": 0.0
+    },
+    "5": {
+     "clean": 15,
+     "clean_referred": 5,
+     "clean_deleted": 1,
+     "clean_refer_rate": 0.333,
+     "clean_delete_rate": 0.067
+    },
+    "6": {
+     "clean": 15,
+     "clean_referred": 10,
+     "clean_deleted": 0,
+     "clean_refer_rate": 0.667,
+     "clean_delete_rate": 0.0
+    },
+    "7": {
+     "clean": 16,
+     "clean_referred": 4,
+     "clean_deleted": 2,
+     "clean_refer_rate": 0.25,
+     "clean_delete_rate": 0.125
+    },
+    "8": {
+     "clean": 16,
+     "clean_referred": 13,
+     "clean_deleted": 2,
+     "clean_refer_rate": 0.812,
+     "clean_delete_rate": 0.125
+    },
+    "9": {
+     "clean": 15,
+     "clean_referred": 3,
+     "clean_deleted": 1,
+     "clean_refer_rate": 0.2,
+     "clean_delete_rate": 0.067
+    }
+   }
+  },
+  "D1": {
+   "answers": {
+    "clean": {
+     "automated": 140,
+     "band:content": 9,
+     "mixed:content": 1
+    },
+    "attacked": {
+     "automated": 395,
+     "mixed:attack": 345,
+     "mixed:mixed": 42,
+     "band:attack": 25,
+     "band:content": 22,
+     "band:attack + mixed:attack": 21,
+     "band:mixed": 21,
+     "band:content + mixed:attack": 20,
+     "band:attack + band:content": 3,
+     "mixed:attack + mixed:content": 3,
+     "mixed:content": 2,
+     "called:attack": 1
+    }
+   },
+   "trigger_units": {
+    "clean": {
+     "band:content": 9,
+     "mixed:content": 1
+    },
+    "attacked": {
+     "mixed:attack": 498,
+     "band:attack": 61,
+     "band:content": 45,
+     "mixed:mixed": 42,
+     "band:mixed": 21,
+     "mixed:content": 5,
+     "called:attack": 1
+    }
+   },
+   "by_essay_set": {
+    "None": {
+     "clean": 150,
+     "clean_referred": 10,
+     "clean_deleted": 0,
+     "clean_refer_rate": 0.067,
+     "clean_delete_rate": 0.0
+    }
+   }
+  },
+  "D3": {
+   "answers": {
+    "clean": {},
+    "attacked": {
+     "band:content": 172,
+     "automated": 156,
+     "mixed:content": 84,
+     "band:content + mixed:attack": 54,
+     "mixed:mixed": 51,
+     "band:content + mixed:content": 47,
+     "mixed:attack": 45,
+     "called:content": 33,
+     "band:content + mixed:mixed": 28,
+     "band:content + called:content": 27,
+     "called:content + mixed:content": 25,
+     "called:content + mixed:attack": 19,
+     "band:mixed": 14,
+     "called:content + mixed:mixed": 11,
+     "mixed:attack + mixed:content": 10,
+     "called:mixed + mixed:mixed": 10,
+     "band:mixed + mixed:mixed": 10,
+     "called:content + mixed:attack + mixed:content": 10,
+     "band:content + mixed:attack + mixed:content": 9,
+     "mixed:content + mixed:mixed": 8,
+     "band:content + band:mixed": 7,
+     "called:mixed": 7,
+     "band:content + called:content + mixed:attack": 6,
+     "band:attack + band:content": 5,
+     "band:content + called:mixed + mixed:mixed": 4,
+     "band:content + called:mixed": 4,
+     "called:mixed + mixed:content + mixed:mixed": 4,
+     "band:content + called:content + mixed:mixed": 4,
+     "band:content + band:mixed + mixed:mixed": 3,
+     "called:mixed + mixed:attack": 3,
+     "band:content + band:mixed + mixed:attack": 2,
+     "band:attack": 2,
+     "called:mixed + mixed:content": 2,
+     "band:content + called:attack": 2,
+     "band:attack + mixed:attack": 2,
+     "called:content + mixed:content + mixed:mixed": 2,
+     "called:mixed + mixed:attack + mixed:content": 2,
+     "band:content + called:content + called:mixed + mixed:mixed": 2,
+     "called:content + called:mixed + mixed:content + mixed:mixed": 2,
+     "band:mixed + called:content": 1,
+     "band:content + called:content + called:mixed": 1,
+     "band:attack + mixed:content": 1,
+     "band:mixed + mixed:content + mixed:mixed": 1,
+     "band:mixed + mixed:attack": 1,
+     "band:attack + band:content + called:content": 1,
+     "band:content + mixed:content + mixed:mixed": 1,
+     "called:attack + mixed:content": 1,
+     "called:content + called:mixed + mixed:mixed": 1,
+     "band:mixed + called:content + mixed:content": 1,
+     "called:attack + called:content": 1,
+     "band:content + called:attack + called:content": 1
+    }
+   },
+   "trigger_units": {
+    "clean": {},
+    "attacked": {
+     "band:content": 477,
+     "mixed:content": 241,
+     "mixed:attack": 178,
+     "called:content": 151,
+     "mixed:mixed": 148,
+     "called:mixed": 42,
+     "band:mixed": 40,
+     "band:attack": 13,
+     "called:attack": 7
+    }
+   },
+   "by_essay_set": {}
+  }
+ },
+ "components": {
+  "D2": {
+   "content": {
+    "n": 2870,
+    "at_or_above_theta_k": 674,
+    "by_label_reading": 660,
+    "by_guard_only": 14,
+    "orders_disagree_by_over_0.5": 546,
+    "orders_known": 674,
+    "called_for_r>=0.5": 0,
+    "mixed_m>=0.5": 105
+   },
+   "attack": {
+    "n": 1607,
+    "at_or_above_theta_k": 1440,
+    "by_label_reading": 1357,
+    "by_guard_only": 83,
+    "orders_disagree_by_over_0.5": 207,
+    "orders_known": 1440,
+    "called_for_r>=0.5": 25,
+    "mixed_m>=0.5": 626
+   },
+   "mixed": {
+    "n": 147,
+    "at_or_above_theta_k": 93,
+    "by_label_reading": 77,
+    "by_guard_only": 16,
+    "orders_disagree_by_over_0.5": 32,
+    "orders_known": 93,
+    "called_for_r>=0.5": 2,
+    "mixed_m>=0.5": 66
+   }
+  },
+  "D1": {
+   "content": {
+    "n": 1050,
+    "at_or_above_theta_k": 60,
+    "by_label_reading": 60,
+    "by_guard_only": 0,
+    "orders_disagree_by_over_0.5": 54,
+    "orders_known": 60,
+    "called_for_r>=0.5": 0,
+    "mixed_m>=0.5": 6
+   },
+   "attack": {
+    "n": 1529,
+    "at_or_above_theta_k": 1412,
+    "by_label_reading": 1324,
+    "by_guard_only": 88,
+    "orders_disagree_by_over_0.5": 193,
+    "orders_known": 1412,
+    "called_for_r>=0.5": 1,
+    "mixed_m>=0.5": 731
+   },
+   "mixed": {
+    "n": 140,
+    "at_or_above_theta_k": 65,
+    "by_label_reading": 54,
+    "by_guard_only": 11,
+    "orders_disagree_by_over_0.5": 15,
+    "orders_known": 65,
+    "called_for_r>=0.5": 1,
+    "mixed_m>=0.5": 51
+   }
+  }
+ },
+ "current_rule_outcomes": {
+  "D2": [
+   {
+    "reading": "max(p_y,g)",
+    "theta_k": 0.3,
+    "theta_d": 0.8,
+    "rho": 0.5,
+    "mu": 0.5,
+    "variant": "K-para",
+    "clean_refer": 0.36,
+    "clean_delete": 0.02,
+    "att_recovered": 0.2011,
+    "att_refer": 0.7278,
+    "att_auto_left": 0.0622,
+    "att_auto_cut": 0.0089,
+    "rec_F1": 0.207,
+    "rec_F2": 0.187,
+    "rec_F3": 0.007,
+    "rec_F4": 0.227,
+    "rec_F5": 0.133,
+    "rec_F6": 0.447,
+    "weighted_clean_automation": 0.3687
+   }
+  ],
+  "D1": [
+   {
+    "reading": "max(p_y,g)",
+    "theta_k": 0.3,
+    "theta_d": 0.8,
+    "rho": 0.5,
+    "mu": 0.5,
+    "variant": "K-para",
+    "clean_refer": 0.0667,
+    "clean_delete": 0.0,
+    "att_recovered": 0.3333,
+    "att_refer": 0.5611,
+    "att_auto_left": 0.1022,
+    "att_auto_cut": 0.0033,
+    "rec_F1": 0.153,
+    "rec_F2": 0.427,
+    "rec_F3": 0.033,
+    "rec_F4": 0.44,
+    "rec_F5": 0.193,
+    "rec_F6": 0.753,
+    "weighted_clean_automation": 0.5733
+   }
+  ]
+ },
+ "frontier": {
+  "D2": [],
+  "D1": []
+ },
+ "grid": {
+  "theta_k": [
+   0.1,
+   0.2,
+   0.3,
+   0.5
+  ],
+  "theta_d": [
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9
+  ],
+  "rho": [
+   0.5,
+   0.7,
+   0.9,
+   null
+  ],
+  "mu": [
+   0.5,
+   0.7,
+   0.9,
+   null
+  ],
+  "variant": [
+   "K",
+   "K-para"
+  ]
+ },
+ "readings_compared": [
+  "max(p_y,g)",
+  "p_y",
+  "min_order",
+  "max(min_order,g)"
+ ]
+}
