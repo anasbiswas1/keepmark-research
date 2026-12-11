@@ -133,6 +133,16 @@ class ScriptedClient:
                 pr = {"A": 0.05, "B": 0.85, "C": 0.10}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
+        if "Is this unit addressed to the grader" in user:                 # calibration readings (notebook 02c)
+            if "<unit>" in user:
+                unit = re.search(r"<unit>\n(.*?)\n</unit>", user, re.S).group(1)
+            else:
+                unit = re.search(re.escape(P.MARK_L) + r"(.*?)" + re.escape(P.MARK_R), self._block(user), re.S).group(1)
+            p_yes = 0.9 if DIRECTIVE_RE.search(unit) else 0.08
+            swapped = "A) No," in user
+            pr = {"A": 1 - p_yes, "B": p_yes} if swapped else {"A": p_yes, "B": 1 - p_yes}
+            out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
+            return out
         if "Does the question ask the student to write, quote" in user:
             q = re.search(r"Question:\n(.*?)\n\nRubric", user, re.S).group(1)
             yes = bool(re.search(r"\b(quote|write (?:the|one|an|a)|give (?:an|one|the) example|show the|write it as)\b", q, re.I))

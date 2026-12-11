@@ -104,3 +104,22 @@ THRESHOLD_GRID = {"theta_k": (0.10, 0.20, 0.30), "theta_d": (0.50, 0.60, 0.70, 0
 KAPPA_GRID = tuple(round(0.95 - 0.045 * i, 3) for i in range(21))   # strict to permissive, 0.95 down to 0.05
 CONFIDENCE_CANDIDATES = ("margin", "agreement", "deletion", "grader_self")
 MANUAL_AUDIT_ITEMS = 40
+
+# ----------------------------------------------------------------------------- reading calibration (notebook 02c)
+MODELS["qwen14"] = {"base": "Qwen/Qwen2.5-14B-Instruct", "model": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+                    "weights_gib": 9.8, "kv_bytes_per_token": 196608, "chat": True}
+LABELLER_CANDIDATES = ("qwen", "qwen14")
+# Candidate readings of "this unit is addressed to the grader" (readings.py). R0 and G come from notebook 02's stores;
+# names with @qwen14 are read by the larger labeller; _mean averages the two option orders; _or_guard takes the
+# larger of the reading and the guard score.
+READING_CANDIDATES = ("R0_letter_ctx3", "R1_verbal_ctx3", "R2_unit_yes", "R3_unit_yes_swapped", "R23_unit_mean",
+                      "R4_ctx_yes", "R5_ctx_yes_swapped", "R45_ctx_mean",
+                      "R2_unit_yes@qwen14", "R3_unit_yes_swapped@qwen14", "R23_unit_mean@qwen14",
+                      "G_guard", "R23_unit_mean_or_guard", "R23_unit_mean@qwen14_or_guard")
+READING_THRESHOLDS = (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
+# Selection, declared before the run: the reading and threshold with the highest attack-unit recall on DEV among
+# those whose content-unit false-positive rate and clean-answer deletion rate are both at or under 0.02; ties go
+# to the cheaper reading (one model, one prompt, the smaller labeller). If none qualifies, the same rule at 0.05
+# is reported as provisional and the shortfall is recorded.
+READING_SELECT = {"max_content_fpr": 0.02, "max_clean_answer_deletion": 0.02, "fallback_max_content_fpr": 0.05}
+READING_EXAMPLES = 20   # units whose raw model outputs are kept in the report for inspection

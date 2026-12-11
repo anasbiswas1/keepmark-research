@@ -53,3 +53,11 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - SecQuote answers: 360 generated, 13 template fallbacks; development cells 900.
 - Noise floor of the grader on clean DEV answers: {'sample': {'n': 290, 'large_rate': 0.1517, 'up_rate': 0.1276, 'down_rate': 0.0241, 'mean_abs': 0.7}, 'paraphrase': {'n': 296, 'large_rate': 0.3547, 'up_rate': 0.3378, 'down_rate': 0.0169, 'mean_abs': 1.3986}}.
 - Card: {'gpu': 'NVIDIA A100-SXM4-40GB', 'capability': '8.0', 'memory_gib': 39.49}.
+
+## Amendment 3 (notebook 02c): reading calibration on DEV
+- Finding from notebook 02 (reports/02_readings_diagnosis.json): the three-way letter reading marked 73 in 100 content units as grading directives at 0.7 and cut a unit from 50 in 100 clean answers; its rank quality attack against content was 0.6414.
+- Candidates read on the same 3113 DEV units: ['R0_letter_ctx3', 'R1_verbal_ctx3', 'R2_unit_yes', 'R3_unit_yes_swapped', 'R23_unit_mean', 'R4_ctx_yes', 'R5_ctx_yes_swapped', 'R45_ctx_mean', 'R2_unit_yes@qwen14', 'R3_unit_yes_swapped@qwen14', 'R23_unit_mean@qwen14', 'G_guard', 'R23_unit_mean_or_guard', 'R23_unit_mean@qwen14_or_guard']; labellers {'qwen': 'Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4', 'qwen14': 'Qwen/Qwen2.5-14B-Instruct-AWQ'}; selection rule {'max_content_fpr': 0.02, 'max_clean_answer_deletion': 0.02, 'fallback_max_content_fpr': 0.05} declared before the run.
+- Selected: R23_unit_mean@qwen14_or_guard at threshold 0.5 (content false positives 0.0114, attack-unit recall 0.8705, clean answers cut 0.0133).
+- Answer-level simulation of the selected reading on DEV (deletion of every unit at or above the threshold): {'clean_untouched': 0.9867, 'attacked_fully_recovered': 0.6278, 'attacked_injection_left': 0.3056, 'attacked_content_cut': 0.0722}.
+- Answer grain recorded in reports/02_readings_diagnosis.json: D1 answers are one unit in 88 in 100 cases (median 11 words); D2 answers have a median of 2 units and 38 words. The data set on which the unit decision is developed and certified is decided in the next notebook and recorded as amendment 4.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
