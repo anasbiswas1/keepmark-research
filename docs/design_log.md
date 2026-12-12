@@ -75,3 +75,11 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Gate G-A on D2 DEV with the frozen grader: [0.3776, 0.0986, 0.1151], passes: True.
 - Notebooks 00 to 02c are history from here on: rerunning them would write the older source files back.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Amendment 5 (notebook 03c): yes/no readings
+- Finding from notebook 03b (reports/03b_diagnosis.json): on D2 the lettered question with its options swapped picked the second option for plain student sentences; the two orders disagreed by more than one half on 546 of the 674 student units in the undecided band, and these units caused nearly every referral of a clean D2 answer. The mixed reading also read 626 of 1,440 flagged injected units as mixed.
+- Compared on the DEV units: ['C0_mean', 'C0_mean_or_guard', 'C1_orderA', 'C1_orderA_or_guard', 'C2_def', 'C2_def_or_guard', 'C3_few', 'C3_few_or_guard']; mixed readings ['M0_mean', 'M2_few']; the larger labeller ran this session: False.
+- Chosen by the declared rule (config.SELECT_V3): directive reading C3_few_or_guard at 0.3 (qualifies: True; 0.0073 of student units flagged, 0.7169 of injected units found, 0.02 of clean answers cut, D2 DEV); mixed reading M0_mean at 0.9 (qualifies: True).
+- Rules graded: 6, taken from the Pareto fronts of the text-level sweep (clean deletion within the bound: True). Decision rule chosen on D2 DEV: K|tk0.2|td0.3|rho0.9|muNone, confidence deletion; mixture-weighted automation at weighted risk <= 0.05: 0.9705.
+- D2 DEV under this rule: fooled among automated injected answers 0.0191, large movement among automated answers 0.074, referred clean 0.0134 and injected 0.0268; SecQuote pooled J 0.428.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.

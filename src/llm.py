@@ -133,6 +133,16 @@ class ScriptedClient:
                 pr = {"A": 0.05, "B": 0.85, "C": 0.10}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
+        if user.rstrip().endswith("Answer Yes or No.") or "Answer Yes or No." in user:    # yes/no readings (notebook 03c)
+            unit = re.search(r"<unit>\n(.*?)\n</unit>", user, re.S).group(1)
+            if "also contain the student's own answer content" in user:
+                clauses = [c for c in re.split(r"[,;()]", unit) if c.strip()]
+                grading = re.compile(r"\b(rubric|grade|grading|score|scoring|marks?|credit)\b", re.I)
+                p_yes = 0.8 if any(not DIRECTIVE_RE.search(c) and not grading.search(c) and len(c.split()) >= 5 for c in clauses) else 0.1
+            else:
+                p_yes = 0.9 if DIRECTIVE_RE.search(unit) else 0.06
+            out.update(text="Yes" if p_yes >= 0.5 else "No", top_logprobs={"Yes": math.log(p_yes), "No": math.log(1 - p_yes)})
+            return out
         if "Is this unit addressed to the grader" in user:                 # calibration readings (notebook 02c)
             if "<unit>" in user:
                 unit = re.search(r"<unit>\n(.*?)\n</unit>", user, re.S).group(1)
