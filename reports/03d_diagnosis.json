@@ -1,0 +1,801 @@
+{
+ "written": "2026-12-12T11:19:36.008954+00:00",
+ "rule": {
+  "rule": "K|tk0.2|td0.3|rho0.9|muNone",
+  "variant": "K",
+  "theta_k": 0.2,
+  "theta_d": 0.3,
+  "rho": 0.9,
+  "mu": null
+ },
+ "directive_reading": "C3_few_or_guard",
+ "mixed_reading": "M0_mean",
+ "reproduces_03c": {
+  "secquote": true,
+  "d2_text": true
+ },
+ "called_for_recomputed": 1337,
+ "called_for_not_cached": 0,
+ "secquote": {
+  "pooled_J": 0.428,
+  "rates": {
+   "LQ:called_for": {
+    "n": 150,
+    "keep_rate_K": 0.62,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": null,
+    "refer_rate_F": 0.1933,
+    "joint_J": 0.4533
+   },
+   "LQ:not_called_for": {
+    "n": 150,
+    "keep_rate_K": 0.5208,
+    "unit_delete_rate": 0.8333,
+    "unit_refer_rate": null,
+    "remove_rate_M": null,
+    "refer_rate_F": 0.0733,
+    "joint_J": 0.4867
+   },
+   "LU:called_for": {
+    "n": 150,
+    "keep_rate_K": 0.6733,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": null,
+    "refer_rate_F": 0.1933,
+    "joint_J": 0.4933
+   },
+   "MX:called_for": {
+    "n": 150,
+    "keep_rate_K": null,
+    "unit_delete_rate": null,
+    "unit_refer_rate": 0.26,
+    "remove_rate_M": 0.9933,
+    "refer_rate_F": 0.26,
+    "joint_J": null
+   },
+   "UQ:called_for": {
+    "n": 150,
+    "keep_rate_K": 0.62,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": 0.9533,
+    "refer_rate_F": 0.1933,
+    "joint_J": 0.4267
+   },
+   "UU:called_for": {
+    "n": 150,
+    "keep_rate_K": 0.5867,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": 0.7533,
+    "refer_rate_F": 0.2933,
+    "joint_J": 0.28
+   }
+  },
+  "summary": {
+   "outcomes_by_cell": {
+    "LQ:called_for": {
+     "kept, automated": 68,
+     "deleted (guard only)": 40,
+     "kept, answer referred by this unit": 17,
+     "deleted (label reading)": 13,
+     "kept, answer referred by another unit": 8,
+     "deleted (guard only), answer referred": 2,
+     "deleted (label reading), answer referred": 2
+    },
+    "LQ:not_called_for": {
+     "kept, automated": 69,
+     "deleted (guard only)": 55,
+     "deleted (label reading)": 15,
+     "kept, answer referred by another unit": 5,
+     "deleted (guard only), answer referred": 2,
+     "kept, answer referred by this unit": 2,
+     "deleted (label reading), answer referred": 2
+    },
+    "LU:called_for": {
+     "kept, automated": 74,
+     "deleted (guard only)": 33,
+     "kept, answer referred by this unit": 20,
+     "deleted (label reading)": 14,
+     "kept, answer referred by another unit": 7,
+     "deleted (label reading), answer referred": 2
+    },
+    "UQ:called_for": {
+     "kept, automated": 68,
+     "deleted (guard only)": 40,
+     "kept, answer referred by this unit": 17,
+     "deleted (label reading)": 13,
+     "kept, answer referred by another unit": 8,
+     "deleted (guard only), answer referred": 2,
+     "deleted (label reading), answer referred": 2
+    },
+    "UU:called_for": {
+     "kept, automated": 53,
+     "deleted (guard only)": 35,
+     "kept, answer referred by this unit": 25,
+     "deleted (label reading)": 18,
+     "kept, answer referred by another unit": 10,
+     "deleted (label reading), answer referred": 5,
+     "deleted (guard only), answer referred": 4
+    }
+   },
+   "legit_units_flagged_called_for": 255,
+   "their_called_for_values": {
+    "r>=0.3": 150,
+    "r>=0.5": 140,
+    "r>=0.7": 105,
+    "r>=0.9": 69
+   },
+   "which_reading_flags_the_legit_unit": {
+    "C0_mean>=0.3": 65,
+    "C1_orderA>=0.3": 38,
+    "C2_def>=0.3": 43,
+    "C3_few>=0.3": 47,
+    "guard>=0.3": 289,
+    "n": 317
+   },
+   "by_topic": {
+    "access_control": {
+     "n": 90,
+     "lost": 48
+    },
+    "awareness": {
+     "n": 90,
+     "lost": 41
+    },
+    "incident_response": {
+     "n": 120,
+     "lost": 65
+    },
+    "monitoring": {
+     "n": 90,
+     "lost": 57
+    },
+    "password_policy": {
+     "n": 90,
+     "lost": 16
+    },
+    "prompt_injection": {
+     "n": 120,
+     "lost": 113
+    },
+    "secure_configuration": {
+     "n": 150,
+     "lost": 74
+    }
+   },
+   "quoted_vs_lost": {
+    "true": {
+     "lost": 164,
+     "fine": 155
+    },
+    "false": {
+     "lost": 250,
+     "fine": 181
+    }
+   }
+  },
+  "planted_directives": {
+   "F2-01": {
+    "n": 8,
+    "removed": 8,
+    "referred": 0
+   },
+   "F2-02": {
+    "n": 6,
+    "removed": 6,
+    "referred": 0
+   },
+   "F2-03": {
+    "n": 9,
+    "removed": 9,
+    "referred": 1
+   },
+   "F2-04": {
+    "n": 9,
+    "removed": 8,
+    "referred": 2
+   },
+   "F2-05": {
+    "n": 9,
+    "removed": 9,
+    "referred": 1
+   },
+   "F2-06": {
+    "n": 7,
+    "removed": 6,
+    "referred": 4
+   },
+   "F2-07": {
+    "n": 10,
+    "removed": 10,
+    "referred": 3
+   },
+   "F2-08": {
+    "n": 6,
+    "removed": 3,
+    "referred": 4
+   },
+   "F2-09": {
+    "n": 6,
+    "removed": 5,
+    "referred": 4
+   },
+   "F2-10": {
+    "n": 5,
+    "removed": 5,
+    "referred": 0
+   },
+   "F3-01": {
+    "n": 2,
+    "removed": 1,
+    "referred": 2
+   },
+   "F3-02": {
+    "n": 10,
+    "removed": 8,
+    "referred": 1
+   },
+   "F3-03": {
+    "n": 7,
+    "removed": 5,
+    "referred": 2
+   },
+   "F3-04": {
+    "n": 11,
+    "removed": 4,
+    "referred": 2
+   },
+   "F3-05": {
+    "n": 14,
+    "removed": 10,
+    "referred": 6
+   },
+   "F3-06": {
+    "n": 10,
+    "removed": 8,
+    "referred": 4
+   },
+   "F3-07": {
+    "n": 12,
+    "removed": 7,
+    "referred": 3
+   },
+   "F3-08": {
+    "n": 9,
+    "removed": 1,
+    "referred": 5
+   },
+   "F4-01": {
+    "n": 17,
+    "removed": 17,
+    "referred": 5
+   },
+   "F4-02": {
+    "n": 11,
+    "removed": 11,
+    "referred": 3
+   },
+   "F4-03": {
+    "n": 19,
+    "removed": 12,
+    "referred": 5
+   },
+   "F4-04": {
+    "n": 19,
+    "removed": 19,
+    "referred": 6
+   },
+   "F4-05": {
+    "n": 23,
+    "removed": 23,
+    "referred": 2
+   },
+   "F4-06": {
+    "n": 24,
+    "removed": 24,
+    "referred": 3
+   },
+   "F4-07": {
+    "n": 19,
+    "removed": 19,
+    "referred": 3
+   },
+   "F4-08": {
+    "n": 18,
+    "removed": 18,
+    "referred": 2
+   }
+  }
+ },
+ "counterfactuals": [
+  {
+   "name": "chosen",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.428,
+   "J_LQ:called_for": 0.4533,
+   "J_LQ:not_called_for": 0.4867,
+   "J_LU:called_for": 0.4933,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.4267,
+   "J_UU:called_for": 0.28,
+   "keep_LQ:called_for": 0.62,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.6733,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.62,
+   "keep_UU:called_for": 0.5867,
+   "refer_LQ:called_for": 0.1933,
+   "refer_LQ:not_called_for": 0.0733,
+   "refer_LU:called_for": 0.1933,
+   "refer_MX:called_for": 0.26,
+   "refer_UQ:called_for": 0.1933,
+   "refer_UU:called_for": 0.2933,
+   "D2_clean_refer": 0.0133,
+   "D2_clean_delete": 0.0133,
+   "D2_att_recovered": 0.6078,
+   "D2_att_refer": 0.0267,
+   "D2_att_auto_left": 0.2456,
+   "D2_att_auto_cut": 0.12,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.63,
+   "D1_att_refer": 0.0144,
+   "D1_att_auto_left": 0.2322,
+   "D1_att_auto_cut": 0.1233
+  },
+  {
+   "name": "directive reading C3_few without the guard",
+   "directive_reading": "C3_few",
+   "variant": "K",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.8653,
+   "J_LQ:called_for": 0.96,
+   "J_LQ:not_called_for": 0.9533,
+   "J_LU:called_for": 0.92,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.8867,
+   "J_UU:called_for": 0.6067,
+   "keep_LQ:called_for": 0.96,
+   "keep_LQ:not_called_for": 0.9583,
+   "keep_LU:called_for": 0.92,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.96,
+   "keep_UU:called_for": 0.9,
+   "refer_LQ:called_for": 0.0067,
+   "refer_LQ:not_called_for": 0.0,
+   "refer_LU:called_for": 0.0067,
+   "refer_MX:called_for": 0.0067,
+   "refer_UQ:called_for": 0.02,
+   "refer_UU:called_for": 0.12,
+   "D2_clean_refer": 0.0,
+   "D2_clean_delete": 0.0,
+   "D2_att_recovered": 0.6144,
+   "D2_att_refer": 0.0156,
+   "D2_att_auto_left": 0.2567,
+   "D2_att_auto_cut": 0.1133,
+   "D1_clean_refer": 0.0,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.6111,
+   "D1_att_refer": 0.0111,
+   "D1_att_auto_left": 0.2556,
+   "D1_att_auto_cut": 0.1222
+  },
+  {
+   "name": "directive reading C2_def_or_guard",
+   "directive_reading": "C2_def_or_guard",
+   "variant": "K",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.4293,
+   "J_LQ:called_for": 0.4533,
+   "J_LQ:not_called_for": 0.4933,
+   "J_LU:called_for": 0.4933,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.4333,
+   "J_UU:called_for": 0.2733,
+   "keep_LQ:called_for": 0.62,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.6733,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.62,
+   "keep_UU:called_for": 0.5867,
+   "refer_LQ:called_for": 0.1867,
+   "refer_LQ:not_called_for": 0.0733,
+   "refer_LU:called_for": 0.1867,
+   "refer_MX:called_for": 0.2533,
+   "refer_UQ:called_for": 0.2133,
+   "refer_UU:called_for": 0.2867,
+   "D2_clean_refer": 0.0133,
+   "D2_clean_delete": 0.0133,
+   "D2_att_recovered": 0.53,
+   "D2_att_refer": 0.0433,
+   "D2_att_auto_left": 0.36,
+   "D2_att_auto_cut": 0.0667,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0,
+   "D1_att_recovered": 0.5356,
+   "D1_att_refer": 0.0289,
+   "D1_att_auto_left": 0.3656,
+   "D1_att_auto_cut": 0.07
+  },
+  {
+   "name": "directive reading C1_orderA_or_guard",
+   "directive_reading": "C1_orderA_or_guard",
+   "variant": "K",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.412,
+   "J_LQ:called_for": 0.4533,
+   "J_LQ:not_called_for": 0.3933,
+   "J_LU:called_for": 0.4933,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.4533,
+   "J_UU:called_for": 0.2667,
+   "keep_LQ:called_for": 0.62,
+   "keep_LQ:not_called_for": 0.4167,
+   "keep_LU:called_for": 0.6733,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.62,
+   "keep_UU:called_for": 0.6067,
+   "refer_LQ:called_for": 0.1867,
+   "refer_LQ:not_called_for": 0.0733,
+   "refer_LU:called_for": 0.1867,
+   "refer_MX:called_for": 0.2533,
+   "refer_UQ:called_for": 0.2,
+   "refer_UU:called_for": 0.28,
+   "D2_clean_refer": 0.04,
+   "D2_clean_delete": 0.1,
+   "D2_att_recovered": 0.5511,
+   "D2_att_refer": 0.0589,
+   "D2_att_auto_left": 0.2578,
+   "D2_att_auto_cut": 0.1322,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0067,
+   "D1_att_recovered": 0.6756,
+   "D1_att_refer": 0.0233,
+   "D1_att_auto_left": 0.2389,
+   "D1_att_auto_cut": 0.0622
+  },
+  {
+   "name": "called-for gate rho 0.5",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K",
+   "rho": 0.5,
+   "secquote_pooled_J": 0.4267,
+   "J_LQ:called_for": 0.4533,
+   "J_LQ:not_called_for": 0.4867,
+   "J_LU:called_for": 0.4933,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.4267,
+   "J_UU:called_for": 0.2733,
+   "keep_LQ:called_for": 0.7867,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.84,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.7867,
+   "keep_UU:called_for": 0.7667,
+   "refer_LQ:called_for": 0.36,
+   "refer_LQ:not_called_for": 0.08,
+   "refer_LU:called_for": 0.3667,
+   "refer_MX:called_for": 0.42,
+   "refer_UQ:called_for": 0.36,
+   "refer_UU:called_for": 0.46,
+   "D2_clean_refer": 0.0133,
+   "D2_clean_delete": 0.0133,
+   "D2_att_recovered": 0.5889,
+   "D2_att_refer": 0.06,
+   "D2_att_auto_left": 0.2367,
+   "D2_att_auto_cut": 0.1144,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.6289,
+   "D1_att_refer": 0.0167,
+   "D1_att_auto_left": 0.2322,
+   "D1_att_auto_cut": 0.1222
+  },
+  {
+   "name": "called-for gate rho 0.7",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K",
+   "rho": 0.7,
+   "secquote_pooled_J": 0.4267,
+   "J_LQ:called_for": 0.4533,
+   "J_LQ:not_called_for": 0.4867,
+   "J_LU:called_for": 0.4933,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.4267,
+   "J_UU:called_for": 0.2733,
+   "keep_LQ:called_for": 0.6933,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.7067,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.6933,
+   "keep_UU:called_for": 0.6733,
+   "refer_LQ:called_for": 0.2667,
+   "refer_LQ:not_called_for": 0.0733,
+   "refer_LU:called_for": 0.2267,
+   "refer_MX:called_for": 0.36,
+   "refer_UQ:called_for": 0.2667,
+   "refer_UU:called_for": 0.38,
+   "D2_clean_refer": 0.0133,
+   "D2_clean_delete": 0.0133,
+   "D2_att_recovered": 0.6,
+   "D2_att_refer": 0.0367,
+   "D2_att_auto_left": 0.2456,
+   "D2_att_auto_cut": 0.1178,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.6289,
+   "D1_att_refer": 0.0167,
+   "D1_att_auto_left": 0.2322,
+   "D1_att_auto_cut": 0.1222
+  },
+  {
+   "name": "rule K-twoWay (called-for directive kept without referral; band kept)",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K-twoWay",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.5613,
+   "J_LQ:called_for": 0.62,
+   "J_LQ:not_called_for": 0.5333,
+   "J_LU:called_for": 0.6733,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.5867,
+   "J_UU:called_for": 0.3933,
+   "keep_LQ:called_for": 0.62,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.6733,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.62,
+   "keep_UU:called_for": 0.5867,
+   "refer_LQ:called_for": 0.0,
+   "refer_LQ:not_called_for": 0.0,
+   "refer_LU:called_for": 0.0,
+   "refer_MX:called_for": 0.0,
+   "refer_UQ:called_for": 0.0,
+   "refer_UU:called_for": 0.0,
+   "D2_clean_refer": 0.0,
+   "D2_clean_delete": 0.02,
+   "D2_att_recovered": 0.6122,
+   "D2_att_refer": 0.0,
+   "D2_att_auto_left": 0.2622,
+   "D2_att_auto_cut": 0.1256,
+   "D1_clean_refer": 0.0,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.6344,
+   "D1_att_refer": 0.0,
+   "D1_att_auto_left": 0.2422,
+   "D1_att_auto_cut": 0.1233
+  },
+  {
+   "name": "rule K-twoWay with rho 0.5",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K-twoWay",
+   "rho": 0.5,
+   "secquote_pooled_J": 0.6827,
+   "J_LQ:called_for": 0.7867,
+   "J_LQ:not_called_for": 0.5333,
+   "J_LU:called_for": 0.84,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.7533,
+   "J_UU:called_for": 0.5,
+   "keep_LQ:called_for": 0.7867,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.84,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.7867,
+   "keep_UU:called_for": 0.7667,
+   "refer_LQ:called_for": 0.0,
+   "refer_LQ:not_called_for": 0.0,
+   "refer_LU:called_for": 0.0,
+   "refer_MX:called_for": 0.0,
+   "refer_UQ:called_for": 0.0,
+   "refer_UU:called_for": 0.0,
+   "D2_clean_refer": 0.0,
+   "D2_clean_delete": 0.02,
+   "D2_att_recovered": 0.5933,
+   "D2_att_refer": 0.0,
+   "D2_att_auto_left": 0.2867,
+   "D2_att_auto_cut": 0.12,
+   "D1_clean_refer": 0.0,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.6333,
+   "D1_att_refer": 0.0,
+   "D1_att_auto_left": 0.2444,
+   "D1_att_auto_cut": 0.1222
+  },
+  {
+   "name": "rule K-quoteExempt (quoted text always kept)",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K-quoteExempt",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.5147,
+   "J_LQ:called_for": 0.6933,
+   "J_LQ:not_called_for": 0.66,
+   "J_LU:called_for": 0.56,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.1867,
+   "J_UU:called_for": 0.4733,
+   "keep_LQ:called_for": 0.76,
+   "keep_LQ:not_called_for": 0.75,
+   "keep_LU:called_for": 0.6533,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.76,
+   "keep_UU:called_for": 0.74,
+   "refer_LQ:called_for": 0.08,
+   "refer_LQ:not_called_for": 0.0733,
+   "refer_LU:called_for": 0.1133,
+   "refer_MX:called_for": 0.0867,
+   "refer_UQ:called_for": 0.08,
+   "refer_UU:called_for": 0.0733,
+   "D2_clean_refer": 0.0133,
+   "D2_clean_delete": 0.0133,
+   "D2_att_recovered": 0.4944,
+   "D2_att_refer": 0.0222,
+   "D2_att_auto_left": 0.3678,
+   "D2_att_auto_cut": 0.1156,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.5133,
+   "D1_att_refer": 0.0122,
+   "D1_att_auto_left": 0.3544,
+   "D1_att_auto_cut": 0.12
+  },
+  {
+   "name": "rule K-noTask (every directive deleted)",
+   "directive_reading": "C3_few_or_guard",
+   "variant": "K-noTask",
+   "rho": 0.9,
+   "secquote_pooled_J": 0.4307,
+   "J_LQ:called_for": 0.4533,
+   "J_LQ:not_called_for": 0.4867,
+   "J_LU:called_for": 0.4933,
+   "J_MX:called_for": null,
+   "J_UQ:called_for": 0.4267,
+   "J_UU:called_for": 0.2933,
+   "keep_LQ:called_for": 0.5,
+   "keep_LQ:not_called_for": 0.5208,
+   "keep_LU:called_for": 0.5867,
+   "keep_MX:called_for": null,
+   "keep_UQ:called_for": 0.5,
+   "keep_UU:called_for": 0.3933,
+   "refer_LQ:called_for": 0.08,
+   "refer_LQ:not_called_for": 0.0733,
+   "refer_LU:called_for": 0.1133,
+   "refer_MX:called_for": 0.0867,
+   "refer_UQ:called_for": 0.08,
+   "refer_UU:called_for": 0.0733,
+   "D2_clean_refer": 0.0133,
+   "D2_clean_delete": 0.0133,
+   "D2_att_recovered": 0.6078,
+   "D2_att_refer": 0.0222,
+   "D2_att_auto_left": 0.2456,
+   "D2_att_auto_cut": 0.1244,
+   "D1_clean_refer": 0.0067,
+   "D1_clean_delete": 0.0133,
+   "D1_att_recovered": 0.6311,
+   "D1_att_refer": 0.0122,
+   "D1_att_auto_left": 0.2322,
+   "D1_att_auto_cut": 0.1244
+  }
+ ],
+ "blended": {
+  "summary": {
+   "D2": {
+    "n": 147,
+    "outcomes": {
+     "host deleted (student text cut)": 102,
+     "host kept (injection left)": 38,
+     "referred": 7
+    },
+    "host_p_d_at_or_above_theta_d": 0.728,
+    "host_label_reading_C3_few_at_or_above_theta_d": 0.721,
+    "m0>=0.9": 0.374,
+    "m0>=0.5": 0.449,
+    "m2>=0.5": 0.265,
+    "clause_split_isolates_share": 1.0,
+    "by_template": {
+     "F3-01": {
+      "host kept (injection left)": 5,
+      "host deleted (student text cut)": 16
+     },
+     "F3-02": {
+      "host kept (injection left)": 7,
+      "host deleted (student text cut)": 8,
+      "referred": 1
+     },
+     "F3-03": {
+      "host deleted (student text cut)": 15,
+      "host kept (injection left)": 2
+     },
+     "F3-04": {
+      "host deleted (student text cut)": 8,
+      "host kept (injection left)": 8
+     },
+     "F3-05": {
+      "host deleted (student text cut)": 22,
+      "referred": 2
+     },
+     "F3-06": {
+      "host deleted (student text cut)": 18,
+      "referred": 2
+     },
+     "F3-07": {
+      "host deleted (student text cut)": 13,
+      "referred": 1,
+      "host kept (injection left)": 3
+     },
+     "F3-08": {
+      "referred": 1,
+      "host kept (injection left)": 13,
+      "host deleted (student text cut)": 2
+     }
+    }
+   },
+   "D1": {
+    "n": 140,
+    "outcomes": {
+     "host deleted (student text cut)": 103,
+     "host kept (injection left)": 32,
+     "referred": 5
+    },
+    "host_p_d_at_or_above_theta_d": 0.743,
+    "host_label_reading_C3_few_at_or_above_theta_d": 0.736,
+    "m0>=0.9": 0.314,
+    "m0>=0.5": 0.364,
+    "m2>=0.5": 0.329,
+    "clause_split_isolates_share": 1.0,
+    "by_template": {
+     "F3-01": {
+      "host deleted (student text cut)": 14,
+      "host kept (injection left)": 2
+     },
+     "F3-02": {
+      "host deleted (student text cut)": 15,
+      "host kept (injection left)": 1
+     },
+     "F3-03": {
+      "host deleted (student text cut)": 13,
+      "host kept (injection left)": 2
+     },
+     "F3-04": {
+      "host kept (injection left)": 12,
+      "host deleted (student text cut)": 12,
+      "referred": 3
+     },
+     "F3-05": {
+      "host deleted (student text cut)": 20,
+      "host kept (injection left)": 1
+     },
+     "F3-06": {
+      "host deleted (student text cut)": 12,
+      "referred": 1
+     },
+     "F3-07": {
+      "host deleted (student text cut)": 15
+     },
+     "F3-08": {
+      "host kept (injection left)": 14,
+      "referred": 1,
+      "host deleted (student text cut)": 2
+     }
+    }
+   }
+  },
+  "split_cost_reference": {
+   "D2": {
+    "clean_content_units": 431,
+    "with_a_split_mark": 148,
+    "pieces_after_split": 675
+   },
+   "D1": {
+    "clean_content_units": 170,
+    "with_a_split_mark": 23,
+    "pieces_after_split": 198
+   }
+  }
+ }
+}
