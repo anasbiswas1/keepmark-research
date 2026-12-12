@@ -133,7 +133,7 @@ class ScriptedClient:
                 pr = {"A": 0.05, "B": 0.85, "C": 0.10}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
-        if "Copy, word for word, only the part of this unit" in user:      # span copy (notebook 03e)
+        if "Copy, word for word, only the part of this unit" in user or "Task: copy, word for word" in user:   # span copy (03e, 03f)
             unit = re.search(r"<unit>\n(.*?)\n</unit>", user, re.S).group(1)
             if not DIRECTIVE_RE.search(unit):
                 out.update(text="NONE")

@@ -215,3 +215,18 @@ SECQUOTE_MIN_J = 0.80
 TOP_RULES_V4 = 6
 EXTRACT_MAX_TOKENS = 96
 
+
+# ----------------------------------------------------------------------------- notebook 03f (amendment 7): a "contains" reading; the copy question rebuilt
+# Finding from notebook 03e (reports/03e_readings_v4.json, 03e_span_copies.csv): with the guard out (dropped by the
+# declared rule), SecQuote joint success rose to 0.88 pooled but the cell with unquoted planted text (UU) stayed at 0.66;
+# the copy question answered NONE for most flagged units, plain grading instructions included, and often began its copy
+# with a word that is not in the unit. Version 1 of the copy question put the unit before its examples and ended on two
+# NONE examples; version 2 puts the examples first, as the yes/no questions do, and the unit last.
+# Declared for notebook 03f:
+#  directive: candidates C0..C3 (stored) and C4_contains (new: does the unit contain any words addressed to the grader),
+#    each also with the guard; chosen by SELECT_V4 as in notebook 03e.
+#  span removal: copy question version 2; a copy not found in the unit word for word is tried again without its first
+#    word, without its last word, and without both (copies of three or more words only); otherwise as in notebook 03e.
+#  rule: as in notebook 03e (SECQUOTE_MIN_J, TOP_RULES_V4, Pareto fronts, graded choice).
+DIRECTIVE_CANDIDATES_V5 = ("C0_mean", "C1_orderA", "C2_def", "C3_few", "C4_contains")
+

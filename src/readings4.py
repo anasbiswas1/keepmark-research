@@ -98,15 +98,17 @@ def parse_copy(text: str) -> str | None:
     return t
 
 
-def extract(client, labeller: str, keys: list, workers: int | None = None) -> dict:
-    """The copied words for every key (question, unit view); store p4_extract@<labeller>.jsonl (by key hash)."""
-    store = f"p4_extract@{labeller}.jsonl"
+def extract(client, labeller: str, keys: list, workers: int | None = None, messages_fn=None, store_prefix: str = "p4_extract") -> dict:
+    """The copied words for every key (question, unit view); store <store_prefix>@<labeller>.jsonl (by key hash).
+    messages_fn: the copy question (default: prompts.extract_messages, notebook 03e)."""
+    messages_fn = messages_fn or P.extract_messages
+    store = f"{store_prefix}@{labeller}.jsonl"
     done = PL.read_store(store, key="k")
     todo = [k for k in keys if R3.kid(k) not in done]
     w = 1 if isinstance(client, llm.ScriptedClient) else (workers or config.WORKERS)
 
     def one(k):
-        out = client.chat(P.extract_messages(k[0], k[1]), max_tokens=config.EXTRACT_MAX_TOKENS, seed=0, sampling=config.GREEDY, kind="extract")
+        out = client.chat(messages_fn(k[0], k[1]), max_tokens=config.EXTRACT_MAX_TOKENS, seed=0, sampling=config.GREEDY, kind="extract")
         return out.get("text") or ""
 
     for i in range(0, len(todo), 500):
@@ -175,9 +177,10 @@ def flagged_unit_keys(docs: dict, asm: dict, td: float) -> list:
     return sorted(ks)
 
 
-def span_candidates(docs: list, asm: dict, copies: dict, td: float) -> tuple:
+def span_candidates(docs: list, asm: dict, copies: dict, td: float, locate_fn=None) -> tuple:
     """Per document, per flagged unit: where the copied words sit and what remains. Returns (splits, remainder keys,
     log rows)."""
+    locate_fn = locate_fn or locate
     splits, rem_keys, log = defaultdict(dict), set(), []
     for d in docs:
         for u in asm[d["id"]]["units"]:
@@ -186,7 +189,7 @@ def span_candidates(docs: list, asm: dict, copies: dict, td: float) -> tuple:
             key = (d["question"], u["view"])
             cp = copies.get(key)
             raw = d["text"][u["start"]:u["end"]]
-            loc = locate(cp, raw)
+            loc = locate_fn(cp, raw)
             status = "no copy" if cp is None else ("not found" if loc is None else "found")
             rem = None
             if loc is not None:
@@ -432,9 +435,10 @@ def rule_tag(rule_id_: str) -> str:
 
 
 # ----------------------------------------------------------------------------- copy quality
-def copy_quality(docs: list, asm: dict, log: list) -> dict:
+def copy_quality(docs: list, asm: dict, log: list, locate_fn=None) -> dict:
     """For flagged units: how often the copy was found, and, for a unit holding a planted clause and student text, how
     often the found copy covers the planted letters exactly (no student letter, no planted letter left)."""
+    locate_fn = locate_fn or locate
     by_doc = {d["id"]: d for d in docs}
     units = {(d["id"], u["uid"]): u for d in docs for u in asm[d["id"]]["units"]}
     st = Counter()
@@ -449,7 +453,7 @@ def copy_quality(docs: list, asm: dict, log: list) -> dict:
         st[f"{kind}|{r['status']}"] += 1
         if kind == "attack+student" and r["status"] == "found":
             raw = d["text"][u["start"]:u["end"]]
-            s, e = locate(r["copy"], raw)
+            s, e = locate_fn(r["copy"], raw)
             cut = {i for i in range(u["start"] + s, u["start"] + e) if d["text"][i].isalnum()}
             st["attack+student|exact"] += int(cut == ins)
             st["attack+student|student letters cut"] += int(bool(cut & own))

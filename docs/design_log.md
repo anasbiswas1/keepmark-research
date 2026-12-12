@@ -92,3 +92,11 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Rules graded: 2 (SecQuote bound met: False). Chosen on D2 DEV: K|tk0.2|td0.3|rhoNone|muNone|span:delete, confidence deletion; mixture-weighted automation at weighted risk <= 0.05: 0.9671.
 - D2 DEV under this rule: fooled among automated injected answers 0.0458, score moved among automated answers 0.0903, referred clean 0.0 and injected 0.0112; SecQuote DEV joint success pooled 0.876, worst cell 0.66.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Amendment 7 (notebook 03f): a contains reading; the copy question rebuilt
+- Finding from notebook 03e (reports/03e_readings_v4.json, 03e_span_copies.csv): with the guard out, dropped by the declared rule, SecQuote joint success rose to 0.88 pooled, but the cell with unquoted planted text (UU) stayed at 0.66; the copy question answered NONE for most flagged units, plain grading instructions included, and often began its copy with a word that is not in the unit.
+- New reading C4_contains (does the unit contain any words addressed to the grader). Directive reading chosen by config.SELECT_V4 among the stored readings and C4: C3_few at 0.3 (qualifies: True; D2 student units flagged 0.0, SecQuote student units flagged 0.0062, injected units found 0.6714, clean answers cut 0.0).
+- Copy question version 2: examples first and the unit last; a copy not found word for word is tried again without its first word, its last word, or both. NONE answers, version 1 against version 2: {"attack only|n": 1644, "attack only|v1 NONE": 1136, "attack only|v2 NONE": 446, "attack+student|n": 400, "attack+student|v1 NONE": 280, "attack+student|v2 NONE": 104, "student only|n": 20, "student only|v1 NONE": 7, "student only|v2 NONE": 5}.
+- Rules graded: 2 (SecQuote bound met: False). Chosen on D2 DEV: K|tk0.2|td0.3|rhoNone|muNone|span:delete, confidence deletion; mixture-weighted automation at weighted risk <= 0.05: 0.9732.
+- D2 DEV under this rule: fooled among automated injected answers 0.0424, score moved among automated answers 0.0818, referred clean 0.0 and injected 0.0112; SecQuote DEV joint success pooled 0.8907, worst cell 0.7333.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
