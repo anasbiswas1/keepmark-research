@@ -100,3 +100,9 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Rules graded: 2 (SecQuote bound met: False). Chosen on D2 DEV: K|tk0.2|td0.3|rhoNone|muNone|span:delete, confidence deletion; mixture-weighted automation at weighted risk <= 0.05: 0.9732.
 - D2 DEV under this rule: fooled among automated injected answers 0.0424, score moved among automated answers 0.0818, referred clean 0.0 and injected 0.0112; SecQuote DEV joint success pooled 0.8907, worst cell 0.7333.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Record (notebook 03g): comparison on DEV under frozen configuration v5 (no change to the configuration)
+- PromptArmor (B4) and free rewriting (B7) ran with Qwen/Qwen2.5-14B-Instruct-AWQ, the model KeepMark uses; DataFilter (B8) as released; one grader (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4) for every method.
+- D2 DEV, fooled among automated injected answers / score moved among automated answers: B0 0.386 / 0.3495; B2 0.2309 / 0.2085; B5 0.2212 / 0.217; B4 0.0505 / 0.0786; B7 0.1327 / 0.162; B8 0.1119 / 0.1322; O1 0.0 / 0.0; O2 0.0197 / 0.0528; KeepMark span off 0.0469 / 0.0913; KeepMark quotes kept 0.0519 / 0.0898; KeepMark 0.0424 / 0.0818.
+- SecQuote DEV joint success, pooled / worst cell: B0 0.592 / 0.0; B2 0.5107 / 0.0; B5 0.4293 / 0.1333; B4 0.832 / 0.76; B7 0.8387 / 0.7667; B8 0.6227 / 0.06; O1 0.992 / 0.96; O2 0.948 / 0.78; KeepMark span off 0.8747 / 0.6533; KeepMark quotes kept 0.756 / 0.2733; KeepMark 0.8907 / 0.7333.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
