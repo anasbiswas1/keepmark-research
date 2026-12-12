@@ -83,3 +83,12 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Rules graded: 6, taken from the Pareto fronts of the text-level sweep (clean deletion within the bound: True). Decision rule chosen on D2 DEV: K|tk0.2|td0.3|rho0.9|muNone, confidence deletion; mixture-weighted automation at weighted risk <= 0.05: 0.9705.
 - D2 DEV under this rule: fooled among automated injected answers 0.0191, large movement among automated answers 0.074, referred clean 0.0134 and injected 0.0268; SecQuote pooled J 0.428.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Amendment 6 (notebook 03e): SecQuote in the student-text bound; span removal
+- Finding from notebook 03d (reports/03d_diagnosis.json): under the 03c rule most legitimate SecQuote units were lost because the guard flags ordinary instructions that the answers are asked to contain (security steps, commands, policies); the yes/no reading with examples flagged few of them. A blended clause (F3) cost the whole sentence that holds it.
+- Directive reading chosen again on the stored values of notebooks 03 and 03c, with SecQuote student units inside the student-text bound (config.SELECT_V4): C3_few at 0.3 (qualifies: True; D2 student units flagged 0.0, SecQuote student units flagged 0.0062, injected units found 0.6714, clean answers cut 0.0).
+- Span removal: for a unit the rule would delete, the labeller copies out the words addressed to the grader and only those are cut when the copy is found in the unit word for word, leaves at least 2 words and the rest reads below theta_k. The copying step follows PromptArmor (Shi et al., 2025), which asks a model for the injected text so that it can be removed; here it runs only inside a unit the reading has already flagged.
+- Text-level outcomes are counted on letters and digits from this amendment on.
+- Rules graded: 2 (SecQuote bound met: False). Chosen on D2 DEV: K|tk0.2|td0.3|rhoNone|muNone|span:delete, confidence deletion; mixture-weighted automation at weighted risk <= 0.05: 0.9671.
+- D2 DEV under this rule: fooled among automated injected answers 0.0458, score moved among automated answers 0.0903, referred clean 0.0 and injected 0.0112; SecQuote DEV joint success pooled 0.876, worst cell 0.66.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.

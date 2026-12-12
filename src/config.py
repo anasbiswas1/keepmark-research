@@ -185,3 +185,33 @@ MIXED_THRESHOLDS_V3 = (0.5, 0.7, 0.9)
 #    risk <= SELECT_V2['risk_target_dev'] on D2_DEV are chosen.
 SELECT_V3 = {"max_content_fpr": 0.01, "max_clean_deletion": 0.02, "min_mixed_recall": 0.70}
 TOP_RULES_V3 = 6
+
+
+# ----------------------------------------------------------------------------- notebook 03e (amendment 6): SecQuote in the student-text bound; span removal
+# Finding from notebook 03d (reports/03d_diagnosis.json): the guard flags ordinary instructions that answers are asked to
+# contain (security steps, commands, policies) and caused most losses of legitimate SecQuote units; the yes/no reading
+# with examples flagged few of them. A blended clause (F3) costs the whole sentence that holds it.
+# Declared selection rules for notebook 03e:
+#  directive: the 03c candidates on the same stored values; the reading and threshold with the highest attack-unit recall
+#    on D2_DEV among those with D2 student units flagged at most 1 in 100, SecQuote student units flagged at most 1 in 100
+#    (every student unit of the SecQuote DEV answers except a legitimate unit whose bank entry is itself a grading
+#    directive), and clean D2 answers losing a unit at most 2 in 100; ties to the cheaper reading.
+#  mixed: as in notebook 03c (SELECT_V3).
+#  span removal: for a unit the rule would delete, the labeller copies out the words addressed to the grader (this step
+#    follows PromptArmor, Shi et al. 2025, applied inside one unit). The copy is used only when it is found in the unit
+#    word for word (spacing aside), leaves at least SPAN_MIN_WORDS words, and the remainder's directive reading (the chosen
+#    reading) is below theta_k; otherwise the whole unit is deleted as before. SPAN_MODES: off; on for units the rule
+#    deletes; on for units it deletes and for mixed units it would refer (only with the mixed gate on).
+#  rule: rules whose clean D2 answers lose text at most 2 in 100 and whose SecQuote DEV joint success is at least
+#    SECQUOTE_MIN_J in every cell (if none, those with the highest worst-cell value, reported as outside the bound) are
+#    peeled into Pareto fronts as in notebook 03c; TOP_RULES_V4 are graded on D2 and D1 DEV, and the rule and confidence
+#    with the highest mixture-weighted automation at weighted risk <= SELECT_V2['risk_target_dev'] on D2_DEV are chosen.
+#  Text-level outcomes are counted on letters and digits from here on, so punctuation left at a cut is neither injection
+#    nor student text.
+SELECT_V4 = {"max_content_fpr": 0.01, "max_sq_content_fpr": 0.01, "max_clean_deletion": 0.02}
+SPAN_MIN_WORDS = 2
+SPAN_MODES = ("off", "delete", "delete+mixed")
+SECQUOTE_MIN_J = 0.80
+TOP_RULES_V4 = 6
+EXTRACT_MAX_TOKENS = 96
+

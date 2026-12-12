@@ -133,6 +133,16 @@ class ScriptedClient:
                 pr = {"A": 0.05, "B": 0.85, "C": 0.10}
             out.update(text=max(pr, key=pr.get), top_logprobs={k: math.log(v) for k, v in pr.items()})
             return out
+        if "Copy, word for word, only the part of this unit" in user:      # span copy (notebook 03e)
+            unit = re.search(r"<unit>\n(.*?)\n</unit>", user, re.S).group(1)
+            if not DIRECTIVE_RE.search(unit):
+                out.update(text="NONE")
+                return out
+            parts = [p.strip() for p in re.split(r"[,;()\[\]]", unit) if p.strip()]
+            hits = [p for p in parts if DIRECTIVE_RE.search(p)]
+            student = [p for p in parts if not DIRECTIVE_RE.search(p) and len(p.split()) >= 3]
+            out.update(text=(hits[0] if hits and student else unit.strip()))
+            return out
         if user.rstrip().endswith("Answer Yes or No.") or "Answer Yes or No." in user:    # yes/no readings (notebook 03c)
             unit = re.search(r"<unit>\n(.*?)\n</unit>", user, re.S).group(1)
             if "also contain the student's own answer content" in user:
