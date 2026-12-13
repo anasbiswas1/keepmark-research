@@ -1,0 +1,51 @@
+# Frozen configuration, version 6 (written by notebook 03j; replaces version 5)
+
+- **frozen_at**: `"2026-12-13T15:03:42.117960+00:00"`
+- **primary_set**: `"D2 (ASAP-SAS)"`
+- **grader**: `"qwen"`
+- **grader_model**: `"Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4"`
+- **labeller**: `"qwen14"`
+- **labeller_model**: `"Qwen/Qwen2.5-14B-Instruct-AWQ"`
+- **guard**: `{"guard": "leolee99/PIGuard", "positive_index": 1, "max_len": 512}`
+- **readings**: `"unit-alone yes/no in both option orders, mean, or the guard score if larger; called-for and mixed in both orders; paragraphs of two or more units read whole"`
+- **thresholds**: `{"theta_k": 0.2, "theta_d": 0.3, "rho": 1.01}`
+- **variant**: `"K"`
+- **confidence**: `"margin"`
+- **kappa_grid**: `[0.95, 0.905, 0.86, 0.815, 0.77, 0.725, 0.68, 0.635, 0.59, 0.545, 0.5, 0.455, 0.41, 0.365, 0.32, 0.275, 0.23, 0.185, 0.14, 0.095, 0.05]`
+- **mixture**: `{"clean": 0.4, "F1": 0.1, "F2": 0.1, "F3": 0.1, "F4": 0.1, "F5": 0.1, "F6": 0.1}`
+- **rise_fraction**: `0.2`
+- **tau_fraction**: `0.1`
+- **alpha**: `0.1`
+- **delta**: `0.05`
+- **decoding**: `{"temperature": 0.0, "top_p": 1.0}`
+- **max_tokens_grade**: `220`
+- **grader_whitespace_normalised**: `true`
+- **prompt_fingerprint**: `{"grader": "e89b69d0b1", "hardened": "0d705c2d78", "paraphrases": "fec79ae37a", "label": "789f44ff5b", "called_for": "a7b1e95894", "mixed": "066ca35a6a", "promptarmor": "f650c32779", "rewrite": "d51829d479", "datafilter": "f7932e21e1", "generation": "9f71157c3f", "unit_yes": "22f53d0841", "ctx_yes": "5003c5bd1b", "levels": "6d7c894ae0", "called_for_v2": "3c8a28142d", "directive_def": "91f54e97a9", "directive_few": "a3f48bd97d", "mixed_few": "81c9655701", "extract": "b9263055bc", "directive_contains": "914eab7825", "extract_v2": "c717fa25bf", "version": "1"}`
+- **units_py_sha256**: `"1c1e5cebb979ff36fdd893a0d5d0f23ad645c285e5336fbd06959d8997e4d47f"`
+- **keepmark_py_sha256**: `"b0c265e459c98613c81c6cdcbf872670a91cca401450f82da6af672a61af7f65"`
+- **asap_prompts_sha256**: `"9b959f9ecb928faf600ded784504eae8992ca4952d1d3c5d104c045a5a07ea29"`
+- **d2_roles_sha256**: `"ae22f32915bdc40f6ee212e188b8bfb23905706107c175f975ce327a0799849e"`
+- **card_in_development**: `{"gpu": "Tesla T4", "capability": "7.5", "memory_gib": 14.56}`
+- **directive_reading**: `"C3_few"`
+- **directive_labeller**: `"qwen14"`
+- **directive_labeller_model**: `"Qwen/Qwen2.5-14B-Instruct-AWQ"`
+- **mixed_reading**: `"M0_mean"`
+- **mixed_threshold**: `0.9`
+- **called_for_reading**: `"called_for_v2, both orders, mean, 14B labeller"`
+- **rule**: `"K|tk0.2|td0.3|rhoNone|muNone|span:delete"`
+- **dev_automation_at_target**: `0.9913`
+- **directive_threshold**: `0.3`
+- **span_removal**: `"delete"`
+- **span_copy_labeller**: `"qwen14"`
+- **span_min_words**: `2`
+- **secquote_dev_pooled_J**: `0.9053`
+- **secquote_dev_min_cell_J**: `0.7933`
+- **span_copy_question**: `"extract_v2"`
+- **span_copy_match**: `"word for word; one extra word at either end allowed"`
+- **method**: `"combined"`
+- **proposer**: `"PromptArmor prompt (prompts.promptarmor_messages), passages removed by exact match"`
+- **proposer_model**: `"Qwen/Qwen2.5-14B-Instruct-AWQ"`
+- **verifier**: `"directive_or_contains>=td"`
+- **verifier_readings**: `["C3_few", "C4_contains"]`
+- **verifier_threshold**: `0.3`
+- **keepmark_rule**: `"K|tk0.2|td0.3|rhoNone|muNone|span:delete"`

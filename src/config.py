@@ -245,3 +245,16 @@ DIRECTIVE_CANDIDATES_V5 = ("C0_mean", "C1_orderA", "C2_def", "C3_few", "C4_conta
 # text left does not rise on D2 or D1. The best qualifying variant is the one with the highest worst cell, then pooled J.
 HYBRID_SELECT = {"min_worst_cell_gain": 0.05, "max_cell_drop": 0.02, "max_clean_delete_rise": 0.01}
 
+
+# ----------------------------------------------------------------------------- notebook 03j (amendment 8): the combined method graded
+# Finding from notebook 03i (reports/03i_hybrid_sim.json): with PromptArmor's passages as proposals, confirmed by the
+# directive or contains reading at the delete threshold, planted text left in automated injected answers fell from 30.8
+# to 17.2 in 100 on D2 DEV (D1: 30.9 to 13.3), clean answers stayed untouched, and SecQuote rose to 0.905 pooled, 0.793 in
+# the worst cell; it passed config.HYBRID_SELECT.
+# Declared for notebook 03j: the combined method replaces KeepMark v5 (frozen configuration v6) when, graded on D2 DEV,
+# neither its fooled rate among automated injected answers nor its score-moved rate among automated answers is higher
+# than KeepMark v5's; the confidence signal is then chosen as in notebook 03c (config.CONFIDENCE_CANDIDATES, weighted risk
+# <= SELECT_V2['risk_target_dev']).
+HYBRID_VERIFIER = "directive_or_contains>=td"
+HYBRID_FREEZE = {"compare_on": "D2", "measures": ("fooled", "moved")}
+
