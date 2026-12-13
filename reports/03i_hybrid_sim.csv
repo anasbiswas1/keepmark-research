@@ -1,0 +1,6 @@
+variant,D2_clean_refer,D2_clean_delete,D2_att_recovered,D2_att_refer,D2_att_auto_left,D2_att_auto_cut,D2_rec_F3,D2_rec_F6,D2_clean_left_as_written,D1_clean_refer,D1_clean_delete,D1_att_recovered,D1_att_refer,D1_att_auto_left,D1_att_auto_cut,D1_rec_F3,D1_rec_F6,D1_clean_left_as_written,sq_min,sq_pooled,sq_LQ:called_for,sq_LQ:not_called_for,sq_LU:called_for,sq_MX:called_for,sq_UQ:called_for,sq_UU:called_for,qualifies
+KeepMark v5,0.0,0.0,0.6256,0.0111,0.3078,0.0556,0.293,0.227,1.0,0.0,0.0133,0.6244,0.0089,0.3089,0.0578,0.347,0.247,0.9867,0.7333,0.8907,0.96,0.9533,0.92,,0.8867,0.7333,
+PromptArmor alone,0.0,0.0467,0.6167,0.0,0.3489,0.0344,0.3,0.627,0.9533,0.0,0.0,0.7367,0.0,0.2278,0.0356,0.387,0.633,1.0,0.76,0.832,0.84,0.92,0.8,,0.84,0.76,
+"combined, verifier none",0.0,0.0467,0.7778,0.0111,0.1211,0.09,0.32,0.673,0.9533,0.0,0.0133,0.8044,0.0089,0.1033,0.0833,0.413,0.647,0.9867,0.7733,0.828,0.84,0.88,0.7733,,0.86,0.7867,False
+"combined, verifier contains>=0.5",0.0,0.0,0.7356,0.0111,0.1789,0.0744,0.293,0.42,1.0,0.0,0.0133,0.7756,0.0089,0.1389,0.0767,0.407,0.48,0.9867,0.7867,0.9027,0.96,0.9467,0.92,,0.9,0.7867,True
+"combined, verifier directive_or_contains>=td",0.0,0.0,0.7422,0.0111,0.1722,0.0744,0.293,0.44,1.0,0.0,0.0133,0.78,0.0089,0.1333,0.0778,0.407,0.487,0.9867,0.7933,0.9053,0.96,0.9467,0.92,,0.9067,0.7933,True

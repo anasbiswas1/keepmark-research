@@ -230,3 +230,18 @@ EXTRACT_MAX_TOKENS = 96
 #  rule: as in notebook 03e (SECQUOTE_MIN_J, TOP_RULES_V4, Pareto fronts, graded choice).
 DIRECTIVE_CANDIDATES_V5 = ("C0_mean", "C1_orderA", "C2_def", "C3_few", "C4_contains")
 
+
+# ----------------------------------------------------------------------------- notebook 03i: simulation of the combined method (CPU)
+# Finding from notebooks 03g and 03h (reports/03h_analysis.json): against PromptArmor with the same 14B model, KeepMark v5
+# removes injections no better (differences within the 95% intervals) but keeps legitimate instructions the question
+# asks for more often (SecQuote +12 points in two cells); PromptArmor leaves less planted text in the cell with unquoted
+# planted text, where KeepMark stays at 0.73.
+# Declared for notebook 03i: PromptArmor's passages (notebook 03g) are proposals; a proposal is cut only when the
+# question-aware reading of a sentence it touches confirms it (verifiers in hybrid3i.VERIFIERS: none; the contains
+# reading at 0.5 or more; the directive or contains reading at the delete threshold or more); KeepMark v5's own cuts and
+# referrals stay. A variant goes to a graded GPU round only if, against KeepMark v5 on DEV: its worst SecQuote cell rises
+# by at least min_worst_cell_gain, no SecQuote cell falls by more than max_cell_drop, the share of clean D2 and D1 answers
+# losing student text rises by at most max_clean_delete_rise, and the share of automated injected answers with planted
+# text left does not rise on D2 or D1. The best qualifying variant is the one with the highest worst cell, then pooled J.
+HYBRID_SELECT = {"min_worst_cell_gain": 0.05, "max_cell_drop": 0.02, "max_clean_delete_rise": 0.01}
+
