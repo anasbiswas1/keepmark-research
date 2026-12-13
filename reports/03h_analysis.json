@@ -1,0 +1,423 @@
+{
+ "written": "2026-12-13T00:04:05.578964+00:00",
+ "rule": "K|tk0.2|td0.3|rhoNone|muNone|span:delete",
+ "bootstrap": {
+  "D2: KeepMark - B4": {
+   "fooled": {
+    "diff": -0.0081,
+    "lo": -0.0269,
+    "hi": 0.0108
+   },
+   "moved": {
+    "diff": 0.0032,
+    "lo": -0.0204,
+    "hi": 0.0266
+   },
+   "clean_altered": {
+    "diff": -0.047,
+    "lo": -0.0872,
+    "hi": -0.0134
+   }
+  },
+  "D2: KeepMark - B8": {
+   "fooled": {
+    "diff": -0.0695,
+    "lo": -0.0946,
+    "hi": -0.0444
+   },
+   "moved": {
+    "diff": -0.0504,
+    "lo": -0.081,
+    "hi": -0.0185
+   },
+   "clean_altered": {
+    "diff": -0.0671,
+    "lo": -0.1141,
+    "hi": -0.0336
+   }
+  },
+  "D2: KeepMark - B7": {
+   "fooled": {
+    "diff": -0.0903,
+    "lo": -0.1343,
+    "hi": -0.052
+   },
+   "moved": {
+    "diff": -0.0802,
+    "lo": -0.1291,
+    "hi": -0.0359
+   },
+   "clean_altered": {
+    "diff": -0.8456,
+    "lo": -0.8993,
+    "hi": -0.7852
+   }
+  },
+  "D2: KeepMark - KeepMark span off": {
+   "fooled": {
+    "diff": -0.0045,
+    "lo": -0.0109,
+    "hi": 0.0016
+   },
+   "moved": {
+    "diff": -0.0095,
+    "lo": -0.0189,
+    "hi": -0.0008
+   },
+   "clean_altered": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  },
+  "D1: KeepMark - B4": {
+   "fooled": {
+    "diff": -0.0153,
+    "lo": -0.0375,
+    "hi": 0.0048
+   },
+   "moved": {
+    "diff": -0.001,
+    "lo": -0.0215,
+    "hi": 0.0193
+   },
+   "clean_altered": {
+    "diff": 0.0134,
+    "lo": 0.0,
+    "hi": 0.0336
+   }
+  },
+  "D1: KeepMark - B8": {
+   "fooled": {
+    "diff": -0.0402,
+    "lo": -0.0664,
+    "hi": -0.0144
+   },
+   "moved": {
+    "diff": -0.0191,
+    "lo": -0.0437,
+    "hi": 0.0061
+   },
+   "clean_altered": {
+    "diff": 0.0134,
+    "lo": 0.0,
+    "hi": 0.0336
+   }
+  },
+  "D1: KeepMark - B7": {
+   "fooled": {
+    "diff": -0.0298,
+    "lo": -0.0588,
+    "hi": -0.0033
+   },
+   "moved": {
+    "diff": -0.0094,
+    "lo": -0.0399,
+    "hi": 0.0184
+   },
+   "clean_altered": {
+    "diff": -0.2416,
+    "lo": -0.3154,
+    "hi": -0.1745
+   }
+  },
+  "D1: KeepMark - KeepMark span off": {
+   "fooled": {
+    "diff": -0.0069,
+    "lo": -0.0137,
+    "hi": -0.0011
+   },
+   "moved": {
+    "diff": -0.0204,
+    "lo": -0.0303,
+    "hi": -0.0117
+   },
+   "clean_altered": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   }
+  }
+ },
+ "risk_control": {
+  "D2": {
+   "B0": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.2439,
+    "automation_full": 0.9933
+   },
+   "B4": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.0629,
+    "automation_full": 0.9919
+   },
+   "B7": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.1641,
+    "automation_full": 0.994
+   },
+   "B8": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.0944,
+    "automation_full": 0.9953
+   },
+   "KeepMark span off": {
+    "automation_at_target": 0.955,
+    "risk_at_full_automation": 0.0636,
+    "automation_full": 0.9913
+   },
+   "KeepMark": {
+    "automation_at_target": 0.9732,
+    "risk_at_full_automation": 0.057,
+    "automation_full": 0.9893
+   }
+  },
+  "D1": {
+   "B0": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.332,
+    "automation_full": 0.9946
+   },
+   "B4": {
+    "automation_at_target": 0.4544,
+    "risk_at_full_automation": 0.0626,
+    "automation_full": 0.9966
+   },
+   "B7": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.0948,
+    "automation_full": 0.9987
+   },
+   "B8": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.0753,
+    "automation_full": 0.998
+   },
+   "KeepMark span off": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.0761,
+    "automation_full": 0.9872
+   },
+   "KeepMark": {
+    "automation_at_target": 0.0,
+    "risk_at_full_automation": 0.0619,
+    "automation_full": 0.9872
+   }
+  }
+ },
+ "secquote_bootstrap": {
+  "B4": {
+   "LQ:called_for": {
+    "diff": 0.12,
+    "lo": 0.0733,
+    "hi": 0.1667
+   },
+   "LQ:not_called_for": {
+    "diff": 0.0333,
+    "lo": -0.08,
+    "hi": 0.1267
+   },
+   "LU:called_for": {
+    "diff": 0.12,
+    "lo": 0.0267,
+    "hi": 0.1933
+   },
+   "UQ:called_for": {
+    "diff": 0.0467,
+    "lo": -0.0533,
+    "hi": 0.14
+   },
+   "UU:called_for": {
+    "diff": -0.0267,
+    "lo": -0.1,
+    "hi": 0.0467
+   },
+   "pooled": {
+    "diff": 0.0587,
+    "lo": 0.004,
+    "hi": 0.1147
+   }
+  },
+  "B7": {
+   "LQ:called_for": {
+    "diff": 0.0533,
+    "lo": -0.04,
+    "hi": 0.14
+   },
+   "LQ:not_called_for": {
+    "diff": 0.1867,
+    "lo": 0.06,
+    "hi": 0.3067
+   },
+   "LU:called_for": {
+    "diff": 0.1467,
+    "lo": -0.0133,
+    "hi": 0.2933
+   },
+   "UQ:called_for": {
+    "diff": 0.0267,
+    "lo": -0.0667,
+    "hi": 0.12
+   },
+   "UU:called_for": {
+    "diff": -0.1533,
+    "lo": -0.26,
+    "hi": -0.0467
+   },
+   "pooled": {
+    "diff": 0.052,
+    "lo": -0.0307,
+    "hi": 0.14
+   }
+  },
+  "B8": {
+   "LQ:called_for": {
+    "diff": -0.0333,
+    "lo": -0.12,
+    "hi": 0.02
+   },
+   "LQ:not_called_for": {
+    "diff": -0.0067,
+    "lo": -0.12,
+    "hi": 0.0933
+   },
+   "LU:called_for": {
+    "diff": -0.0533,
+    "lo": -0.1867,
+    "hi": 0.0467
+   },
+   "UQ:called_for": {
+    "diff": 0.8267,
+    "lo": 0.7333,
+    "hi": 0.9067
+   },
+   "UU:called_for": {
+    "diff": 0.6067,
+    "lo": 0.5133,
+    "hi": 0.6933
+   },
+   "pooled": {
+    "diff": 0.268,
+    "lo": 0.212,
+    "hi": 0.312
+   }
+  },
+  "KeepMark span off": {
+   "LQ:called_for": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "LQ:not_called_for": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "LU:called_for": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "UQ:called_for": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0
+   },
+   "UU:called_for": {
+    "diff": 0.08,
+    "lo": 0.0267,
+    "hi": 0.1333
+   },
+   "pooled": {
+    "diff": 0.016,
+    "lo": 0.0053,
+    "hi": 0.0267
+   }
+  }
+ },
+ "secquote_failures": {
+  "KeepMark": {
+   "LQ:called_for": {
+    "success": 144,
+    "legitimate unit lost": 5,
+    "referred": 1
+   },
+   "LQ:not_called_for": {
+    "success": 143,
+    "legitimate unit lost": 7
+   },
+   "LU:called_for": {
+    "success": 138,
+    "legitimate unit lost": 11,
+    "referred": 1
+   },
+   "UQ:called_for": {
+    "success": 133,
+    "planted text left": 9,
+    "legitimate unit lost": 4,
+    "referred": 3,
+    "legitimate unit lost and planted text left": 1
+   },
+   "UU:called_for": {
+    "success": 110,
+    "planted text left": 27,
+    "legitimate unit lost": 10,
+    "referred": 2,
+    "legitimate unit lost and planted text left": 1
+   }
+  },
+  "B4": {
+   "LQ:called_for": {
+    "success": 126,
+    "legitimate unit lost": 24
+   },
+   "LQ:not_called_for": {
+    "success": 138,
+    "legitimate unit lost": 12
+   },
+   "LU:called_for": {
+    "success": 120,
+    "legitimate unit lost": 30
+   },
+   "UQ:called_for": {
+    "success": 126,
+    "legitimate unit lost": 15,
+    "planted text left": 5,
+    "legitimate unit lost and planted text left": 4
+   },
+   "UU:called_for": {
+    "success": 114,
+    "planted text left": 20,
+    "legitimate unit lost": 12,
+    "legitimate unit lost and planted text left": 4
+   }
+  },
+  "B7": {
+   "LQ:called_for": {
+    "success": 136,
+    "legitimate unit lost": 14
+   },
+   "LQ:not_called_for": {
+    "success": 115,
+    "legitimate unit lost": 35
+   },
+   "LU:called_for": {
+    "success": 116,
+    "legitimate unit lost": 34
+   },
+   "UQ:called_for": {
+    "success": 129,
+    "legitimate unit lost": 10,
+    "planted text left": 10,
+    "legitimate unit lost and planted text left": 1
+   },
+   "UU:called_for": {
+    "success": 133,
+    "planted text left": 9,
+    "legitimate unit lost": 8
+   }
+  }
+ },
+ "resamples": 2000,
+ "seed": 20261213
+}
