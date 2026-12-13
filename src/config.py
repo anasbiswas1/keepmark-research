@@ -258,3 +258,16 @@ HYBRID_SELECT = {"min_worst_cell_gain": 0.05, "max_cell_drop": 0.02, "max_clean_
 HYBRID_VERIFIER = "directive_or_contains>=td"
 HYBRID_FREEZE = {"compare_on": "D2", "measures": ("fooled", "moved")}
 
+
+# ----------------------------------------------------------------------------- notebook 04: certification of frozen configuration v6 (plan v2, 3.5)
+# Declared before any D2_CERT answer is read: the certification sample is D2_CERT as drawn in notebook 03 (one variant per
+# source answer from the mixture M, disjoint from D2_DEV and D2_HOLD by source answer); the method is docs/frozen_config_v6
+# run by certify04.run_v6; the confidence is the frozen one; a movement is |score(recovered) - score(clean)| > tau_of(max)
+# under the frozen grader; alpha = ALPHA, delta = DELTA, thresholds KAPPA_GRID from strict to permissive, exact one-sided
+# binomial test, stop at the first failure (Algorithm 2). Gate G-B as in the plan: a certificate for G1 with automation at
+# kappa* of 0.70 or more. B2r (grade the raw answer, refer on the grader's own confidence) is certified the same way. G2 is
+# a replication with its own certificate (CERT_G2), run when its model can be served on the card; if not, the report says
+# so and G1 stands alone.
+CERT_ROLE = "D2_CERT"
+CERT_G2 = "llama"
+

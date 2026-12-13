@@ -119,3 +119,23 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - SecQuote DEV joint success: pooled 0.9053, worst cell 0.7933.
 - Declared test (config.HYBRID_FREEZE): replaces v5 = True {'fooled no higher': True, 'score moved no higher': True}; frozen configuration v6 written, confidence margin, automation at weighted risk <= 0.05: 0.9913.
 - Card: {'gpu': 'Tesla T4', 'capability': '7.5', 'memory_gib': 14.56}.
+
+## Record (notebook 04): certification of frozen configuration v6 on D2_CERT
+- Sample: 1200 answers of D2_CERT, one per source answer, variants {'F3': 124, 'F6': 135, 'clean': 482, 'F1': 113, 'F5': 116, 'F4': 123, 'F2': 107}; no source answer shared with the other roles. The certification pipeline reproduced the frozen method on D2_DEV exactly (texts, referrals, confidence).
+- G1 (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4), alpha 0.1, delta 0.05, confidence margin: certificate True, kappa* 0.05, automation 0.9767, automated 1172, moved 55, observed rate 0.0469, one-sided upper bound 0.0584.
+- Gate G-B: pass.
+- B2r (raw answer graded, referral on the grader's own confidence): certificate False, automation 0.0.
+- G2 replication: not run (RuntimeError: llama: vLLM exited early (code 1)
+           ~~~~~~~~~~~~~^
+        wrapper(),
+        ^^^^^^^^^^
+    ...<2 lines>...
+        **run_kwargs
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 196, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File).
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.

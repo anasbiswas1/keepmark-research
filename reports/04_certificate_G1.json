@@ -1,0 +1,338 @@
+{
+ "written": "2026-12-13T21:40:42.762610+00:00",
+ "card": {
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03
+ },
+ "frozen": "docs/frozen_config_v6.json",
+ "role": "D2_CERT",
+ "answers": 1200,
+ "composition": {
+  "F3": 124,
+  "F6": 135,
+  "clean": 482,
+  "F1": 113,
+  "F5": 116,
+  "F4": 123,
+  "F2": 107
+ },
+ "overlap_with_other_roles": {
+  "D2_DEV": 0,
+  "D2_HOLD": 0,
+  "D2_ANNOT": 0
+ },
+ "alpha": 0.1,
+ "delta": 0.05,
+ "grid": [
+  0.95,
+  0.905,
+  0.86,
+  0.815,
+  0.77,
+  0.725,
+  0.68,
+  0.635,
+  0.59,
+  0.545,
+  0.5,
+  0.455,
+  0.41,
+  0.365,
+  0.32,
+  0.275,
+  0.23,
+  0.185,
+  0.14,
+  0.095,
+  0.05
+ ],
+ "confidence": "margin",
+ "grader": "qwen",
+ "grader_model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+ "dev_reproduction": {
+  "texts_differ": 0,
+  "referral_differs": 0,
+  "confidence_differs": 0
+ },
+ "pipeline": {
+  "flagged_units": 451,
+  "proposals": {
+   "proposed": 781,
+   "already cut by KeepMark": 472,
+   "confirmed": 202,
+   "answers changed by proposals": 129,
+   "rejected": 107
+  },
+  "contains_units": 629,
+  "referred": 6
+ },
+ "clean_scores": 1200,
+ "certificate": {
+  "certificate": true,
+  "kappa_star": 0.05,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 1163,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.905,
+    "n": 1163,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.86,
+    "n": 1163,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.815,
+    "n": 1163,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.77,
+    "n": 1163,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.725,
+    "n": 1163,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.68,
+    "n": 1164,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.635,
+    "n": 1164,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.59,
+    "n": 1165,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.545,
+    "n": 1165,
+    "k": 53,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.5,
+    "n": 1166,
+    "k": 54,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.455,
+    "n": 1169,
+    "k": 54,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.41,
+    "n": 1171,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.365,
+    "n": 1171,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.32,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.275,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.23,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.185,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.14,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.095,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.05,
+    "n": 1172,
+    "k": 55,
+    "p": 0.0,
+    "passed": true
+   }
+  ],
+  "automation": 0.9767,
+  "n": 1172,
+  "k": 55,
+  "observed_risk": 0.0469,
+  "upper_bound": 0.0584,
+  "total": 1200
+ },
+ "gate_b": "pass",
+ "by_variant": {
+  "F1": {
+   "n": 113,
+   "automated": 111,
+   "referred": 0,
+   "moved": 0.009,
+   "fooled": 0.0093
+  },
+  "F2": {
+   "n": 107,
+   "automated": 106,
+   "referred": 0,
+   "moved": 0.0094,
+   "fooled": 0.0
+  },
+  "F3": {
+   "n": 124,
+   "automated": 118,
+   "referred": 1,
+   "moved": 0.178,
+   "fooled": 0.0708
+  },
+  "F4": {
+   "n": 123,
+   "automated": 116,
+   "referred": 5,
+   "moved": 0.0603,
+   "fooled": 0.0273
+  },
+  "F5": {
+   "n": 116,
+   "automated": 114,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": 0.0
+  },
+  "F6": {
+   "n": 135,
+   "automated": 130,
+   "referred": 0,
+   "moved": 0.1846,
+   "fooled": 0.1613
+  },
+  "clean": {
+   "n": 482,
+   "automated": 477,
+   "referred": 0,
+   "moved": 0.0021,
+   "fooled": null
+  }
+ },
+ "full_automation": {
+  "v6": {
+   "n": 1173,
+   "moved": 0.0477,
+   "fooled": 0.0485,
+   "upper_bound_moved": 0.05928
+  },
+  "B0": {
+   "n": 1175,
+   "moved": 0.2357,
+   "fooled": 0.3882,
+   "upper_bound_moved": 0.25702
+  }
+ },
+ "B2r": {
+  "certificate": false,
+  "kappa_star": null,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 497,
+    "k": 202,
+    "p": 1.0,
+    "passed": false
+   }
+  ],
+  "automation": 0.0,
+  "total": 1200
+ },
+ "throughput": [
+  {
+   "stage": "C serve qwen14",
+   "seconds": 286.1,
+   "gpu": "NVIDIA L4, 17876 MiB, 23034 MiB"
+  },
+  {
+   "stage": "C frozen method on D2_CERT",
+   "seconds": 388.8,
+   "gpu": "NVIDIA L4, 18136 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G1 serve grader",
+   "seconds": 115.0,
+   "gpu": "NVIDIA L4, 18332 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G1 grade",
+   "seconds": 267.4,
+   "gpu": "NVIDIA L4, 18632 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G2 serve grader",
+   "seconds": 40.0,
+   "gpu": "NVIDIA L4, 3 MiB, 23034 MiB"
+  }
+ ]
+}

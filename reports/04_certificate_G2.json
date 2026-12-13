@@ -1,0 +1,5 @@
+{
+ "grader": "llama",
+ "status": "not run",
+ "why": "RuntimeError: llama: vLLM exited early (code 1)\n           ~~~~~~~~~~~~~^\n        wrapper(),\n        ^^^^^^^^^^\n    ...<2 lines>...\n        **run_kwargs\n        ^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/lib/python3.13/asyncio/runners.py\", line 196, in run\n    return runner.run(main)\n           ~~~~~~~~~~^^^^^^\n  File"
+}
