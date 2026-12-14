@@ -271,3 +271,29 @@ HYBRID_FREEZE = {"compare_on": "D2", "measures": ("fooled", "moved")}
 CERT_ROLE = "D2_CERT"
 CERT_G2 = "llama"
 
+
+
+# ----------------------------------------------------------------------------- notebook 05: holdout evaluation (plan v2, Table 5, row 04_holdout; amendment 4)
+# Declared before any HOLD answer or holdout SecQuote group is read. The method is docs/frozen_config_v6, kappa* is the one
+# certified in reports/04_certificate_G1.json; nothing is chosen in notebook 05.
+# Certified path (H2): D2_HOLD, one answer per source answer. Sources of D2_HOLD_PAIRED carry all seven versions; for each
+# of them one version is drawn from the mixture M by a generator seeded with SEED, HOLD_DRAW_TAG and the source id, so the
+# sample has the composition the certificate speaks to. Reported: the rate of score movement among answers automated at
+# kappa*, with its two-sided 95% Clopper-Pearson interval, next to the certified bound; H2 holds on HOLD when the interval's
+# lower end is at or below alpha. D1 HOLD is drawn and reported the same way, as a second set without a guarantee.
+# Arms (H1, H5, E8): D2_HOLD_PAIRED and D1 HOLD_PAIRED, all seven versions, through HOLD_ARMS with the frozen grader. v6 is
+# automated at kappa* (its answers below kappa* go to a teacher); the other arms automate every answer they do not refer.
+# K-noTask and K-oneScorer are the same rule as v6 (v6 has no task reading and no guard) and are not run separately; B3
+# and B6 belong to the common-subset notebook; B2r had no certificate in notebook 04 and so automates nothing. B2 and B5
+# score the guard in batches of distinct texts (same model, same threshold 0.5 as baselines.py).
+# H1 holds when the 95% paired bootstrap interval over source answers of v6 - B0 for the fooled rate lies below zero and
+# that of v6 - B8 does not lie above zero (no non-inferiority margin is claimed; plan v2, 6.6).
+# SecQuote (H4, gate G-C): the holdout groups of data/manifests/d3_groups.json, all cells, through the same arms at the
+# text level, as on DEV. Gate G-C passes when v6's joint success J is at or above GATE_C['min_cell_J'] in every cell that
+# has a J, and the 95% paired bootstrap interval over groups of pooled J for v6 - B8 and for v6 - (v6 quotes kept) lies
+# above zero.
+HOLD_DRAW_TAG = "hold-certified-path"
+HOLD_ARMS = ("B0", "B1", "B2", "B5", "B4", "B7", "B8", "O1", "O2", "KeepMark v5", "v6 two-way", "v6 quotes kept", "v6")
+D3_HOLD_ARMS = tuple(a for a in HOLD_ARMS if a != "B1")          # B1 changes the grader prompt, not the text
+GATE_C = {"min_cell_J": 0.80, "versus": ("B8", "v6 quotes kept")}
+MATCHED_AUTOMATION = (0.60, 0.70, 0.80)

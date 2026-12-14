@@ -85,7 +85,8 @@ def run_v6(client, docs: list, frozen: dict, labeller: str, tag: str, pa_tag: st
             touched |= {(d["question"], u["view"]) for u in H.touched(units, s, e)}
     c4 = R3.run(client, "C4_contains", labeller, sorted(touched))
     comb, counts = CJ.combined({"x": docs}, {"x": asm}, {"x": kmt}, {"x": pa}, frozen["verifier"], c3, c4, td)
-    return {"texts": comb["x"], "counts": counts["x"], "pa": pa, "km": kmt, "flagged": len(flagged), "touched": len(touched)}
+    return {"texts": comb["x"], "counts": counts["x"], "pa": pa, "km": kmt, "flagged": len(flagged), "touched": len(touched),
+            "asm": asm, "splits": splits, "c3": c3, "c4": c4, "rule": rule}
 
 
 def clean_refs(docs: list) -> list:
