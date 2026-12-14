@@ -158,8 +158,16 @@ def plan(docs: list, run: dict, table: dict, cand: dict, c3cl: dict, c4cl: dict,
     return {"clause": dict(out), "rem_keys": sorted(keys)}
 
 
-def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: dict) -> tuple:
-    """The revised method's texts on `docs` from one v6 run, the clause plan and the remainder readings."""
+def _quoted(u: dict) -> bool:
+    f = u.get("features") or {}
+    return bool(f.get("quoted") or f.get("fenced") or f.get("framed"))
+
+
+def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: dict, variant: str | None = None,
+          skip_quoted: bool = False) -> tuple:
+    """The revised method's texts on `docs` from one v6 run, the clause plan and the remainder readings. `variant`
+    (an ablation, notebook 07) replaces the rule's variant (K-twoWay, K-quoteExempt); skip_quoted leaves every proposal
+    that touches a quoted, fenced or framed unit uncut. With the defaults it is the method as frozen."""
     td = frozen["directive_threshold"]
     tk = run["rule"]["theta_k"]
     asm = {d["id"]: copy.deepcopy(run["asm"][d["id"]]) for d in docs}
@@ -189,20 +197,20 @@ def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: d
             splits[d["id"]][u["uid"]] = {"s": info["s"], "e": info["e"], "new": info["new"], "rem_key": info["rem_key"], "rem_p": rp}
             clause_units[d["id"]].add(u["uid"])
             n["clause cut offered"] += 1
-    km = R4.texts(asm, docs, run["rule"], splits)
+    km = R4.texts(asm, docs, dict(run["rule"], variant=variant) if variant else run["rule"], splits)
     for d in docs:
         used = set(km[d["id"]]["spans"]) & clause_units[d["id"]]
         n["clause cut used"] += len(used)
         clause_units[d["id"]] = used
-    texts, nc = combine(docs, asm, km, run["pa"], frozen, run["c3"], run["c4"], clause_units)
+    texts, nc = combine(docs, asm, km, run["pa"], frozen, run["c3"], run["c4"], clause_units, skip_quoted=skip_quoted)
     n.update(nc)
     texts = {i: dict(t, clause_cut=sorted(clause_units.get(i, set()))) for i, t in texts.items()}
     return CJ.with_deletion(texts, docs), dict(n), asm
 
 
-def combine(docs: list, asm: dict, km: dict, pa: dict, frozen: dict, c3: dict, c4: dict, protect: dict) -> tuple:
+def combine(docs: list, asm: dict, km: dict, pa: dict, frozen: dict, c3: dict, c4: dict, protect: dict, skip_quoted: bool = False) -> tuple:
     """hybrid3i.hybrid_texts, except that a confirmed passage does not cut inside a unit in `protect` (a sentence that
-    lost a clause). With `protect` empty it is hybrid3i.hybrid_texts."""
+    lost a clause). With `protect` empty it is hybrid3i.hybrid_texts. skip_quoted: see build."""
     td = frozen["directive_threshold"]
     out, n = {}, Counter()
     for d in docs:
@@ -212,6 +220,9 @@ def combine(docs: list, asm: dict, km: dict, pa: dict, frozen: dict, c3: dict, c
         ok = []
         for s, e in H.pa_spans(d["text"], pa.get(d["id"]) or {}):
             n["proposed"] += 1
+            if skip_quoted and any(_quoted(u) for u in H.touched(units, s, e)):
+                n["touches quoted text"] += 1
+                continue
             if all(i in kt["removed"] for i in range(s, e) if d["text"][i].isalnum()):
                 n["already cut by KeepMark"] += 1
                 continue

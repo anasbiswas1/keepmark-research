@@ -128,4 +128,4 @@ def run_v7(client, docs: list, frozen7: dict, labeller: str, tag: str, pa_tag: s
     rem = R3.run(client, "C3_few", labeller, plan["rem_keys"])
     texts, counts, _ = CL.build(docs, run, v6, spec, plan, rem)
     return {"texts": texts, "counts": counts, "v6": run, "clauses_read": len(keys), "flagged": run["flagged"],
-            "touched": run["touched"], "pa_counts": run["counts"]}
+            "touched": run["touched"], "pa_counts": run["counts"], "spec": spec, "plan": plan, "rem": rem}

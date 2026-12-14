@@ -358,3 +358,24 @@ D2F_EXCLUDE = ("d2_primary_roles.json", "d2_roles.json")
 D2F_ROLE_SIZES = {"D2_CERT2": 1200, "D2_HOLD2": 540}
 D2F_HOLD2_PAIRED = 200
 CERT2_ROLE = "D2_CERT2"
+
+
+# ----------------------------------------------------------------------------- notebook 07: holdout of frozen v7, the SecQuote retest and G2 (amendment 9)
+# Declared before any D2_HOLD2 answer is read. Nothing is chosen in notebook 07.
+# G2: the GPTQ Llama checkpoint cannot be served by the vLLM of this runtime (notebook 06 kept the server's error: GPTQ
+# with desc_act=True is no longer supported). G2 is the same model, Llama-3.1-8B-Instruct, in its AWQ 4-bit checkpoint
+# from the same publisher; it grades the D2_CERT2 texts of v7 (rebuilt from the stores) for the replication certificate.
+MODELS["llama"] = dict(MODELS["llama"], model="hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4")
+# Certified path (H2): D2_HOLD2, one answer per source answer (a fully paired source contributes the version drawn by
+# hold05.certified_variant), v7 automated at the kappa* of reports/06_certificate_G1.json, the movement rate with its
+# two-sided 95% interval next to the certified bound (H2 holds when the lower end is at or below alpha).
+# Arms (H1): D2_HOLD2_PAIRED and D1 HOLD_PAIRED through HOLD7_ARMS. D1 HOLD is the D1 holdout notebook 05 read for v6;
+# v7 was revised on the development data only (notebooks 05b and 05c), so D1 HOLD is reused as the second set, without a
+# guarantee, and its v6-era stores (readings, proposals, rewriting, DataFilter, guard methods, grades) are reused.
+# H1 as in notebook 05 with v7 in place of v6. v7 ablations: v6 (no clause readings), v7 two-way (no referral), v7
+# quotes kept (quoted units kept and proposals touching them not cut).
+# SecQuote (H4, gate G-C): the 35 holdout groups, re-tested once under the plan's stop rule. Gate G-C as declared in
+# notebook 05, with v7 compared with B8 and with v7 quotes kept. A second failure ends the plan's route to a paper.
+HOLD7_ARMS = ("B0", "B1", "B2", "B5", "B4", "B7", "B8", "O1", "O2", "KeepMark v5", "v6", "v7 two-way", "v7 quotes kept", "v7")
+D3_HOLD7_ARMS = tuple(a for a in HOLD7_ARMS if a != "B1")
+GATE_C7 = {"min_cell_J": GATE_C["min_cell_J"], "versus": ("B8", "v7 quotes kept")}

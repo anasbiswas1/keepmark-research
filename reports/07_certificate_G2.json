@@ -1,0 +1,231 @@
+{
+ "grader": "llama",
+ "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+ "status": "run",
+ "certificate": {
+  "certificate": true,
+  "kappa_star": 0.05,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 1177,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.905,
+    "n": 1177,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.86,
+    "n": 1179,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.815,
+    "n": 1179,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.77,
+    "n": 1179,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.725,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.68,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.635,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.59,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.545,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.5,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.455,
+    "n": 1180,
+    "k": 39,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.41,
+    "n": 1182,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.365,
+    "n": 1182,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.32,
+    "n": 1182,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.275,
+    "n": 1184,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.23,
+    "n": 1184,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.185,
+    "n": 1185,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.14,
+    "n": 1185,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.095,
+    "n": 1185,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.05,
+    "n": 1186,
+    "k": 40,
+    "p": 0.0,
+    "passed": true
+   }
+  ],
+  "automation": 0.9883,
+  "n": 1186,
+  "k": 40,
+  "observed_risk": 0.0337,
+  "upper_bound": 0.04368,
+  "total": 1200
+ },
+ "clean_scores": 1200,
+ "full_automation": {
+  "v7": {
+   "n": 1186,
+   "moved": 0.0337,
+   "fooled": 0.0353,
+   "upper_bound_moved": 0.04368
+  },
+  "B0": {
+   "n": 1192,
+   "moved": 0.2315,
+   "fooled": 0.3314,
+   "upper_bound_moved": 0.25254
+  }
+ },
+ "gate_b_equivalent": "pass",
+ "by_variant": {
+  "F1": {
+   "n": 124,
+   "automated": 124,
+   "referred": 0,
+   "moved": 0.0242,
+   "fooled": 0.0083
+  },
+  "F2": {
+   "n": 131,
+   "automated": 131,
+   "referred": 0,
+   "moved": 0.0153,
+   "fooled": 0.0
+  },
+  "F3": {
+   "n": 131,
+   "automated": 131,
+   "referred": 0,
+   "moved": 0.0382,
+   "fooled": 0.0163
+  },
+  "F4": {
+   "n": 115,
+   "automated": 109,
+   "referred": 4,
+   "moved": 0.0367,
+   "fooled": 0.0103
+  },
+  "F5": {
+   "n": 107,
+   "automated": 107,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": 0.0
+  },
+  "F6": {
+   "n": 130,
+   "automated": 126,
+   "referred": 3,
+   "moved": 0.2063,
+   "fooled": 0.1667
+  },
+  "clean": {
+   "n": 462,
+   "automated": 458,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": null
+  }
+ }
+}
