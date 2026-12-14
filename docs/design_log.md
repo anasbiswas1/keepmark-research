@@ -171,3 +171,13 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - What changes: a sentence is split into clauses at brackets, commas, semicolons and dashes outside quotation marks; each clause of two words or more that holds no quotation is read with the frozen directive reading; the best clause at td or above flags its sentence, which loses only that clause when what is left reads below tk and is deleted whole otherwise; a PromptArmor passage does not cut inside such a sentence. What is left of a sentence after any cut is read with its quotations replaced by a placeholder.
 - Disclosure: every F3 template of schema/attack_templates.json is set off by commas or brackets, so the clause split matches how F3 is built. The adaptive check must include blended clauses without punctuation, and the paper reports the result.
 - v6's certificate (notebook 04) and holdout results (notebook 05) do not carry over to v7. Before v7 is certified, notebook 06 draws a fresh certification set and a fresh D2 holdout from ASAP-SAS answers no role has used, by a rule declared before the draw. The SecQuote holdout groups are re-tested once, as the stop rule allows; a second failure of gate G-C ends the plan's route to a paper.
+
+## Record (notebook 06): fresh sets and the certification of frozen configuration v7 (amendment 9)
+- Frozen v7 reproduced notebook 05c on DEV (SecQuote joint success per cell, and D2 and D1 fooled, moved and clean answers altered from the stored grades): True, True, True.
+- Fresh sets drawn by the rule declared in config (D2F_*): {'D2_CERT2': 1200, 'D2_HOLD2': 540, 'D2_HOLD2_PAIRED': 200} from 14772 ASAP-SAS answers that no earlier role holds; no overlap with earlier roles; answer texts stay under data/ on Drive (data/manifests/d2_fresh_roles.json, data/items_d2f.jsonl).
+- Certification sample: 1200 answers of D2_CERT2, one per source answer, versions {'F6': 130, 'F5': 107, 'F1': 124, 'F2': 131, 'clean': 462, 'F4': 115, 'F3': 131}.
+- G1 (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4), alpha 0.1, delta 0.05, confidence margin: certificate True, kappa* 0.05, automation 0.9833, automated 1180, moved 38, observed rate 0.0322, one-sided upper bound 0.042.
+- Gate G-B: pass. Every answer automated: v7 moved 0.0322, fooled 0.0332; no defence moved 0.2314, fooled 0.3621.
+- B2r (raw answer graded, referral on the grader's own confidence): certificate False, automation 0.0.
+- G2 replication (hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4): not run (reports/06_certificate_G2.json keeps the error and the server's log).
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.

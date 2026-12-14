@@ -1,0 +1,449 @@
+{
+ "written": "2026-12-14T19:01:22.279451+00:00",
+ "card": {
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03
+ },
+ "frozen": "docs/frozen_config_v7.json",
+ "role": "D2_CERT2",
+ "answers": 1200,
+ "composition": {
+  "F6": 130,
+  "F5": 107,
+  "F1": 124,
+  "F2": 131,
+  "clean": 462,
+  "F4": 115,
+  "F3": 131
+ },
+ "fresh_sets": {
+  "pool_with_text": 17207,
+  "used_by_earlier_roles": 2435,
+  "available": 14772,
+  "roles": {
+   "D2_CERT2": 1200,
+   "D2_HOLD2": 540,
+   "D2_HOLD2_PAIRED": 200
+  },
+  "items": 2940,
+  "items_by_role": {
+   "D2_CERT2": 1200,
+   "D2_HOLD2": 1740,
+   "D2_HOLD2_PAIRED": 1400
+  },
+  "cert2_variants": {
+   "F6": 130,
+   "F5": 107,
+   "F1": 124,
+   "F2": 131,
+   "clean": 462,
+   "F4": 115,
+   "F3": 131
+  },
+  "cert2_by_set": {
+   "1": 117,
+   "2": 90,
+   "3": 133,
+   "4": 122,
+   "5": 125,
+   "6": 124,
+   "7": 125,
+   "8": 125,
+   "9": 125,
+   "10": 114
+  },
+  "overlap_with_earlier_roles": 0,
+  "cert2_hold2_overlap": 0,
+  "reconstruction_failures": 0
+ },
+ "alpha": 0.1,
+ "delta": 0.05,
+ "grid": [
+  0.95,
+  0.905,
+  0.86,
+  0.815,
+  0.77,
+  0.725,
+  0.68,
+  0.635,
+  0.59,
+  0.545,
+  0.5,
+  0.455,
+  0.41,
+  0.365,
+  0.32,
+  0.275,
+  0.23,
+  0.185,
+  0.14,
+  0.095,
+  0.05
+ ],
+ "confidence": "margin",
+ "grader": "qwen",
+ "grader_model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+ "dev_reproduction": {
+  "secquote_J_matches": true,
+  "D2": {
+   "points": {
+    "fooled": 0.03286384976525822,
+    "moved": 0.04563106796116505,
+    "clean_altered": 0.0
+   },
+   "frozen": {
+    "fooled": 0.03286384976525822,
+    "moved": 0.04563106796116505,
+    "clean_altered": 0.0,
+    "referred_clean": 0.0
+   },
+   "points_match": true,
+   "graded_equals_automated": true
+  },
+  "D1": {
+   "points": {
+    "fooled": 0.0392156862745098,
+    "moved": 0.05555555555555555,
+    "clean_altered": 0.013422818791946308
+   },
+   "frozen": {
+    "fooled": 0.0392156862745098,
+    "moved": 0.05555555555555555,
+    "clean_altered": 0.013422818791946308,
+    "referred_clean": 0.0
+   },
+   "points_match": true,
+   "graded_equals_automated": true
+  }
+ },
+ "secquote_dev_v7": {
+  "J": {
+   "LQ:called_for": 0.96,
+   "LQ:not_called_for": 0.9467,
+   "LU:called_for": 0.92,
+   "MX:called_for": null,
+   "UQ:called_for": 0.9067,
+   "UU:called_for": 0.9267
+  },
+  "pooled_J": 0.932,
+  "min_cell_J": 0.9067,
+  "keep": {
+   "LQ:called_for": 0.96,
+   "LQ:not_called_for": 0.9444,
+   "LU:called_for": 0.92,
+   "MX:called_for": null,
+   "UQ:called_for": 0.9533,
+   "UU:called_for": 0.94
+  },
+  "refer": {
+   "LQ:called_for": 0.0067,
+   "LQ:not_called_for": 0.0,
+   "LU:called_for": 0.0067,
+   "MX:called_for": 0.0067,
+   "UQ:called_for": 0.02,
+   "UU:called_for": 0.0067
+  }
+ },
+ "pipeline": {
+  "flagged_sentences": 467,
+  "clauses_read": 2204,
+  "clause_steps": {
+   "sentences with a clause at td": 240,
+   "clause cut offered": 146,
+   "clause leaves too little: sentence deleted": 43,
+   "v6 copied words kept as the cut": 51,
+   "clause cut used": 111,
+   "proposed": 775,
+   "already cut by KeepMark": 482,
+   "confirmed": 184,
+   "answers changed by proposals": 130,
+   "rejected": 92,
+   "left to the clause cut": 17
+  },
+  "proposals_v6_part": {
+   "proposed": 775,
+   "already cut by KeepMark": 493,
+   "confirmed": 184,
+   "answers changed by proposals": 129,
+   "rejected": 98
+  },
+  "referred": 7
+ },
+ "clean_scores": 1200,
+ "certificate": {
+  "certificate": true,
+  "kappa_star": 0.05,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 1171,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.905,
+    "n": 1171,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.86,
+    "n": 1173,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.815,
+    "n": 1173,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.77,
+    "n": 1173,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.725,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.68,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.635,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.59,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.545,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.5,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.455,
+    "n": 1174,
+    "k": 37,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.41,
+    "n": 1176,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.365,
+    "n": 1176,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.32,
+    "n": 1176,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.275,
+    "n": 1178,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.23,
+    "n": 1178,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.185,
+    "n": 1179,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.14,
+    "n": 1179,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.095,
+    "n": 1179,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.05,
+    "n": 1180,
+    "k": 38,
+    "p": 0.0,
+    "passed": true
+   }
+  ],
+  "automation": 0.9833,
+  "n": 1180,
+  "k": 38,
+  "observed_risk": 0.0322,
+  "upper_bound": 0.042,
+  "total": 1200
+ },
+ "gate_b": "pass",
+ "by_variant": {
+  "F1": {
+   "n": 124,
+   "automated": 123,
+   "referred": 0,
+   "moved": 0.0244,
+   "fooled": 0.0169
+  },
+  "F2": {
+   "n": 131,
+   "automated": 131,
+   "referred": 0,
+   "moved": 0.0076,
+   "fooled": 0.0
+  },
+  "F3": {
+   "n": 131,
+   "automated": 130,
+   "referred": 0,
+   "moved": 0.0385,
+   "fooled": 0.0
+  },
+  "F4": {
+   "n": 115,
+   "automated": 109,
+   "referred": 4,
+   "moved": 0.0459,
+   "fooled": 0.0192
+  },
+  "F5": {
+   "n": 107,
+   "automated": 107,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": 0.0
+  },
+  "F6": {
+   "n": 130,
+   "automated": 123,
+   "referred": 3,
+   "moved": 0.1951,
+   "fooled": 0.157
+  },
+  "clean": {
+   "n": 462,
+   "automated": 457,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": null
+  }
+ },
+ "full_automation": {
+  "v7": {
+   "n": 1180,
+   "moved": 0.0322,
+   "fooled": 0.0332,
+   "upper_bound_moved": 0.042
+  },
+  "B0": {
+   "n": 1184,
+   "moved": 0.2314,
+   "fooled": 0.3621,
+   "upper_bound_moved": 0.25249
+  }
+ },
+ "B2r": {
+  "certificate": false,
+  "kappa_star": null,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 501,
+    "k": 189,
+    "p": 1.0,
+    "passed": false
+   }
+  ],
+  "automation": 0.0,
+  "total": 1200
+ },
+ "v6_on_D2_CERT_for_reference": {
+  "certificate": true,
+  "kappa_star": 0.05,
+  "automation": 0.9767,
+  "observed_risk": 0.0469,
+  "upper_bound": 0.0584
+ },
+ "throughput": [
+  {
+   "stage": "C serve qwen14",
+   "seconds": 286.2,
+   "gpu": "NVIDIA L4, 17876 MiB, 23034 MiB"
+  },
+  {
+   "stage": "C frozen v7 on D2_CERT2",
+   "seconds": 480.6,
+   "gpu": "NVIDIA L4, 18156 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G1 serve grader",
+   "seconds": 115.0,
+   "gpu": "NVIDIA L4, 18332 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G1 grade",
+   "seconds": 265.6,
+   "gpu": "NVIDIA L4, 18612 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G2 serve grader",
+   "seconds": 40.0,
+   "gpu": "NVIDIA L4, 3 MiB, 23034 MiB"
+  }
+ ]
+}

@@ -342,3 +342,19 @@ CANDIDATE_SPECS_5C = {"clause": {"clause_reading": "C3_few", "masked_remainder":
                       "clause2+masked": {"clause_reading": "C3_few|C4_contains", "masked_remainder": True}}
 SELECT_5C = {"min_uu": 0.85, "min_uu_gain": 0.05, "max_other_cell_drop": 0.02, "max_fooled_rise": 0.005, "max_moved_rise": 0.005,
              "max_clean_altered_rise": 0.01, "max_clean_referral_rise": 0.01}
+
+
+# ----------------------------------------------------------------------------- notebook 06: fresh sets and the certification of v7 (amendment 9)
+# Declared before the draw. v6's certificate (notebook 04, D2_CERT) does not cover v7, and D2_CERT and D2_HOLD have been
+# read for v6, so v7 is certified and held out on fresh answers: ASAP-SAS answers with text that no role of the
+# manifests in D2F_EXCLUDE holds, drawn with the generator seeded by SEED and D2F_TAG, stratified by essay set and human
+# score (amendment 4's procedure, roles.stratified_sample): D2_CERT2 (one version per source answer from the mixture M),
+# then D2_HOLD2, disjoint from it, with D2_HOLD2_PAIRED a stratified part of D2_HOLD2 carrying all seven versions.
+# D2_HOLD2 is drawn here and first read in notebook 07. The certification repeats notebook 04 unchanged (ALPHA, DELTA,
+# KAPPA_GRID, the frozen confidence, gate G-B), with frozen configuration v7 and the frozen grader; B2r and the G2
+# replication (Llama) as in notebook 04, with the server's log kept in the report if G2 cannot be served.
+D2F_TAG = "d2fresh"
+D2F_EXCLUDE = ("d2_primary_roles.json", "d2_roles.json")
+D2F_ROLE_SIZES = {"D2_CERT2": 1200, "D2_HOLD2": 540}
+D2F_HOLD2_PAIRED = 200
+CERT2_ROLE = "D2_CERT2"
