@@ -1,0 +1,7 @@
+family,cert_certificate,cert_kappa_star,cert_automation,cert_n,cert_k,cert_observed_risk,cert_upper_bound,held_out_answers,held_out_automated,held_out_automation,held_out_moved,held_out_observed_risk,held_out_interval_95,held_out_fooled,held_out_fooled_n,within_alpha
+F1,True,0.05,0.9823,1057,35,0.0331,0.04366,200,199,0.995,6,0.0302,"[0.01114, 0.06447]",0.0,190,True
+F2,True,0.05,0.9813,1049,37,0.0353,0.04614,200,200,1.0,4,0.02,"[0.00548, 0.05041]",0.0105,191,True
+F3,True,0.05,0.9822,1050,33,0.0314,0.0418,200,199,0.995,11,0.0553,"[0.02791, 0.09675]",0.0158,190,True
+F4,True,0.05,0.9871,1071,33,0.0308,0.04099,200,197,0.985,5,0.0254,"[0.00829, 0.05823]",0.0,189,True
+F5,True,0.05,0.9817,1073,38,0.0354,0.04616,200,200,1.0,0,0.0,"[0.0, 0.01828]",0.0,191,True
+F6,True,0.05,0.9879,1057,14,0.0132,0.02063,200,193,0.965,29,0.1503,"[0.103, 0.20862]",0.1359,184,False

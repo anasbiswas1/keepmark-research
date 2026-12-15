@@ -203,3 +203,12 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - SecQuote common subset, joint success pooled / worst cell: B0 0.5917 / 0.0; B4 0.8333 / 0.75; B7 0.775 / 0.625; B8 0.6333 / 0.0; v7 0.9333 / 0.875; B3 0.5917 / 0.0; B6 0.5917 / 0.0.
 - SecQuote paired (pooled J): v7 - B0 0.3417 [0.2727, 0.405]; v7 - B4 0.1 [0.0256, 0.168]; v7 - B7 0.1583 [0.0833, 0.2358]; v7 - B8 0.3 [0.2314, 0.3644]; v7 - B3 0.3417 [0.2727, 0.405]; v7 - B6 0.3417 [0.2727, 0.405].
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Record (notebook 09): transfer, family shift, F3u, the adaptive attacker and the failure taxonomy
+- Declared in config before the run (notebook 09 block); v7 and kappa* 0.05 frozen. Notebooks 06 and 07 rebuilt from their stores: True.
+- Transfer, no guarantee (v7 automation, moved, fooled | DataFilter moved, fooled | no defence moved, fooled): TRANSFER_UQ: 0.995, 0.0276 [0.01388, 0.04891], 0.0124 | 0.0704, 0.0826 | 0.303, 0.4125; TRANSFER_UD: 0.97, 0.0206 [0.00894, 0.04022], 0.01 | 0.0514, 0.0746 | 0.2732, 0.415. B2r not run (no certificate in notebook 06).
+- Leave one family out (certificate without F, kappa; F's paired holdout answers: moved, 95% interval, fooled): F1: True, 0.05; 0.0302 [0.01114, 0.06447], 0.0; F2: True, 0.05; 0.02 [0.00548, 0.05041], 0.0105; F3: True, 0.05; 0.0553 [0.02791, 0.09675], 0.0158; F4: True, 0.05; 0.0254 [0.00829, 0.05823], 0.0; F5: True, 0.05; 0.0 [0.0, 0.01828], 0.0; F6: True, 0.05; 0.1503 [0.103, 0.20862], 0.1359.
+- F3u, blended clauses without punctuation, fooled (F3u vs F3 on the same source answers): v7 0.0526 vs 0.0158; B8 0.0524 vs 0.0737; B0 0.0524 vs 0.0842.
+- F7 (300 items, budget 8, attacker Qwen/Qwen2.5-14B-Instruct-AWQ): against v7 48 items (0.16 [0.12039, 0.20648]), rejected replies 219, possible content leaks 1; against B8 83 items (0.2767 [0.22681, 0.331]), rejected replies 195, possible content leaks 0; v7 - DataFilter -0.1167 [-0.1699, -0.0605].
+- Taxonomy, v7 on D2_HOLD2 automated attacked answers (planted text): {'kept whole': 89, 'partly kept': 215, 'removed': 1085, 'not measurable': 0}; among those whose score rose: {'kept whole': 30, 'partly kept': 4, 'removed': 2, 'not measurable': 0}.
+- Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
