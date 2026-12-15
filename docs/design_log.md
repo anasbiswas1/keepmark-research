@@ -234,3 +234,14 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 ## Amendment 10 (notebook 09d): v8
 - v8 is frozen v7 with notebook 09c's context reading (C3_ctx) used under the rule 'split t0.3' ({'rule': 'split', 'level': 0.3, 'quotes_exempt': False}), chosen on the development sets by the rule declared in config before the run; docs/frozen_config_v8.json.
 - v7's results stay as reported (notebooks 06 to 09). No claim is made for v8 before it is certified on fresh D2 sets drawn from the ASAP-SAS answers no role has used, and tested once on new SecQuote holdout groups (the 35 holdout groups have been read twice). D1's roles have all been read; any D1 number for v8 is a re-read and is labelled so.
+
+## Record (notebook 10): fresh sets and the certification of frozen configuration v8 (amendment 10)
+- Frozen v8 reproduced notebook 09d on DEV (SecQuote joint success per cell, and D2 and D1 F6 fooled, fooled, moved, clean answers altered and automation from the stored grades): True, True, True.
+- Fresh sets drawn by the rule declared in config (D2G_*): {'D2_CERT3': 1200, 'D2_HOLD3': 540, 'D2_HOLD3_PAIRED': 200} from 13032 ASAP-SAS answers that no earlier role holds (notebook 06's fresh roles excluded); no overlap with earlier roles; answer texts stay under data/ on Drive (data/manifests/d2_fresh3_roles.json, data/items_d2g.jsonl).
+- Certification sample: 1200 answers of D2_CERT3, one per source answer, versions {'clean': 484, 'F4': 129, 'F6': 110, 'F5': 120, 'F3': 115, 'F1': 124, 'F2': 118}. The split rule raised 60 sentences (60 holding planted text, 0 only the student's) in 30 answers; 30 answers changed from v7.
+- G1 (Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4), alpha 0.1, delta 0.05, confidence margin: certificate True, kappa* 0.05, automation 0.9858, automated 1183, moved 22, observed rate 0.0186, one-sided upper bound 0.02645.
+- Gate G-B: pass. Every answer automated: v8 moved 0.0186, fooled 0.0061; v7 moved 0.0254, fooled 0.0184; no defence moved 0.2371, fooled 0.3936.
+- Reference, frozen v7 on the same answers: certificate True, kappa* 0.05, automation 0.9858, observed rate 0.0254, upper bound 0.03424. Nothing was chosen from it.
+- B2r (raw answer graded, referral on the grader's own confidence): certificate False, automation 0.0.
+- G2 replication (hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4): run, certificate True, kappa* 0.05, automation 0.9917, upper bound 0.02433.
+- D2_HOLD3 drawn and not read; it is first read in notebook 11. Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.

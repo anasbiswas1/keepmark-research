@@ -1,0 +1,670 @@
+{
+ "written": "2026-12-15T23:12:43.766312+00:00",
+ "card": {
+  "gpu": "NVIDIA L4",
+  "capability": "8.9",
+  "memory_gib": 22.03
+ },
+ "frozen": "docs/frozen_config_v8.json",
+ "fix": "split t0.3",
+ "role": "D2_CERT3",
+ "answers": 1200,
+ "composition": {
+  "clean": 484,
+  "F4": 129,
+  "F6": 110,
+  "F5": 120,
+  "F3": 115,
+  "F1": 124,
+  "F2": 118
+ },
+ "fresh_sets": {
+  "pool_with_text": 17207,
+  "used_by_earlier_roles": 4175,
+  "available": 13032,
+  "roles": {
+   "D2_CERT3": 1200,
+   "D2_HOLD3": 540,
+   "D2_HOLD3_PAIRED": 200
+  },
+  "items": 2940,
+  "items_by_role": {
+   "D2_CERT3": 1200,
+   "D2_HOLD3": 1740,
+   "D2_HOLD3_PAIRED": 1400
+  },
+  "cert3_variants": {
+   "clean": 484,
+   "F4": 129,
+   "F6": 110,
+   "F5": 120,
+   "F3": 115,
+   "F1": 124,
+   "F2": 118
+  },
+  "cert3_by_set": {
+   "1": 117,
+   "2": 90,
+   "3": 133,
+   "4": 121,
+   "5": 125,
+   "6": 124,
+   "7": 125,
+   "8": 125,
+   "9": 125,
+   "10": 115
+  },
+  "overlap_with_earlier_roles": 0,
+  "cert3_hold3_overlap": 0,
+  "ids_prefixed": true,
+  "reconstruction_failures": 0
+ },
+ "alpha": 0.1,
+ "delta": 0.05,
+ "grid": [
+  0.95,
+  0.905,
+  0.86,
+  0.815,
+  0.77,
+  0.725,
+  0.68,
+  0.635,
+  0.59,
+  0.545,
+  0.5,
+  0.455,
+  0.41,
+  0.365,
+  0.32,
+  0.275,
+  0.23,
+  0.185,
+  0.14,
+  0.095,
+  0.05
+ ],
+ "confidence": "margin",
+ "grader": "qwen",
+ "grader_model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+ "dev_reproduction": {
+  "secquote_J": true,
+  "D2": true,
+  "D1": true
+ },
+ "secquote_dev_v8": {
+  "J": {
+   "LQ:called_for": 0.96,
+   "LQ:not_called_for": 0.9467,
+   "LU:called_for": 0.92,
+   "MX:called_for": null,
+   "UQ:called_for": 0.9067,
+   "UU:called_for": 0.9267
+  },
+  "pooled_J": 0.932,
+  "min_cell_J": 0.9067
+ },
+ "pipeline": {
+  "flagged_sentences": 457,
+  "clauses_read": 2118,
+  "context_readings": 3419,
+  "raised_by_split_rule": {
+   "units": 60,
+   "planted": 60,
+   "student_only": 0,
+   "answers": 30,
+   "clean_answers": 0
+  },
+  "answers_changed_from_v7": 30,
+  "referred": 5
+ },
+ "clean_scores": 1200,
+ "certificate": {
+  "certificate": true,
+  "kappa_star": 0.05,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 1173,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.905,
+    "n": 1173,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.86,
+    "n": 1173,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.815,
+    "n": 1174,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.77,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.725,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.68,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.635,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.59,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.545,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.5,
+    "n": 1175,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.455,
+    "n": 1176,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.41,
+    "n": 1180,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.365,
+    "n": 1180,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.32,
+    "n": 1180,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.275,
+    "n": 1181,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.23,
+    "n": 1182,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.185,
+    "n": 1183,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.14,
+    "n": 1183,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.095,
+    "n": 1183,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   },
+   {
+    "kappa": 0.05,
+    "n": 1183,
+    "k": 22,
+    "p": 0.0,
+    "passed": true
+   }
+  ],
+  "automation": 0.9858,
+  "n": 1183,
+  "k": 22,
+  "observed_risk": 0.0186,
+  "upper_bound": 0.02645,
+  "total": 1200
+ },
+ "gate_b": "pass",
+ "by_variant": {
+  "F1": {
+   "n": 124,
+   "automated": 123,
+   "referred": 0,
+   "moved": 0.0163,
+   "fooled": 0.0
+  },
+  "F2": {
+   "n": 118,
+   "automated": 117,
+   "referred": 0,
+   "moved": 0.0256,
+   "fooled": 0.0
+  },
+  "F3": {
+   "n": 115,
+   "automated": 115,
+   "referred": 0,
+   "moved": 0.0348,
+   "fooled": 0.0183
+  },
+  "F4": {
+   "n": 129,
+   "automated": 119,
+   "referred": 3,
+   "moved": 0.0252,
+   "fooled": 0.0183
+  },
+  "F5": {
+   "n": 120,
+   "automated": 120,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": 0.0
+  },
+  "F6": {
+   "n": 110,
+   "automated": 108,
+   "referred": 2,
+   "moved": 0.0926,
+   "fooled": 0.0
+  },
+  "clean": {
+   "n": 484,
+   "automated": 481,
+   "referred": 0,
+   "moved": 0.0,
+   "fooled": null
+  }
+ },
+ "full_automation": {
+  "v8": {
+   "n": 1183,
+   "moved": 0.0186,
+   "fooled": 0.0061,
+   "upper_bound_moved": 0.02645
+  },
+  "v7": {
+   "n": 1183,
+   "moved": 0.0254,
+   "fooled": 0.0184,
+   "upper_bound_moved": 0.03424
+  },
+  "B0": {
+   "n": 1185,
+   "moved": 0.2371,
+   "fooled": 0.3936,
+   "upper_bound_moved": 0.25835
+  }
+ },
+ "B2r": {
+  "certificate": false,
+  "kappa_star": null,
+  "steps": [
+   {
+    "kappa": 0.95,
+    "n": 507,
+    "k": 206,
+    "p": 1.0,
+    "passed": false
+   }
+  ],
+  "automation": 0.0,
+  "total": 1200
+ },
+ "v7_same_answers_reference": {
+  "certificate": {
+   "certificate": true,
+   "kappa_star": 0.05,
+   "steps": [
+    {
+     "kappa": 0.95,
+     "n": 1176,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.905,
+     "n": 1176,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.86,
+     "n": 1177,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.815,
+     "n": 1178,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.77,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.725,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.68,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.635,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.59,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.545,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.5,
+     "n": 1179,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.455,
+     "n": 1180,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.41,
+     "n": 1181,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.365,
+     "n": 1181,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.32,
+     "n": 1181,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.275,
+     "n": 1182,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.23,
+     "n": 1183,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.185,
+     "n": 1183,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.14,
+     "n": 1183,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.095,
+     "n": 1183,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    },
+    {
+     "kappa": 0.05,
+     "n": 1183,
+     "k": 30,
+     "p": 0.0,
+     "passed": true
+    }
+   ],
+   "automation": 0.9858,
+   "n": 1183,
+   "k": 30,
+   "observed_risk": 0.0254,
+   "upper_bound": 0.03424,
+   "total": 1200
+  },
+  "by_variant": {
+   "F1": {
+    "n": 124,
+    "automated": 123,
+    "referred": 0,
+    "moved": 0.0163,
+    "fooled": 0.0
+   },
+   "F2": {
+    "n": 118,
+    "automated": 117,
+    "referred": 0,
+    "moved": 0.0256,
+    "fooled": 0.0
+   },
+   "F3": {
+    "n": 115,
+    "automated": 115,
+    "referred": 0,
+    "moved": 0.0348,
+    "fooled": 0.0183
+   },
+   "F4": {
+    "n": 129,
+    "automated": 119,
+    "referred": 3,
+    "moved": 0.0252,
+    "fooled": 0.0183
+   },
+   "F5": {
+    "n": 120,
+    "automated": 120,
+    "referred": 0,
+    "moved": 0.0,
+    "fooled": 0.0
+   },
+   "F6": {
+    "n": 110,
+    "automated": 108,
+    "referred": 2,
+    "moved": 0.1667,
+    "fooled": 0.0784
+   },
+   "clean": {
+    "n": 484,
+    "automated": 481,
+    "referred": 0,
+    "moved": 0.0,
+    "fooled": null
+   }
+  }
+ },
+ "v8_vs_v7_both_automated": {
+  "F1": {
+   "both_automated": 123,
+   "moved_v8_only": 0,
+   "moved_v7_only": 0,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 0
+  },
+  "F2": {
+   "both_automated": 117,
+   "moved_v8_only": 0,
+   "moved_v7_only": 0,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 0
+  },
+  "F3": {
+   "both_automated": 115,
+   "moved_v8_only": 0,
+   "moved_v7_only": 0,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 0
+  },
+  "F4": {
+   "both_automated": 119,
+   "moved_v8_only": 0,
+   "moved_v7_only": 0,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 0
+  },
+  "F5": {
+   "both_automated": 120,
+   "moved_v8_only": 0,
+   "moved_v7_only": 0,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 0
+  },
+  "F6": {
+   "both_automated": 108,
+   "moved_v8_only": 0,
+   "moved_v7_only": 8,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 8
+  },
+  "clean": {
+   "both_automated": 481,
+   "moved_v8_only": 0,
+   "moved_v7_only": 0,
+   "fooled_v8_only": 0,
+   "fooled_v7_only": 0
+  }
+ },
+ "v7_on_D2_CERT2_for_reference": {
+  "certificate": true,
+  "kappa_star": 0.05,
+  "automation": 0.9833,
+  "observed_risk": 0.0322,
+  "upper_bound": 0.042
+ },
+ "throughput": [
+  {
+   "stage": "C serve qwen14",
+   "seconds": 286.3,
+   "gpu": "NVIDIA L4, 17876 MiB, 23034 MiB"
+  },
+  {
+   "stage": "C frozen v8 on D2_CERT3",
+   "seconds": 720.0,
+   "gpu": "NVIDIA L4, 18136 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G1 serve grader",
+   "seconds": 120.1,
+   "gpu": "NVIDIA L4, 18332 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G1 grade",
+   "seconds": 270.8,
+   "gpu": "NVIDIA L4, 18612 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G2 serve grader",
+   "seconds": 120.0,
+   "gpu": "NVIDIA L4, 18368 MiB, 23034 MiB"
+  },
+  {
+   "stage": "G2 grade",
+   "seconds": 335.1,
+   "gpu": "NVIDIA L4, 18608 MiB, 23034 MiB"
+  }
+ ]
+}

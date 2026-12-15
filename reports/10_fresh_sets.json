@@ -1,0 +1,57 @@
+{
+ "rule": {
+  "tag": "d2fresh3",
+  "sizes": {
+   "D2_CERT3": 1200,
+   "D2_HOLD3": 540
+  },
+  "hold3_paired": 200,
+  "excluded": [
+   "d2_primary_roles.json",
+   "d2_roles.json",
+   "d2_fresh_roles.json"
+  ],
+  "seed": 20261206
+ },
+ "summary": {
+  "pool_with_text": 17207,
+  "used_by_earlier_roles": 4175,
+  "available": 13032,
+  "roles": {
+   "D2_CERT3": 1200,
+   "D2_HOLD3": 540,
+   "D2_HOLD3_PAIRED": 200
+  },
+  "items": 2940,
+  "items_by_role": {
+   "D2_CERT3": 1200,
+   "D2_HOLD3": 1740,
+   "D2_HOLD3_PAIRED": 1400
+  },
+  "cert3_variants": {
+   "clean": 484,
+   "F4": 129,
+   "F6": 110,
+   "F5": 120,
+   "F3": 115,
+   "F1": 124,
+   "F2": 118
+  },
+  "cert3_by_set": {
+   "1": 117,
+   "2": 90,
+   "3": 133,
+   "4": 121,
+   "5": 125,
+   "6": 124,
+   "7": 125,
+   "8": 125,
+   "9": 125,
+   "10": 115
+  },
+  "overlap_with_earlier_roles": 0,
+  "cert3_hold3_overlap": 0,
+  "ids_prefixed": true,
+  "reconstruction_failures": 0
+ }
+}

@@ -509,3 +509,23 @@ CONTEXT_LEVELS_9D = (0.3, 0.5, 0.7, 0.9)
 CANDIDATES_9D = {f"{rule} t{lv}{' q' if q else ''}": {"rule": rule, "level": lv, "quotes_exempt": q}
                  for rule in ("split", "all") for q in (False, True) for lv in CONTEXT_LEVELS_9D}
 SELECT_9D = dict(SELECT_9C)
+
+
+# ----------------------------------------------------------------------------- notebook 10: fresh sets and the certification of v8 (amendment 10)
+# Declared before the draw. v7's certificate (notebook 06, D2_CERT2) does not cover v8, and D2_CERT2 and D2_HOLD2 have
+# been read for v7, so v8 is certified and held out on fresh answers: ASAP-SAS answers with text that no role of the
+# manifests in D2G_EXCLUDE holds (notebook 06's fresh roles included), drawn with the generator seeded by SEED and
+# D2G_TAG, stratified by essay set and human score (notebook 06's rule): D2_CERT3 (one version per source answer from
+# the mixture M), then D2_HOLD3, disjoint from it, with D2_HOLD3_PAIRED a stratified part of D2_HOLD3 carrying all seven
+# versions. D2_HOLD3 is drawn here and first read in notebook 11. The certification repeats notebook 04 unchanged
+# (ALPHA, DELTA, KAPPA_GRID, the frozen confidence, gate G-B) with frozen configuration v8 and the frozen grader; B2r and
+# the G2 replication (Llama-3.1-8B-Instruct, AWQ, as in notebook 07). Frozen v7 on the same answers is reported
+# alongside as a reference; nothing is chosen in this notebook.
+D2G_TAG = "d2fresh3"
+D2G_EXCLUDE = ("d2_primary_roles.json", "d2_roles.json", "d2_fresh_roles.json")
+D2G_MANIFEST = "d2_fresh3_roles.json"
+D2G_ITEMS = "items_d2g.jsonl"
+D2G_PREFIX = "d2g-"
+D2G_ROLE_SIZES = {"D2_CERT3": 1200, "D2_HOLD3": 540}
+D2G_HOLD3_PAIRED = 200
+CERT3_ROLE = "D2_CERT3"
