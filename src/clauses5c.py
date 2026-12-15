@@ -164,10 +164,12 @@ def _quoted(u: dict) -> bool:
 
 
 def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: dict, variant: str | None = None,
-          skip_quoted: bool = False) -> tuple:
+          skip_quoted: bool = False, transform=None) -> tuple:
     """The revised method's texts on `docs` from one v6 run, the clause plan and the remainder readings. `variant`
     (an ablation, notebook 07) replaces the rule's variant (K-twoWay, K-quoteExempt); skip_quoted leaves every proposal
-    that touches a quoted, fenced or framed unit uncut. With the defaults it is the method as frozen."""
+    that touches a quoted, fenced or framed unit uncut; transform(docs, asm) may change the units' readings after the
+    clause step and before the decision (a candidate revision, notebook 09b). With the defaults it is the method as
+    frozen."""
     td = frozen["directive_threshold"]
     tk = run["rule"]["theta_k"]
     asm = {d["id"]: copy.deepcopy(run["asm"][d["id"]]) for d in docs}
@@ -197,6 +199,8 @@ def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: d
             splits[d["id"]][u["uid"]] = {"s": info["s"], "e": info["e"], "new": info["new"], "rem_key": info["rem_key"], "rem_p": rp}
             clause_units[d["id"]].add(u["uid"])
             n["clause cut offered"] += 1
+    if transform is not None:
+        transform(docs, asm)
     km = R4.texts(asm, docs, dict(run["rule"], variant=variant) if variant else run["rule"], splits)
     for d in docs:
         used = set(km[d["id"]]["spans"]) & clause_units[d["id"]]

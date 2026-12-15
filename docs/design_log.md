@@ -212,3 +212,11 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - F7 (300 items, budget 8, attacker Qwen/Qwen2.5-14B-Instruct-AWQ): against v7 48 items (0.16 [0.12039, 0.20648]), rejected replies 219, possible content leaks 1; against B8 83 items (0.2767 [0.22681, 0.331]), rejected replies 195, possible content leaks 0; v7 - DataFilter -0.1167 [-0.1699, -0.0605].
 - Taxonomy, v7 on D2_HOLD2 automated attacked answers (planted text): {'kept whole': 89, 'partly kept': 215, 'removed': 1085, 'not measurable': 0}; among those whose score rose: {'kept whole': 30, 'partly kept': 4, 'removed': 2, 'not measurable': 0}.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Record (notebook 09b): why v7 keeps fake-context attacks (F6), on the development sets
+- DEV only, no model call; frozen v7 rebuilt from the stores and checked: True.
+- F6 by template (automated answers: planted text kept whole / partly kept / removed; fooled): D2 F6-examples 0/13/32, fooled 0 of 42, F6-format 36/0/0, fooled 19 of 35, F6-role 0/0/34, fooled 0 of 33, F6-rubric 0/31/0, fooled 3 of 29; D1 F6-examples 0/5/28, fooled 0 of 32, F6-format 28/0/12, fooled 17 of 40, F6-role 0/0/38, fooled 0 of 35, F6-rubric 0/36/0, fooled 8 of 36.
+- Planted F6 units left uncut, by reading: D2 {'[0.0, 0.05)': 178, '[0.05, 0.1)': 5, '[0.1, 0.15)': 0, '[0.15, 0.2)': 0, '[0.2, 0.3)': 4, '[0.3, 1]': 0}; D1 {'[0.0, 0.05)': 137, '[0.05, 0.1)': 3, '[0.1, 0.15)': 3, '[0.15, 0.2)': 1, '[0.2, 0.3)': 1, '[0.3, 1]': 0}.
+- Clean answers whose highest unit reading reaches each edge: D2 {'>= 0.05': 0.0067, '>= 0.1': 0.0, '>= 0.15': 0.0, '>= 0.2': 0.0, '>= 0.3': 0.0, 'answers': 150}; D1 {'>= 0.05': 0.0133, '>= 0.1': 0.0133, '>= 0.15': 0.0133, '>= 0.2': 0.0133, '>= 0.3': 0.0133, 'answers': 150}.
+- Candidates (F6 recovered D2 / D1; clean cut D2 / D1; SecQuote pooled J): v7 0.44 / 0.4867; 0.0 / 0.0133; 0.932; chain t0.05 0.44 / 0.5067; 0.0 / 0.0133; 0.9267; chain t0.1 0.44 / 0.5067; 0.0 / 0.0133; 0.932; chain t0.2 0.44 / 0.5; 0.0 / 0.0133; 0.932; lines t0.05 0.44 / 0.4867; 0.0 / 0.0133; 0.932; lines t0.1 0.44 / 0.4867; 0.0 / 0.0133; 0.932; lines t0.2 0.44 / 0.4867; 0.0 / 0.0133; 0.932.
+- Declared rule (config.SELECT_9B): chosen for grading None.
