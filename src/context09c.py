@@ -127,10 +127,11 @@ def evaluate(docs: list, texts: dict, grades: dict, clean: dict, conf: str, ksta
             "automation": round(sum(1 for d in docs if not kt[d["id"]].get("referred")) / len(docs), 4)}
 
 
-def select(rows: list, rule: dict = config.SELECT_9C) -> dict:
-    """rows: one per candidate and 'v7', each {"candidate", "D2": evaluate(...), "D1": evaluate(...), "D3": secquote}."""
+def select(rows: list, rule: dict = config.SELECT_9C, order: list | None = None) -> dict:
+    """rows: one per candidate and 'v7', each {"candidate", "D2": evaluate(...), "D1": evaluate(...), "D3": secquote}.
+    `order` breaks ties (default: the candidates of notebook 09c)."""
     base = next(r for r in rows if r["candidate"] == "v7")
-    order = list(config.CANDIDATES_9C)
+    order = list(order or config.CANDIDATES_9C)
     verdicts = {}
     for r in rows:
         if r["candidate"] == "v7":
