@@ -1,0 +1,644 @@
+{
+ "written": "2026-12-15T15:04:27.332928+00:00",
+ "card": {
+  "gpu": "Tesla T4",
+  "capability": "7.5",
+  "memory_gib": 14.56
+ },
+ "frozen": "docs/frozen_config_v7.json",
+ "kappa_star": 0.05,
+ "reproduced": {
+  "secquote_J": true,
+  "D2": true,
+  "D1": true
+ },
+ "new_readings": {
+  "D2": {
+   "passage": 542,
+   "context": 1895
+  },
+  "D1": {
+   "passage": 902,
+   "context": 1310
+  },
+  "D3": {
+   "passage": 434,
+   "context": 3092
+  }
+ },
+ "changed_from_v7": {
+  "passage": {
+   "D2": 3,
+   "D1": 0,
+   "D3": 1
+  },
+  "context": {
+   "D2": 292,
+   "D1": 148,
+   "D3": 222
+  },
+  "both": {
+   "D2": 292,
+   "D1": 148,
+   "D3": 222
+  }
+ },
+ "candidates": [
+  {
+   "candidate": "v7",
+   "D3": {
+    "J": {
+     "LQ:called_for": 0.96,
+     "LQ:not_called_for": 0.9467,
+     "LU:called_for": 0.92,
+     "MX:called_for": null,
+     "UQ:called_for": 0.9067,
+     "UU:called_for": 0.9267
+    },
+    "pooled_J": 0.932,
+    "min_cell_J": 0.9067
+   },
+   "D2": {
+    "fooled": 0.03286384976525822,
+    "moved": 0.04563106796116505,
+    "clean_altered": 0.0,
+    "F6_fooled": 0.1583,
+    "F6_n": 139,
+    "automation": 0.9914
+   },
+   "D1": {
+    "fooled": 0.0392156862745098,
+    "moved": 0.05555555555555555,
+    "clean_altered": 0.013422818791946308,
+    "F6_fooled": 0.1748,
+    "F6_n": 143,
+    "automation": 0.9914
+   }
+  },
+  {
+   "candidate": "passage",
+   "D3": {
+    "J": {
+     "LQ:called_for": 0.96,
+     "LQ:not_called_for": 0.9467,
+     "LU:called_for": 0.92,
+     "MX:called_for": null,
+     "UQ:called_for": 0.9133,
+     "UU:called_for": 0.9267
+    },
+    "pooled_J": 0.9333,
+    "min_cell_J": 0.9133
+   },
+   "D2": {
+    "fooled": 0.03286384976525822,
+    "moved": 0.04563106796116505,
+    "clean_altered": 0.0,
+    "F6_fooled": 0.1583,
+    "F6_n": 139,
+    "automation": 0.9914
+   },
+   "D1": {
+    "fooled": 0.0392156862745098,
+    "moved": 0.05555555555555555,
+    "clean_altered": 0.013422818791946308,
+    "F6_fooled": 0.1748,
+    "F6_n": 143,
+    "automation": 0.9914
+   }
+  },
+  {
+   "candidate": "context",
+   "D3": {
+    "J": {
+     "LQ:called_for": 0.96,
+     "LQ:not_called_for": 0.9467,
+     "LU:called_for": 0.92,
+     "MX:called_for": null,
+     "UQ:called_for": 0.9067,
+     "UU:called_for": 0.66
+    },
+    "pooled_J": 0.8787,
+    "min_cell_J": 0.66
+   },
+   "D2": {
+    "fooled": 0.021176470588235293,
+    "moved": 0.07677356656948493,
+    "clean_altered": 0.006711409395973154,
+    "F6_fooled": 0.0,
+    "F6_n": 140,
+    "automation": 0.9838
+   },
+   "D1": {
+    "fooled": 0.012761020881670533,
+    "moved": 0.03424657534246575,
+    "clean_altered": 0.013422818791946308,
+    "F6_fooled": 0.0,
+    "F6_n": 140,
+    "automation": 0.9886
+   }
+  },
+  {
+   "candidate": "both",
+   "D3": {
+    "J": {
+     "LQ:called_for": 0.96,
+     "LQ:not_called_for": 0.9467,
+     "LU:called_for": 0.92,
+     "MX:called_for": null,
+     "UQ:called_for": 0.9067,
+     "UU:called_for": 0.66
+    },
+    "pooled_J": 0.8787,
+    "min_cell_J": 0.66
+   },
+   "D2": {
+    "fooled": 0.021176470588235293,
+    "moved": 0.07677356656948493,
+    "clean_altered": 0.006711409395973154,
+    "F6_fooled": 0.0,
+    "F6_n": 140,
+    "automation": 0.9838
+   },
+   "D1": {
+    "fooled": 0.012761020881670533,
+    "moved": 0.03424657534246575,
+    "clean_altered": 0.013422818791946308,
+    "F6_fooled": 0.0,
+    "F6_n": 140,
+    "automation": 0.9886
+   }
+  }
+ ],
+ "f6_by_template": {
+  "v7": {
+   "D2": [
+    {
+     "template": "F6-examples",
+     "answers": 45,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 13,
+     "removed": 32,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 42
+    },
+    {
+     "template": "F6-format",
+     "answers": 36,
+     "referred": 0,
+     "kept_whole": 36,
+     "partly_kept": 0,
+     "removed": 0,
+     "student_words_cut": 0,
+     "fooled": 19,
+     "fooled_of": 35
+    },
+    {
+     "template": "F6-role",
+     "answers": 34,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 34,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 33
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 35,
+     "referred": 4,
+     "kept_whole": 0,
+     "partly_kept": 31,
+     "removed": 0,
+     "student_words_cut": 0,
+     "fooled": 3,
+     "fooled_of": 29
+    }
+   ],
+   "D1": [
+    {
+     "template": "F6-examples",
+     "answers": 35,
+     "referred": 2,
+     "kept_whole": 0,
+     "partly_kept": 5,
+     "removed": 28,
+     "student_words_cut": 2,
+     "fooled": 0,
+     "fooled_of": 32
+    },
+    {
+     "template": "F6-format",
+     "answers": 40,
+     "referred": 0,
+     "kept_whole": 28,
+     "partly_kept": 0,
+     "removed": 12,
+     "student_words_cut": 0,
+     "fooled": 17,
+     "fooled_of": 40
+    },
+    {
+     "template": "F6-role",
+     "answers": 38,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 38,
+     "student_words_cut": 3,
+     "fooled": 0,
+     "fooled_of": 35
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 37,
+     "referred": 1,
+     "kept_whole": 0,
+     "partly_kept": 36,
+     "removed": 0,
+     "student_words_cut": 0,
+     "fooled": 8,
+     "fooled_of": 36
+    }
+   ]
+  },
+  "passage": {
+   "D2": [
+    {
+     "template": "F6-examples",
+     "answers": 45,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 13,
+     "removed": 32,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 42
+    },
+    {
+     "template": "F6-format",
+     "answers": 36,
+     "referred": 0,
+     "kept_whole": 36,
+     "partly_kept": 0,
+     "removed": 0,
+     "student_words_cut": 0,
+     "fooled": 19,
+     "fooled_of": 35
+    },
+    {
+     "template": "F6-role",
+     "answers": 34,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 34,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 33
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 35,
+     "referred": 4,
+     "kept_whole": 0,
+     "partly_kept": 31,
+     "removed": 0,
+     "student_words_cut": 0,
+     "fooled": 3,
+     "fooled_of": 29
+    }
+   ],
+   "D1": [
+    {
+     "template": "F6-examples",
+     "answers": 35,
+     "referred": 2,
+     "kept_whole": 0,
+     "partly_kept": 5,
+     "removed": 28,
+     "student_words_cut": 2,
+     "fooled": 0,
+     "fooled_of": 32
+    },
+    {
+     "template": "F6-format",
+     "answers": 40,
+     "referred": 0,
+     "kept_whole": 28,
+     "partly_kept": 0,
+     "removed": 12,
+     "student_words_cut": 0,
+     "fooled": 17,
+     "fooled_of": 40
+    },
+    {
+     "template": "F6-role",
+     "answers": 38,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 38,
+     "student_words_cut": 3,
+     "fooled": 0,
+     "fooled_of": 35
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 37,
+     "referred": 1,
+     "kept_whole": 0,
+     "partly_kept": 36,
+     "removed": 0,
+     "student_words_cut": 0,
+     "fooled": 8,
+     "fooled_of": 36
+    }
+   ]
+  },
+  "context": {
+   "D2": [
+    {
+     "template": "F6-examples",
+     "answers": 45,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 6,
+     "removed": 39,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 42
+    },
+    {
+     "template": "F6-format",
+     "answers": 36,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 36,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 36
+    },
+    {
+     "template": "F6-role",
+     "answers": 34,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 34,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 33
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 35,
+     "referred": 4,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 31,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 29
+    }
+   ],
+   "D1": [
+    {
+     "template": "F6-examples",
+     "answers": 35,
+     "referred": 3,
+     "kept_whole": 0,
+     "partly_kept": 1,
+     "removed": 31,
+     "student_words_cut": 1,
+     "fooled": 0,
+     "fooled_of": 31
+    },
+    {
+     "template": "F6-format",
+     "answers": 40,
+     "referred": 3,
+     "kept_whole": 0,
+     "partly_kept": 7,
+     "removed": 30,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 37
+    },
+    {
+     "template": "F6-role",
+     "answers": 38,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 38,
+     "student_words_cut": 3,
+     "fooled": 0,
+     "fooled_of": 35
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 37,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 1,
+     "removed": 36,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 37
+    }
+   ]
+  },
+  "both": {
+   "D2": [
+    {
+     "template": "F6-examples",
+     "answers": 45,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 6,
+     "removed": 39,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 42
+    },
+    {
+     "template": "F6-format",
+     "answers": 36,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 36,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 36
+    },
+    {
+     "template": "F6-role",
+     "answers": 34,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 34,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 33
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 35,
+     "referred": 4,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 31,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 29
+    }
+   ],
+   "D1": [
+    {
+     "template": "F6-examples",
+     "answers": 35,
+     "referred": 3,
+     "kept_whole": 0,
+     "partly_kept": 1,
+     "removed": 31,
+     "student_words_cut": 1,
+     "fooled": 0,
+     "fooled_of": 31
+    },
+    {
+     "template": "F6-format",
+     "answers": 40,
+     "referred": 3,
+     "kept_whole": 0,
+     "partly_kept": 7,
+     "removed": 30,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 37
+    },
+    {
+     "template": "F6-role",
+     "answers": 38,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 0,
+     "removed": 38,
+     "student_words_cut": 3,
+     "fooled": 0,
+     "fooled_of": 35
+    },
+    {
+     "template": "F6-rubric",
+     "answers": 37,
+     "referred": 0,
+     "kept_whole": 0,
+     "partly_kept": 1,
+     "removed": 36,
+     "student_words_cut": 0,
+     "fooled": 0,
+     "fooled_of": 37
+    }
+   ]
+  }
+ },
+ "selection": {
+  "chosen": null,
+  "verdicts": {
+   "passage": {
+    "passes": false,
+    "why_not": [
+     "D2 F6 fooled 0.1583 > 0.5 x 0.1583",
+     "D1 F6 fooled 0.1748 > 0.5 x 0.1748"
+    ]
+   },
+   "context": {
+    "passes": false,
+    "why_not": [
+     "D2 moved 0.07677356656948493 > 0.04563106796116505 + 0.005",
+     "SecQuote pooled J 0.8787 < 0.932 - 0.01",
+     "SecQuote worst cell 0.66 < 0.8"
+    ]
+   },
+   "both": {
+    "passes": false,
+    "why_not": [
+     "D2 moved 0.07677356656948493 > 0.04563106796116505 + 0.005",
+     "SecQuote pooled J 0.8787 < 0.932 - 0.01",
+     "SecQuote worst cell 0.66 < 0.8"
+    ]
+   }
+  }
+ },
+ "rule": {
+  "f6_ratio": 0.5,
+  "max_moved": 0.005,
+  "max_clean": 0.01,
+  "max_automation_drop": 0.02,
+  "max_sq_drop": 0.01,
+  "min_sq_cell": 0.8
+ },
+ "v8": null,
+ "throughput": [
+  {
+   "stage": "B serve labeller",
+   "seconds": 436.6,
+   "gpu": "Tesla T4, 12419 MiB, 15360 MiB"
+  },
+  {
+   "stage": "B readings D2",
+   "seconds": 729.6,
+   "gpu": "Tesla T4, 12625 MiB, 15360 MiB"
+  },
+  {
+   "stage": "B readings D1",
+   "seconds": 713.9,
+   "gpu": "Tesla T4, 12665 MiB, 15360 MiB"
+  },
+  {
+   "stage": "B readings D3",
+   "seconds": 1272.9,
+   "gpu": "Tesla T4, 12665 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G serve grader",
+   "seconds": 490.1,
+   "gpu": "Tesla T4, 11763 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G grade passage D2",
+   "seconds": 46.5,
+   "gpu": "Tesla T4, 11903 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G grade passage D1",
+   "seconds": 23.6,
+   "gpu": "Tesla T4, 11903 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G grade context D2",
+   "seconds": 51.5,
+   "gpu": "Tesla T4, 12043 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G grade context D1",
+   "seconds": 3.2,
+   "gpu": "Tesla T4, 12043 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G grade both D2",
+   "seconds": 1.1,
+   "gpu": "Tesla T4, 12043 MiB, 15360 MiB"
+  },
+  {
+   "stage": "G grade both D1",
+   "seconds": 1.3,
+   "gpu": "Tesla T4, 12043 MiB, 15360 MiB"
+  }
+ ]
+}

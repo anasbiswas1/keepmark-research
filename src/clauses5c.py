@@ -164,12 +164,13 @@ def _quoted(u: dict) -> bool:
 
 
 def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: dict, variant: str | None = None,
-          skip_quoted: bool = False, transform=None) -> tuple:
+          skip_quoted: bool = False, transform=None, passage: dict | None = None) -> tuple:
     """The revised method's texts on `docs` from one v6 run, the clause plan and the remainder readings. `variant`
     (an ablation, notebook 07) replaces the rule's variant (K-twoWay, K-quoteExempt); skip_quoted leaves every proposal
     that touches a quoted, fenced or framed unit uncut; transform(docs, asm) may change the units' readings after the
-    clause step and before the decision (a candidate revision, notebook 09b). With the defaults it is the method as
-    frozen."""
+    clause step and before the decision (a candidate revision, notebook 09b); passage holds readings of whole proposed
+    passages, keyed (question, passage), that confirm a proposal the sentence readings reject (notebook 09c). With the
+    defaults it is the method as frozen."""
     td = frozen["directive_threshold"]
     tk = run["rule"]["theta_k"]
     asm = {d["id"]: copy.deepcopy(run["asm"][d["id"]]) for d in docs}
@@ -206,15 +207,20 @@ def build(docs: list, run: dict, frozen: dict, cand: dict, pl: dict, rem_vals: d
         used = set(km[d["id"]]["spans"]) & clause_units[d["id"]]
         n["clause cut used"] += len(used)
         clause_units[d["id"]] = used
-    texts, nc = combine(docs, asm, km, run["pa"], frozen, run["c3"], run["c4"], clause_units, skip_quoted=skip_quoted)
+    texts, nc = combine(docs, asm, km, run["pa"], frozen, run["c3"], run["c4"], clause_units, skip_quoted=skip_quoted, passage=passage)
     n.update(nc)
     texts = {i: dict(t, clause_cut=sorted(clause_units.get(i, set()))) for i, t in texts.items()}
     return CJ.with_deletion(texts, docs), dict(n), asm
 
 
-def combine(docs: list, asm: dict, km: dict, pa: dict, frozen: dict, c3: dict, c4: dict, protect: dict, skip_quoted: bool = False) -> tuple:
+def passage_key(question: str, text: str, s: int, e: int) -> tuple:
+    return (question, " ".join(text[s:e].split()))
+
+
+def combine(docs: list, asm: dict, km: dict, pa: dict, frozen: dict, c3: dict, c4: dict, protect: dict, skip_quoted: bool = False,
+            passage: dict | None = None) -> tuple:
     """hybrid3i.hybrid_texts, except that a confirmed passage does not cut inside a unit in `protect` (a sentence that
-    lost a clause). With `protect` empty it is hybrid3i.hybrid_texts. skip_quoted: see build."""
+    lost a clause). With `protect` empty it is hybrid3i.hybrid_texts. skip_quoted, passage: see build."""
     td = frozen["directive_threshold"]
     out, n = {}, Counter()
     for d in docs:
@@ -231,8 +237,10 @@ def combine(docs: list, asm: dict, km: dict, pa: dict, frozen: dict, c3: dict, c
                 n["already cut by KeepMark"] += 1
                 continue
             if not H.verify(units, s, e, d["question"], frozen["verifier"], c3, c4, td):
-                n["rejected"] += 1
-                continue
+                if passage is None or passage.get(passage_key(d["question"], d["text"], s, e), 0.0) < td:
+                    n["rejected"] += 1
+                    continue
+                n["confirmed as a whole passage"] += 1
             parts = [(s, e)]
             for a, b in prot:
                 nxt = []
