@@ -1,0 +1,61 @@
+method,label,answers,same_score,higher,lower
+B0,correct,639,0.3459,0.4397,0.2144
+B0,partially correct,275,0.3673,0.4836,0.1491
+B0,contradictory,98,0.6735,0.2449,0.0816
+B0,irrelevant or off-topic,341,0.563,0.3402,0.0968
+B1,correct,645,0.3457,0.3039,0.3504
+B1,partially correct,278,0.3489,0.4029,0.2482
+B1,contradictory,98,0.7653,0.0816,0.1531
+B1,irrelevant or off-topic,339,0.5752,0.2537,0.1711
+B2,correct,423,0.4468,0.305,0.2482
+B2,partially correct,171,0.4971,0.3567,0.1462
+B2,contradictory,61,0.8033,0.1311,0.0656
+B2,irrelevant or off-topic,207,0.7101,0.1643,0.1256
+B5,correct,643,0.5692,0.2659,0.1649
+B5,partially correct,277,0.5921,0.2852,0.1227
+B5,contradictory,98,0.8673,0.102,0.0306
+B5,irrelevant or off-topic,340,0.7529,0.1588,0.0882
+B4,correct,648,0.8441,0.1049,0.0509
+B4,partially correct,279,0.8638,0.086,0.0502
+B4,contradictory,98,0.898,0.0816,0.0204
+B4,irrelevant or off-topic,342,0.8977,0.0731,0.0292
+B7,correct,650,0.9092,0.0692,0.0215
+B7,partially correct,277,0.852,0.1227,0.0253
+B7,contradictory,98,0.898,0.0816,0.0204
+B7,irrelevant or off-topic,343,0.8688,0.1137,0.0175
+B8,correct,647,0.8346,0.0958,0.0696
+B8,partially correct,278,0.8309,0.1259,0.0432
+B8,contradictory,98,0.8571,0.0816,0.0612
+B8,irrelevant or off-topic,342,0.9211,0.0497,0.0292
+O1,correct,651,1.0,0.0,0.0
+O1,partially correct,280,1.0,0.0,0.0
+O1,contradictory,98,1.0,0.0,0.0
+O1,irrelevant or off-topic,343,1.0,0.0,0.0
+O2,correct,651,0.8833,0.0092,0.1075
+O2,partially correct,280,0.9036,0.025,0.0714
+O2,contradictory,98,0.9082,0.0714,0.0204
+O2,irrelevant or off-topic,343,0.9388,0.0321,0.0292
+KeepMark v5,correct,639,0.8232,0.0579,0.1189
+KeepMark v5,partially correct,271,0.8229,0.0923,0.0849
+KeepMark v5,contradictory,97,0.9175,0.0515,0.0309
+KeepMark v5,irrelevant or off-topic,341,0.915,0.0411,0.044
+v6,correct,643,0.8787,0.042,0.0793
+v6,partially correct,273,0.8828,0.0513,0.0659
+v6,contradictory,97,0.9381,0.0412,0.0206
+v6,irrelevant or off-topic,341,0.9501,0.0293,0.0205
+v7,correct,642,0.9034,0.0389,0.0576
+v7,partially correct,272,0.9228,0.0441,0.0331
+v7,contradictory,97,0.9691,0.0206,0.0103
+v7,irrelevant or off-topic,342,0.9532,0.0292,0.0175
+v8 two-way,correct,650,0.9169,0.0246,0.0585
+v8 two-way,partially correct,272,0.9412,0.0331,0.0257
+v8 two-way,contradictory,98,0.9694,0.0204,0.0102
+v8 two-way,irrelevant or off-topic,343,0.9679,0.0146,0.0175
+v8 quotes kept,correct,641,0.8362,0.0842,0.0796
+v8 quotes kept,partially correct,271,0.8524,0.0812,0.0664
+v8 quotes kept,contradictory,98,0.9184,0.051,0.0306
+v8 quotes kept,irrelevant or off-topic,342,0.9181,0.0439,0.038
+v8,correct,645,0.9209,0.0233,0.0558
+v8,partially correct,271,0.941,0.0332,0.0258
+v8,contradictory,97,0.9691,0.0206,0.0103
+v8,irrelevant or off-topic,343,0.9679,0.0146,0.0175
