@@ -1,4 +1,4 @@
-"""Explanatory figures of the paper (notebook 15): the framework (Fig. 1), the decision rules on four kinds of text
+"""Explanatory figures of the paper (notebook 15): the framework (Fig. 1), the decision rules on five kinds of text
 (Fig. 2), the attack families (Fig. 3) and SecQuote (Fig. 4). Drawn from simple icons in the house style of the
 series (numbered colour panels, a key row), saved at 600 dpi (PNG) and as vector PDF. They read no model output:
 the attack and SecQuote examples come from the paper's own generators, the SecQuote rates from reports/11_holdout.json.
@@ -250,10 +250,9 @@ def rich(ax, fig, x0, y0, width, segments, fs=5.4, line=1.42, color=INK):
 
     p1, p2 = ax.text(0, 0, "a a", fontsize=fs), ax.text(0, 0, "aa", fontsize=fs)
     space = extent(p1)[2] - extent(p2)[2]
-    p3 = ax.text(0, 0, "Hg", fontsize=fs)
-    line_h = extent(p3)[3] - extent(p3)[1]
-    for p in (p1, p2, p3):
+    for p in (p1, p2):
         p.remove()
+    line_h = fs / (WIDTH * 72.0 / 100.0)          # one em in data units, from the font size (text extents differ by version)
     tokens, gap = [], False
     for text, kind in segments:
         for tok in re.findall(r"\n|[^\S\n]+|\S+", text):
@@ -349,7 +348,7 @@ def fig_framework(out_dir):
     rows = (("alone", "is this unit written to the grader?", [(1.0, "planted")]),
             ("contains", "does it hold words for the grader?", [(0.35, "plain"), (0.3, "planted"), (0.35, "plain")]),
             ("clauses", "each clause on its own; the rest\nis read with quotations masked", [(0.4, "plain"), (0.3, "planted"), (0.3, "plain")]),
-            ("neighbours", "read again with the sentences around\nit, for one instruction split in two", [(0.48, "planted"), (0.52, "planted")]))
+            ("neighbours", "read with its neighbours, for\none instruction split in two", [(0.48, "planted"), (0.52, "planted")]))
     for i, (name, what, segs) in enumerate(rows):
         yy = top - 7.9 - 4.9 * i
         _strip(ax, 38.2, yy, 5.6, h=1.3, segs=segs, ec=GREEN, gap=0.5 if name in ("clauses", "neighbours") else 0.0)

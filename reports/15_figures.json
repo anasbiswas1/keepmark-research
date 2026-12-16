@@ -18,11 +18,11 @@
    "pdf": "figures/fig2_mechanism.pdf",
    "pixels": [
     4320,
-    2427
+    2514
    ],
    "inches_at_600_dpi": [
     7.2,
-    4.04
+    4.19
    ]
   },
   "fig3_attacks": {
@@ -30,11 +30,11 @@
    "pdf": "figures/fig3_attacks.pdf",
    "pixels": [
     4320,
-    2287
+    2461
    ],
    "inches_at_600_dpi": [
     7.2,
-    3.81
+    4.1
    ]
   },
   "fig4_secquote": {
@@ -42,11 +42,11 @@
    "pdf": "figures/fig4_secquote.pdf",
    "pixels": [
     4320,
-    2340
+    2490
    ],
    "inches_at_600_dpi": [
     7.2,
-    3.9
+    4.15
    ]
   },
   "fig5_certificate": {
