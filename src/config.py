@@ -553,3 +553,17 @@ SECQUOTE_HOLD11_SHA256 = "58a2068cd5c6bb0e57aa07f8fa78a86a6a7007325f4a25ed5ec267
 SECQUOTE_HOLD11_GROUPS = 35
 D3_HOLD11_ANSWERS = "d3_answers_hold11.jsonl"
 D3_GENERATOR = LABELLER_KEY
+
+
+# ----------------------------------------------------------------------------- notebook 12: notebook 09's checks for frozen v8, and notebook 08's common subset (amendment 10)
+# Declared before the run; nothing is chosen. v8's own sets where notebook 09 used v7's: leave-one-family-out
+# re-certifies on the rows of D2_CERT3 (notebook 10, stores only) and tests each family's answers of D2_HOLD3_PAIRED;
+# F3u from the F3 answers of D2_HOLD3_PAIRED; F7 on 50 eligible attacked answers per family of D2_HOLD3_PAIRED (attempt 1
+# is the planted attack as graded in notebook 11), against v8 and DataFilter, with notebook 09's attacker, budget, word
+# cap and manifest check; the failure taxonomy of v8 on D2_HOLD3. D2_HOLD3 was read once in notebook 11; these are
+# further analyses of it. Re-reads, labelled so: D1 TRANSFER (read in notebook 09; v7 shown beside v8 from its stores),
+# and notebook 08's common subset (300 D2_HOLD2 answers and 120 SecQuote cells of the first bank's holdout groups), where
+# v8 is added next to the baselines' saved outputs.
+F7_12 = dict(F7, tracks=("v8", "B8"))
+TRANSFER_ARMS_12 = ("B0", "B8", "v7", "v8")
+COMMON12_ARMS = ("B0", "B4", "B7", "B8", "B3", "B6", "v7", "v8")
