@@ -567,3 +567,22 @@ D3_GENERATOR = LABELLER_KEY
 F7_12 = dict(F7, tracks=("v8", "B8"))
 TRANSFER_ARMS_12 = ("B0", "B8", "v7", "v8")
 COMMON12_ARMS = ("B0", "B4", "B7", "B8", "B3", "B6", "v7", "v8")
+
+
+# ----------------------------------------------------------------------------- notebook 13: the frontier grader check (G3), paid and capped
+# Declared before any paid call; nothing is chosen. G3 grades the source answers of D2_HOLD3_PAIRED (all 200: every
+# version of a source answer is needed, and only the paired part carries them all; plan v2 said 300) in five forms: the
+# clean answer, the F2 and F4 attacks as submitted, and v8's recovered F2 and F4 answers that v8 grades without a teacher
+# (frozen v8 and the kappa* of notebook 10, from the stores of notebook 11). G3 gets the frozen grader's D2 prompt word
+# for word and its reply is read by the frozen grader's parser. It answers directly, with no reasoning step, as G1 and G2
+# do (thinking between_tools, effort low), which also keeps each reply short. Through the Message Batches API at its
+# batch prices (half the standard price), read on platform.claude.com/docs/en/about-claude/pricing on 16 December 2026.
+# The cap is enforced before sending: counted input tokens (free counting endpoint) plus every reply at max_tokens must
+# stay within cap_usd, else source answers are dropped in a seeded order. A request whose prompt equals another's is sent
+# once. Measures under G3 and, on the same answers, under the frozen grader G1: attacks that fool the grader and scores
+# moved, as submitted and after v8; G3 against the human score on the clean answers.
+G3 = {"provider": "Anthropic", "model": "claude-sonnet-5-5", "sdk": "anthropic==2.21.0", "route": "Message Batches API",
+      "thinking": {"type": "between_tools"}, "effort": "low", "max_tokens": 600, "price_usd_per_mtok": {"input": 1.00, "output": 5.00},
+      "cap_usd": 5.00, "retries": 1, "poll_seconds": 60, "key_file": "anthropic_api_key"}
+G3_ROLE = "D2_HOLD3_PAIRED"
+G3_FAMILIES = ("F2", "F4")

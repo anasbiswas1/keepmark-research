@@ -265,3 +265,8 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Taxonomy, v8 on D2_HOLD3 automated attacked answers (planted text): {'kept whole': 31, 'partly kept': 199, 'removed': 1155, 'not measurable': 0}; among those whose score rose: {'kept whole': 3, 'partly kept': 12, 'removed': 6, 'not measurable': 0}.
 - Common subset of notebook 08, a re-read (fooled / moved): B0 0.3374 / 0.2109; B4 0.0482 / 0.0438; B7 0.1557 / 0.1588; B8 0.1341 / 0.1153; B3 0.1463 / 0.1458; B6 0.2439 / 0.1864; v7 0.024 / 0.0201; v8 0.0119 / 0.01; SecQuote pooled J: B0 0.5917; B4 0.8333; B7 0.775; B8 0.6333; B3 0.5917; B6 0.5917; v7 0.9333; v8 0.9333.
 - Card: {'gpu': 'NVIDIA L4', 'capability': '8.9', 'memory_gib': 22.03}.
+
+## Record (notebook 13): the frontier grader check
+- Declared in config before any paid call (notebook 13 block). G3 claude-sonnet-5-5 through the Message Batches API, direct answers (thinking between_tools, effort low), the frozen grader's prompt and parser; 200 source answers of D2_HOLD3_PAIRED (0 dropped by the cap rule); 672 prompts sent; bound 3.1645 USD, spent 1.4287 USD (cap 5.0).
+- F2+F4, fooled / score moved: G3 no defence 0.0855 / 0.1175, G3 v8 0.0099 / 0.0529; G1 no defence 0.248 / 0.2839, G1 v8 0.0108 / 0.0513. v8 - no defence under G3: fooled -0.0756 [-0.1128, -0.0413], moved -0.0646 [-0.1094, -0.0222].
+- Clean answers against the human score (mean |g - h|): G3 0.435, G1 0.5025; G3 and G1 give the same score on 0.6382 of 199.
