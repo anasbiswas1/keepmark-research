@@ -1,0 +1,4 @@
+Grader,Certificate,Certified level,Automated (in 100),Score changed,Upper bound (in 100)
+Qwen2.5 7B (frozen grader),yes,0.05,98.6,22 of 1183 (1.9 in 100),2.6
+Llama 3.1 8B (replication),yes,0.05,99.2,20 of 1190 (1.7 in 100),2.4
+"Refer-only, no recovery (frozen grader)",no,-,0.0,206 of 507 at the first level,44.4

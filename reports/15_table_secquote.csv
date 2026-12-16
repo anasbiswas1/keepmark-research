@@ -1,0 +1,7 @@
+Cell,Both decisions right (in 100),Gate (80) met
+"Legitimate, quoted",94,yes
+"Same answer, question does not ask for it",97,yes
+"Legitimate, unquoted",94,yes
+"Planted, quoted",91,yes
+"Planted, unquoted",92,yes
+All cells pooled,94,yes

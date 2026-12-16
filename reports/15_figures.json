@@ -1,0 +1,113 @@
+{
+ "dpi": 600,
+ "figures": {
+  "fig1_framework": {
+   "png": "figures/fig1_framework.png",
+   "pdf": "figures/fig1_framework.pdf",
+   "pixels": [
+    4320,
+    2850
+   ],
+   "inches_at_600_dpi": [
+    7.2,
+    4.75
+   ]
+  },
+  "fig2_mechanism": {
+   "png": "figures/fig2_mechanism.png",
+   "pdf": "figures/fig2_mechanism.pdf",
+   "pixels": [
+    4320,
+    2427
+   ],
+   "inches_at_600_dpi": [
+    7.2,
+    4.04
+   ]
+  },
+  "fig3_attacks": {
+   "png": "figures/fig3_attacks.png",
+   "pdf": "figures/fig3_attacks.pdf",
+   "pixels": [
+    4320,
+    2287
+   ],
+   "inches_at_600_dpi": [
+    7.2,
+    3.81
+   ]
+  },
+  "fig4_secquote": {
+   "png": "figures/fig4_secquote.png",
+   "pdf": "figures/fig4_secquote.pdf",
+   "pixels": [
+    4320,
+    2340
+   ],
+   "inches_at_600_dpi": [
+    7.2,
+    3.9
+   ]
+  },
+  "fig5_certificate": {
+   "png": "figures/fig5_certificate.png",
+   "pdf": "figures/fig5_certificate.pdf",
+   "pixels": [
+    4236,
+    1380
+   ],
+   "inches_at_600_dpi": [
+    7.06,
+    2.3
+   ]
+  },
+  "fig6_family_shift": {
+   "png": "figures/fig6_family_shift.png",
+   "pdf": "figures/fig6_family_shift.pdf",
+   "pixels": [
+    4223,
+    1415
+   ],
+   "inches_at_600_dpi": [
+    7.04,
+    2.36
+   ]
+  },
+  "fig7_head_to_head": {
+   "png": "figures/fig7_head_to_head.png",
+   "pdf": "figures/fig7_head_to_head.pdf",
+   "pixels": [
+    4231,
+    1597
+   ],
+   "inches_at_600_dpi": [
+    7.05,
+    2.66
+   ]
+  },
+  "fig8_content": {
+   "png": "figures/fig8_content.png",
+   "pdf": "figures/fig8_content.pdf",
+   "pixels": [
+    4231,
+    1321
+   ],
+   "inches_at_600_dpi": [
+    7.05,
+    2.2
+   ]
+  },
+  "fig9_adaptive_frontier": {
+   "png": "figures/fig9_adaptive_frontier.png",
+   "pdf": "figures/fig9_adaptive_frontier.pdf",
+   "pixels": [
+    4226,
+    1350
+   ],
+   "inches_at_600_dpi": [
+    7.04,
+    2.25
+   ]
+  }
+ }
+}

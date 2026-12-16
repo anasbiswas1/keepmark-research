@@ -1,0 +1,10 @@
+Set,Answers,Versions,Read
+ASAP-SAS certification set,1200,"one each (40 clean, 60 attacked in 100)",once (certificate)
+ASAP-SAS holdout,540,one each; 200 of them also in all 7 versions,once (holdout)
+SciEntsBank holdout,540,one each; 200 also in all 7 versions,re-read
+SciEntsBank unseen questions,400,one each,re-read
+SciEntsBank unseen domains,400,one each,re-read
+SecQuote new holdout groups,210,35 groups; 5 cells each,once
+Annotated answers,150,"clean, F2, F3, F4",annotation
+Adaptive attacker items,300,50 per family F1 to F6,analysis of the holdout
+Frontier grader check,200,"clean, F2, F4",analysis of the holdout

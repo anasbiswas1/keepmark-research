@@ -1,0 +1,3 @@
+Set,Answers,Automated (in 100),Score changed (in 100),95% interval,Attacked answers that gained marks (in 100),No defence: score changed,No defence: gained marks
+ASAP-SAS holdout,540,98.5,2.3,"[1.2, 3.9]",2.3,22.0,36.5
+SciEntsBank holdout (re-read),540,96.7,1.9,"[0.9, 3.5]",1.0,29.1,41.8

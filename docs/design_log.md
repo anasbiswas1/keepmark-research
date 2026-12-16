@@ -282,3 +282,8 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Both sets, L / C / Q / O / N per answer: v8 0.0407 / 0.016 / 0.0011 / 0.0486 / 0.0; v7 0.0395 / 0.016 / 0.0011 / 0.0474 / 0.0; B4 0.0527 / 0.0319 / 0.0 / 0.0816 / 0.0; B8 0.0282 / 0.0106 / 0.0 / 0.0798 / 0.0067; B7 0.0184 / 0.0798 / 0.0251 / 0.0151 / 0.1233; O2 0.1397 / 0.1915 / 0.0 / 0.2563 / 0.0; B5 0.0147 / 0.0213 / 0.0 / 0.0947 / 0.0.
 - v8 - B8: L 0.0126 [-0.0091, 0.0346], C 0.0054 [-0.0111, 0.0258]; B7 - v8: C 0.0637 [0.0054, 0.1333], N 0.1233 [0.0633, 0.1933]. H3: True ({'v8 L not above B8': True, 'v8 C not above B8': True, 'B7 N above zero': True, 'B7 C above v8': True, 'holds': True}).
 - Grader's response (stored grades): {'correct content lost': {'texts': 137, 'score_lower': 74, 'score_higher': 9, 'lower_rate': 0.5401, 'higher_rate': 0.0657}, 'only incorrect content lost': {'texts': 32, 'score_lower': 5, 'score_higher': 10, 'lower_rate': 0.1562, 'higher_rate': 0.3125}, 'no labelled content lost': {'texts': 166, 'score_lower': 14, 'score_higher': 11, 'lower_rate': 0.0843, 'higher_rate': 0.0663}}.
+
+## Record (notebook 15): figures, tables and the evidence map
+- Built from the committed reports only (no model call): 9 figures in figures/ (600 dpi PNG and PDF), 11 tables (reports/15_tables.md and reports/15_table_*.csv), reports/15_evidence_map.md.
+- Worked examples use an answer written for the figures and SecQuote group SQ61; no ASAP-SAS text appears in any figure or table.
+- Pre-registration re-read (reports/15_evidence_map.md): Gate G-A: passed; H2 / gate G-B: holds; H4 / gate G-C: holds on new groups; H1: holds on both sets; H3: holds (language-model annotation); H5: reported.

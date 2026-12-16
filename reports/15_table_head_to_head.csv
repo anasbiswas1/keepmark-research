@@ -1,0 +1,11 @@
+Method,ASAP-SAS gained marks,ASAP-SAS score changed,SciEntsBank gained marks,SciEntsBank score changed,Clean answers left as written,SecQuote both right,Correct statements lost
+No defence,37.2,33.5,45.4,44.9,100.0,59,0.0
+Hardened prompt,22.8,29.4,31.8,40.2,100.0,-,0.0
+Guard and refer,23.9,21.8,32.8,32.6,100.0,47,0.0
+Guard sentence removal,19.6,18.9,25.0,26.1,99.5,50,1.5
+Rewriting,14.7,15.5,8.6,8.8,14.0,84,1.8
+DataFilter,13.2,15.4,9.2,10.3,91.5,62,2.8
+PromptArmor,4.5,7.8,8.7,9.7,95.5,75,5.3
+KeepMark,1.6,3.8,1.7,4.0,99.5,94,4.1
+Exact-span oracle,0.0,0.0,0.0,0.0,100.0,99,0.0
+Sentence oracle,2.5,6.2,1.4,6.2,100.0,96,14.0
