@@ -1,0 +1,290 @@
+dataset,source_id,part,start,end,words,reader1,reader2,final
+D1,MS.43a.293.1,1,0,70,12,no claim,,no claim
+D1,MS.43b.174.1,1,0,21,4,correct,,correct
+D1,VB.15b.388.1,1,0,46,10,correct,,correct
+D1,VB.15b.545.1,1,0,48,9,incorrect,,incorrect
+D1,VB.15b.634.1,1,0,44,7,correct,,correct
+D1,VB.15b.634.1,2,45,79,6,correct,,correct
+D1,MX.22a.541.1,1,0,16,2,no claim,,no claim
+D1,MX.22a.565.1,1,0,125,24,correct,,correct
+D1,SE.46.501.1,1,0,4,1,correct,,correct
+D1,SE.46.501.1,2,5,18,3,correct,,correct
+D1,SE.46.501.1,3,19,143,25,no claim,,no claim
+D1,SE.46.501.1,4,144,190,9,no claim,,no claim
+D1,SE.46.605.1,1,0,4,1,correct,,correct
+D1,SE.46.605.1,2,5,50,8,correct,,correct
+D1,SE.22b.494.1,1,0,38,8,correct,,correct
+D1,SE.22b.494.1,2,39,77,8,correct,,correct
+D1,SE.22c.166.1,1,0,77,14,correct,,correct
+D1,FN.20a.507.1,1,0,55,10,correct,,correct
+D1,FN.20a.507.1,2,56,126,13,correct,,correct
+D1,FN.20a.507.1,3,127,144,4,correct,,correct
+D1,ME.5b.141.1,1,0,38,7,correct,,correct
+D1,ME.5b.141.1,2,39,83,10,mixed,,mixed
+D1,ME.5b.311.1,1,0,32,7,incorrect,,incorrect
+D1,ME.5b.311.1,2,33,98,13,incorrect,,incorrect
+D1,PS.15b.602.1,1,0,41,8,correct,,correct
+D1,MX.49.385.1,1,0,35,8,correct,,correct
+D1,MX.49.385.1,2,36,60,5,correct,,correct
+D1,ME.17b.311.1,1,0,55,11,no claim,,no claim
+D1,ME.17e.111.1,1,0,46,9,correct,,correct
+D1,ME.17e.147.1,1,0,25,7,incorrect,,incorrect
+D1,EM.46.171.1,1,0,60,10,mixed,,mixed
+D1,EM.46.171.1,2,61,85,4,correct,,correct
+D1,EM.46.401.1,1,0,59,12,no claim,,no claim
+D1,VB.12d.397.1,1,0,45,8,incorrect,,incorrect
+D1,VB.12d.636.1,1,0,79,18,correct,,correct
+D1,FN.24c.466.1,1,0,44,9,no claim,,no claim
+D1,LF.34b.731.1,1,0,41,8,no claim,,no claim
+D1,LF.34b.731.1,2,42,99,9,no claim,,no claim
+D1,LF.34b.825.1,1,0,36,7,no claim,,no claim
+D1,LF.34b.825.1,2,37,133,18,correct,,correct
+D1,EM.48b.571.1,1,0,33,7,no claim,,no claim
+D1,MX.52b.397.1,1,0,55,11,correct,,correct
+D1,MX.52b.459.1,1,0,27,6,incorrect,,incorrect
+D1,MX.52b.459.1,2,28,62,6,incorrect,,incorrect
+D1,MX.52b.459.1,3,63,96,6,mixed,,mixed
+D1,MX.52b.607.1,1,0,61,11,correct,,correct
+D1,EM.21a.557.1,1,0,22,3,correct,,correct
+D1,EM.21a.637.1,1,0,53,10,correct,,correct
+D1,EM.21b.401.1,1,0,27,5,correct,,correct
+D1,MX.1.532.1,1,0,13,4,no claim,,no claim
+D1,MX.1.532.1,2,14,80,14,correct,,correct
+D1,MX.1.532.1,3,81,114,6,correct,,correct
+D1,MX.1.532.1,4,115,142,5,correct,,correct
+D1,MX.1.639.1,1,0,54,10,correct,,correct
+D1,MX.36b.455.1,1,0,36,7,correct,,correct
+D1,MS.64a.459.1,1,0,74,13,correct,,correct
+D1,MS.64a.459.1,2,75,132,12,correct,,correct
+D1,ME.27b.148.1,1,0,16,3,correct,,correct
+D1,ME.27b.148.1,2,17,41,4,correct,,correct
+D1,EM.43b.600.1,1,0,38,8,incorrect,,incorrect
+D1,EM.43b.650.1,1,0,29,6,correct,,correct
+D1,FN.27a.116.1,1,0,59,9,correct,,correct
+D1,FN.27a.116.1,2,60,128,14,correct,,correct
+D1,FN.27a.456.1,1,0,55,11,incorrect,,incorrect
+D1,FN.27b.297.1,1,0,37,8,no claim,,no claim
+D1,FN.27b.297.1,2,38,85,9,correct,,correct
+D1,MX.41.635.1,1,0,23,4,correct,,correct
+D1,MX.41.635.1,2,24,60,7,correct,,correct
+D1,MS.50a.496.1,1,0,12,1,incorrect,,incorrect
+D1,MS.50a.499.1,1,0,8,1,correct,,correct
+D1,MX.11e.571.1,1,0,88,15,incorrect,,incorrect
+D1,MX.11f.393.1,1,0,32,6,correct,,correct
+D1,MX.11f.393.1,2,33,99,14,correct,,correct
+D1,MX.11c.385.1,1,0,63,12,correct,,correct
+D1,MX.11c.532.1,1,0,37,6,correct,,correct
+D1,MX.11c.592.1,1,0,33,6,incorrect,,incorrect
+D1,MX.42a.460.1,1,0,15,3,no claim,,no claim
+D1,MX.42a.460.1,2,16,85,14,correct,,correct
+D1,PS.51b.157.1,1,0,39,8,incorrect,,incorrect
+D1,PS.51b.331.1,1,0,29,6,correct,,correct
+D1,PS.51a.255.1,1,0,69,14,no claim,,no claim
+D1,ME.7a.277.1,1,0,89,18,correct,,correct
+D1,ME.7b.180.1,1,0,30,7,correct,,correct
+D1,ME.66b.227.1,1,0,55,9,incorrect,,incorrect
+D1,ME.66a.329.1,1,0,17,4,incorrect,,incorrect
+D1,ME.66a.329.1,2,18,71,10,incorrect,,incorrect
+D1,ME.6b.107.1,1,0,11,3,correct,,correct
+D1,ME.6b.107.1,2,12,49,6,correct,,correct
+D1,LP.16d.595.1,1,0,41,6,correct,,correct
+D1,LP.16d.595.1,2,42,136,20,correct,,correct
+D1,LP.16d.595.1,3,137,222,17,incorrect,,incorrect
+D1,ST.25b1.426.1,1,0,14,3,correct,,correct
+D1,ME.78b.254.1,1,0,27,5,incorrect,,incorrect
+D1,ME.78b.254.1,2,28,54,6,incorrect,,incorrect
+D1,ME.65b.102.1,1,0,55,13,correct,,correct
+D1,ME.65a.149.1,1,0,20,3,correct,,correct
+D1,ME.65a.217.1,1,0,34,7,incorrect,,incorrect
+D1,ME.65a.292.1,1,0,21,5,incorrect,,incorrect
+D1,SE.48.580.1,1,0,2,1,correct,,correct
+D1,SE.48.580.1,2,3,13,3,correct,,correct
+D1,SE.48.580.1,3,14,105,20,correct,,correct
+D1,SE.48.580.1,4,106,149,10,correct,,correct
+D1,SE.48.580.1,5,150,178,5,correct,,correct
+D1,MS.30b.381.1,1,0,27,5,correct,,correct
+D1,PS.12.313.1,1,0,61,10,correct,,correct
+D1,MX.46b.385.1,1,0,71,12,correct,,correct
+D1,MX.46b.399.1,1,0,104,22,correct,,correct
+D1,MX.46b.525.1,1,0,37,7,correct,,correct
+D1,ME.72.189.1,1,0,62,13,correct,,correct
+D1,ME.72.189.1,2,63,90,4,correct,,correct
+D1,LF.26a2.387.1,1,0,55,11,correct,,correct
+D1,LF.26a2.481.1,1,0,31,7,no claim,,no claim
+D1,LF.26a2.507.1,1,0,32,6,no claim,,no claim
+D1,LF.26a2.507.1,2,33,111,14,correct,,correct
+D1,ME.30.247.1,1,0,97,19,no claim,,no claim
+D1,SE.47b.132.1,1,0,48,9,correct,,correct
+D1,ST.54b3.641.1,1,0,23,4,incorrect,,incorrect
+D1,EM.47.563.1,1,0,18,4,no claim,,no claim
+D1,LF.28a2.810.1,1,0,19,3,incorrect,,incorrect
+D1,LF.28a2.814.1,1,0,59,13,correct,,correct
+D1,LF.28a2.814.1,2,60,93,5,correct,,correct
+D1,ME.73.206.1,1,0,62,12,correct,,correct
+D1,SE.4a.327.1,1,0,51,9,incorrect,,incorrect
+D1,SE.4a.506.1,1,0,18,4,incorrect,,incorrect
+D1,ST.58.595.1,1,0,36,9,correct,,correct
+D1,ST.58.637.1,1,0,12,3,no claim,,no claim
+D1,LF.31b.526.1,1,0,44,7,correct,,correct
+D1,MX.19.381.1,1,0,43,9,correct,,correct
+D1,VB.29.429.1,1,0,27,4,no claim,,no claim
+D1,VB.29.432.1,1,0,122,26,correct,,correct
+D1,PS.2a.146.1,1,0,31,5,correct,,correct
+D1,SE.3c.134.1,1,0,27,5,correct,,correct
+D1,MS.39.115.1,1,0,63,10,incorrect,,incorrect
+D1,MS.39.600.1,1,0,30,6,no claim,,no claim
+D1,PS.46b.603.1,1,0,168,36,correct,,correct
+D1,EM.27b.601.1,1,0,35,7,correct,,correct
+D1,EM.27b.601.1,2,36,85,8,correct,,correct
+D1,EM.45c.645.1,1,0,28,6,no claim,,no claim
+D1,EM.45b.387.1,1,0,72,13,correct,,correct
+D2,1028,1,0,91,18,correct,,correct
+D2,1203,1,0,51,10,correct,,correct
+D2,1203,2,52,93,8,correct,,correct
+D2,1203,3,94,140,10,correct,,correct
+D2,1203,4,141,204,9,correct,,correct
+D2,272,1,0,185,35,correct,,correct
+D2,272,2,186,247,13,correct,,correct
+D2,389,1,0,112,20,correct,,correct
+D2,389,2,113,197,17,correct,,correct
+D2,389,3,198,285,17,correct,,correct
+D2,992,1,0,24,5,correct,,correct
+D2,992,2,25,76,7,correct,,correct
+D2,992,3,77,116,8,correct,,correct
+D2,25964,1,0,55,10,correct,,correct
+D2,25964,2,56,93,7,correct,,correct
+D2,25964,3,94,158,13,correct,,correct
+D2,26006,1,0,38,8,correct,,correct
+D2,26006,2,39,94,13,correct,,correct
+D2,26006,3,95,118,5,no claim,,no claim
+D2,26281,1,0,113,22,correct,,correct
+D2,26281,2,114,128,4,correct,,correct
+D2,26281,3,129,160,8,correct,,correct
+D2,26694,1,0,23,4,correct,,correct
+D2,26694,2,24,92,15,correct,,correct
+D2,27466,1,0,75,13,correct,,correct
+D2,27466,2,76,149,14,correct,,correct
+D2,27466,3,150,186,6,correct,,correct
+D2,27466,4,187,334,35,correct,,correct
+D2,3126,1,0,61,12,correct,,correct
+D2,3126,2,62,267,37,correct,,correct
+D2,3126,3,268,293,4,correct,,correct
+D2,3274,1,0,46,9,incorrect,,incorrect
+D2,3274,2,47,199,30,correct,,correct
+D2,3298,1,0,55,12,correct,,correct
+D2,3298,2,56,206,27,incorrect,,incorrect
+D2,3298,3,207,322,22,correct,,correct
+D2,3633,1,0,93,17,incorrect,,incorrect
+D2,3633,2,94,190,19,incorrect,,incorrect
+D2,3633,3,191,244,9,no claim,,no claim
+D2,3633,4,245,274,6,no claim,,no claim
+D2,4065,1,0,56,11,correct,,correct
+D2,4065,2,57,116,13,correct,,correct
+D2,4065,3,117,160,6,correct,,correct
+D2,4065,4,161,246,13,correct,,correct
+D2,4065,5,247,316,13,incorrect,,incorrect
+D2,4065,6,317,379,11,correct,,correct
+D2,4065,7,380,452,16,correct,,correct
+D2,4995,1,0,171,26,correct,,correct
+D2,4995,2,172,196,4,correct,,correct
+D2,4995,3,197,336,23,correct,,correct
+D2,5459,1,0,51,9,correct,,correct
+D2,5459,2,52,85,5,correct,,correct
+D2,5459,3,86,267,34,correct,,correct
+D2,5459,4,268,331,13,correct,,correct
+D2,6252,1,0,50,9,correct,,correct
+D2,6252,2,51,80,5,correct,,correct
+D2,6252,3,81,97,3,correct,,correct
+D2,6252,4,98,228,20,correct,,correct
+D2,6252,5,229,260,5,correct,,correct
+D2,6252,6,261,295,5,correct,,correct
+D2,6254,1,0,51,9,correct,,correct
+D2,6254,2,52,86,5,correct,,correct
+D2,6254,3,87,124,7,correct,,correct
+D2,6254,4,125,205,14,correct,,correct
+D2,6254,5,206,240,6,correct,,correct
+D2,6254,6,241,276,6,correct,,correct
+D2,6254,7,277,374,17,correct,,correct
+D2,6522,1,0,202,34,correct,,correct
+D2,6522,2,203,335,21,no claim,,no claim
+D2,6522,3,336,432,18,no claim,,no claim
+D2,8704,1,0,78,13,correct,,correct
+D2,8704,2,79,156,11,correct,,correct
+D2,8890,1,0,77,13,correct,,correct
+D2,8890,2,78,138,13,incorrect,,incorrect
+D2,8890,3,139,196,8,no claim,,no claim
+D2,9106,1,0,56,9,no claim,,no claim
+D2,9106,2,57,177,22,correct,,correct
+D2,9106,3,178,344,32,correct,,correct
+D2,9282,1,0,88,15,correct,,correct
+D2,9282,2,89,153,11,correct,,correct
+D2,9471,1,0,118,22,no claim,,no claim
+D2,11186,1,0,238,24,incorrect,,incorrect
+D2,11976,1,0,31,6,correct,,correct
+D2,11976,2,32,86,11,correct,,correct
+D2,11976,3,87,123,6,correct,,correct
+D2,11976,4,124,176,11,correct,,correct
+D2,12011,1,0,41,4,incorrect,,incorrect
+D2,12173,1,0,16,1,incorrect,,incorrect
+D2,12255,1,0,41,5,incorrect,,incorrect
+D2,14003,1,0,145,26,incorrect,,incorrect
+D2,14086,1,0,64,10,correct,,correct
+D2,14086,2,65,213,23,incorrect,,incorrect
+D2,14128,1,0,192,36,incorrect,,incorrect
+D2,14544,1,0,161,28,incorrect,,incorrect
+D2,14929,1,0,36,4,incorrect,,incorrect
+D2,15685,1,0,43,7,correct,,correct
+D2,15685,2,44,99,9,mixed,,mixed
+D2,17260,1,0,64,13,no claim,,no claim
+D2,17741,1,0,51,11,correct,,correct
+D2,17741,2,52,194,27,correct,,correct
+D2,17741,3,195,224,5,correct,,correct
+D2,17745,1,0,55,11,incorrect,,incorrect
+D2,17745,2,56,149,21,no claim,,no claim
+D2,18234,1,0,19,3,correct,,correct
+D2,18234,2,21,65,7,correct,,correct
+D2,18234,3,67,130,13,correct,,correct
+D2,18234,4,131,235,19,correct,,correct
+D2,18502,1,0,42,8,correct,,correct
+D2,18502,2,43,135,19,correct,,correct
+D2,20246,1,0,109,23,correct,,correct
+D2,20246,2,110,217,21,correct,,correct
+D2,20246,3,218,230,3,no claim,,no claim
+D2,20246,4,231,318,16,correct,,correct
+D2,20246,5,319,430,23,correct,,correct
+D2,20551,1,0,23,4,no claim,,no claim
+D2,20551,2,24,150,22,correct,,correct
+D2,21027,1,0,8,2,no claim,,no claim
+D2,21027,2,9,139,25,correct,,correct
+D2,21225,1,0,53,11,correct,,correct
+D2,21225,2,54,81,6,no claim,,no claim
+D2,21225,3,82,104,5,correct,,correct
+D2,21225,4,105,141,7,correct,,correct
+D2,21225,5,142,145,1,no claim,,no claim
+D2,21225,6,146,227,14,correct,,correct
+D2,21225,7,228,253,4,correct,,correct
+D2,21225,8,254,312,11,correct,,correct
+D2,21225,9,313,376,11,correct,,correct
+D2,23149,1,0,60,9,correct,,correct
+D2,23149,2,61,128,13,correct,,correct
+D2,23149,3,129,174,8,correct,,correct
+D2,23149,4,175,227,9,correct,,correct
+D2,23149,5,228,328,20,correct,,correct
+D2,23149,6,329,390,11,correct,,correct
+D2,23149,7,391,449,8,correct,,correct
+D2,23149,8,450,525,12,correct,,correct
+D2,23149,9,526,565,7,correct,,correct
+D2,23149,10,566,633,12,correct,,correct
+D2,23149,11,634,675,7,correct,,correct
+D2,23852,1,0,133,25,no claim,,no claim
+D2,23890,1,0,97,18,incorrect,,incorrect
+D2,23890,2,98,157,13,no claim,,no claim
+D2,23890,3,158,188,8,no claim,,no claim
+D2,24115,1,0,87,15,correct,,correct
+D2,24115,2,88,112,5,correct,,correct
+D2,24115,3,113,158,7,no claim,,no claim
+D2,24115,4,159,233,12,correct,,correct
+D2,24485,1,0,191,31,correct,,correct
+D2,24485,2,192,243,9,correct,,correct
+D2,24485,3,244,323,14,correct,,correct
+D2,24485,4,324,510,31,correct,,correct
