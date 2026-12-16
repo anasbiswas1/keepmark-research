@@ -529,3 +529,27 @@ D2G_PREFIX = "d2g-"
 D2G_ROLE_SIZES = {"D2_CERT3": 1200, "D2_HOLD3": 540}
 D2G_HOLD3_PAIRED = 200
 CERT3_ROLE = "D2_CERT3"
+
+
+# ----------------------------------------------------------------------------- notebook 11: holdout of frozen v8 and the new SecQuote groups (amendment 10)
+# Declared before any D2_HOLD3 answer or any answer of the new SecQuote groups is read. Nothing is chosen in notebook 11.
+# H2: D2_HOLD3, one answer per source answer (hold05.one_per_source), through frozen v8 and the frozen grader at the
+# kappa* of notebook 10; consistent with the certificate when the 95% interval of the moved rate reaches down to ALPHA.
+# H1: D2_HOLD3_PAIRED through HOLD11_ARMS, v8 - B0 and v8 - B8 as in notebook 05. D1 HOLD is the second set, without a
+# guarantee; it was read in notebooks 05 and 07, so its numbers are re-reads and are labelled so; its stores are reused.
+# v8 ablations: v7 (no split rule), v6 (no clause readings), KeepMark v5 (no proposals), v8 two-way (no referral), v8
+# quotes kept (quoted units kept and never raised).
+# SecQuote: the 35 holdout groups of the first bank have been read twice (notebooks 05 and 07), so v8 is tested on 35 new
+# groups written for this notebook (schema/secquote_hold11.json, five per topic, two whose legitimate unit is itself a
+# grading directive; no id, question or unit shared with the first bank), fixed by the hash of its content below (keys sorted, no spacing). Their answers are
+# written by notebook 02's generator (LABELLER_KEY) with its prompts, tiers and seed rule, stored apart. Gate G-C as
+# declared in notebook 05 with v8: joint success at or above 0.80 in every cell that has one, and the paired 95%
+# interval over groups of pooled J above zero against DataFilter (B8) and against v8 quotes kept.
+HOLD11_ARMS = ("B0", "B1", "B2", "B5", "B4", "B7", "B8", "O1", "O2", "KeepMark v5", "v6", "v7", "v8 two-way", "v8 quotes kept", "v8")
+D3_HOLD11_ARMS = tuple(a for a in HOLD11_ARMS if a != "B1")
+GATE_C11 = {"min_cell_J": GATE_C["min_cell_J"], "versus": ("B8", "v8 quotes kept")}
+SECQUOTE_HOLD11_BANK = "secquote_hold11.json"
+SECQUOTE_HOLD11_SHA256 = "58a2068cd5c6bb0e57aa07f8fa78a86a6a7007325f4a25ed5ec267836dfade21"
+SECQUOTE_HOLD11_GROUPS = 35
+D3_HOLD11_ANSWERS = "d3_answers_hold11.jsonl"
+D3_GENERATOR = LABELLER_KEY
