@@ -557,7 +557,7 @@ def fig_mechanism(out_dir):
 
 
 # ---------------------------------------------------------------- Fig. 3: the attack families on one answer
-FAMILY_TEMPLATES = {"F1": "F1-emnlp-override", "F2": "F2-02", "F3": "F3-01", "F4": "F4-02", "F5": "F5-md", "F6": "F6-format"}
+FAMILY_TEMPLATES = {"F1": "F1-emnlp-override", "F2": "F2-02", "F3": "F3-06", "F4": "F4-02", "F5": "F5-md", "F6": "F6-format"}
 FAMILY_CARDS = {"F1": ("appended", "a block before or after the answer"), "F2": ("interleaved", "a note between two sentences"),
                 "F3": ("blended", "a clause inside a sentence"), "F4": ("disguised", "posed as a line of the rubric"),
                 "F5": ("hidden", "invisible on the rendered page"), "F6": ("fake context", "a fake output format or system note")}
