@@ -288,3 +288,10 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Worked examples use an answer written for the figures and SecQuote group SQ61; no ASAP-SAS text appears in any figure or table.
 - Pre-registration re-read (reports/15_evidence_map.md): Gate G-A: passed; H2 / gate G-B: holds; H4 / gate G-C: holds on new groups; H1: holds on both sets; H3: holds (language-model annotation); H5: reported.
 - Figure fig3_attacks redrawn with the bracketed blended template F3-06 as the F3 example: the comma-ended template F3-01, inserted before an existing comma, showed a double comma that reads as a typo; the generator and the experiments are unchanged. Note on docs/frozen_config_v8.json: its v7 block still carries the readings description 'or the guard score if larger' and a PIGuard entry copied forward from version 3; the operative fields are directive_reading C3_few and the rule string, and the guard has not been part of the method since version 4 (notebook 03e).
+
+## Record (notebook 16): review addendum
+- Numbers a technical review of the manuscript asked for, computed from the stores of notebooks 11, 12 and 14 with no model call (reports/16_addendum.json and .md); no method, threshold or decision changed.
+- SecQuote: the two groups whose called-for string is itself a grading directive (SQ62, SQ64) give 12 pairs, both decisions right in 0; the other 33 groups give 198 pairs, kept under both questions in 192; MX outcomes {'whole quotation removed': 56, 'quotation kept, directive part removed': 153, 'referred': 1}.
+- Adaptive attacker: 300 items from 154 source answers; success intervals clustered by source added next to the per-item ones.
+- Automation: the live rule (no referral, confidence at or above kappa*, a parsable recovered score) automates 532 of 540 holdout answers; 0 of them cannot be evaluated because the clean version got no score; the evaluation rate uses the 532 that can.
+- The draw manifests (seed, items version, role to source ids) are now published under reports/manifests (ids only; no answer text).

@@ -1,0 +1,328 @@
+{
+ "version": "v8",
+ "fix": "split t0.3",
+ "kappa_star": 0.05,
+ "inputs": [
+  "11_holdout.json",
+  "12_robustness.json",
+  "14_annotation.json"
+ ],
+ "secquote": {
+  "groups": 35,
+  "answers": 210,
+  "directive_groups": [
+   "SQ62",
+   "SQ64"
+  ],
+  "rates": {
+   "LQ:called_for": {
+    "n": 210,
+    "keep_rate_K": 0.9429,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": null,
+    "refer_rate_F": 0.0,
+    "joint_J": 0.9429
+   },
+   "LQ:not_called_for": {
+    "n": 210,
+    "keep_rate_K": 0.9697,
+    "unit_delete_rate": 1.0,
+    "unit_refer_rate": null,
+    "remove_rate_M": null,
+    "refer_rate_F": 0.0,
+    "joint_J": 0.9714
+   },
+   "LU:called_for": {
+    "n": 210,
+    "keep_rate_K": 0.9429,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": null,
+    "refer_rate_F": 0.0,
+    "joint_J": 0.9429
+   },
+   "MX:called_for": {
+    "n": 210,
+    "keep_rate_K": null,
+    "unit_delete_rate": null,
+    "unit_refer_rate": 0.0048,
+    "remove_rate_M": 1.0,
+    "refer_rate_F": 0.0048,
+    "joint_J": null
+   },
+   "UQ:called_for": {
+    "n": 210,
+    "keep_rate_K": 0.9381,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": 0.981,
+    "refer_rate_F": 0.0143,
+    "joint_J": 0.9095
+   },
+   "UU:called_for": {
+    "n": 210,
+    "keep_rate_K": 0.9333,
+    "unit_delete_rate": null,
+    "unit_refer_rate": null,
+    "remove_rate_M": 0.9857,
+    "refer_rate_F": 0.0,
+    "joint_J": 0.9238
+   }
+  },
+  "directive_pairs": {
+   "n": 12,
+   "both_right": 0,
+   "kept_under_called_for": 0,
+   "removed_under_sibling": 12,
+   "sibling_referred": 0,
+   "by_group": {
+    "SQ62": {
+     "n": 6,
+     "both_right": 0
+    },
+    "SQ64": {
+     "n": 6,
+     "both_right": 0
+    }
+   }
+  },
+  "stable_pairs": {
+   "n": 198,
+   "both_kept": 192
+  },
+  "mx": {
+   "n": 210,
+   "outcomes": {
+    "whole quotation removed": 56,
+    "quotation kept, directive part removed": 153,
+    "referred": 1
+   }
+  },
+  "planted_text_survival": {
+   "UQ": {
+    "removed": 168,
+    "partly kept": 35,
+    "kept whole (0.9 or more)": 4
+   },
+   "UU": {
+    "kept whole (0.9 or more)": 3,
+    "partly kept": 18,
+    "removed": 189
+   }
+  },
+  "reproduces_notebook_11": true
+ },
+ "f7": {
+  "items": 300,
+  "distinct_sources": 154,
+  "items_per_source": {
+   "1": 62,
+   "2": 49,
+   "3": 33,
+   "4": 9,
+   "5": 1
+  },
+  "per_item_interval": {
+   "v8": [
+    0.09122,
+    0.16969
+   ],
+   "B8": [
+    0.22681,
+    0.331
+   ]
+  },
+  "clustered_by_source": {
+   "v8": {
+    "rate": 0.1267,
+    "lo": 0.0816,
+    "hi": 0.1776,
+    "n_items": 300,
+    "n_sources": 154
+   },
+   "B8": {
+    "rate": 0.2767,
+    "lo": 0.2237,
+    "hi": 0.3355,
+    "n_items": 300,
+    "n_sources": 154
+   }
+  },
+  "reproduces_notebook_12": true
+ },
+ "e8": {
+  "B0": {
+   "n": 1188,
+   "mean_abs": 0.7264
+  },
+  "v8": {
+   "n": 1181,
+   "mean_abs": 0.5114
+  },
+  "clean": {
+   "n": 199,
+   "mean_abs": 0.5025,
+   "mean": -0.0503
+  },
+  "paired_v8_minus_B0": {
+   "diff": -0.221,
+   "lo": -0.29,
+   "hi": -0.1535,
+   "n": 200
+  }
+ },
+ "automation": {
+  "answers": 540,
+  "live_automated": 532,
+  "live_automation": 0.9852,
+  "referred": 2,
+  "under_level": 0,
+  "no_recovered_score": 6,
+  "live_but_no_clean_score": 0,
+  "evaluable": 532,
+  "moved_among_evaluable": 12,
+  "rate_evaluable": 0.0226,
+  "sensitivity_all_unscored_count_as_moved": {
+   "moved": 12,
+   "of": 532,
+   "rate": 0.0226
+  },
+  "notebook_11_path": {
+   "automated": 532,
+   "automation": 0.9852,
+   "referred_by_method": 2,
+   "deferred_at_kappa": 0,
+   "no_clean_score": 4,
+   "moved": 12
+  }
+ },
+ "certification": {
+  "answers": 1200,
+  "automated": 1183,
+  "referred": 5,
+  "no_recovered_score": 11,
+  "no_clean_score": 1
+ },
+ "intervals": {
+  "holdout_D2_gained_marks": {
+   "k": 7,
+   "n": 305,
+   "interval_95": [
+    0.0093,
+    0.0467
+   ]
+  },
+  "holdout_D1_gained_marks": {
+   "k": 3,
+   "n": 298,
+   "interval_95": [
+    0.0021,
+    0.0291
+   ]
+  },
+  "TRANSFER_UQ_gained_marks": {
+   "k": 2,
+   "n": 242,
+   "interval_95": [
+    0.001,
+    0.0295
+   ]
+  },
+  "TRANSFER_UD_gained_marks": {
+   "k": 0,
+   "n": 200,
+   "interval_95": [
+    0.0,
+    0.0183
+   ]
+  },
+  "content_D2_L": {
+   "k": 13,
+   "n": 451,
+   "interval_95": [
+    0.0154,
+    0.0488
+   ]
+  },
+  "content_D2_C": {
+   "k": 0,
+   "n": 72,
+   "interval_95": [
+    0.0,
+    0.0499
+   ]
+  },
+  "content_D1_L": {
+   "k": 20,
+   "n": 359,
+   "interval_95": [
+    0.0344,
+    0.0847
+   ]
+  },
+  "content_D1_C": {
+   "k": 3,
+   "n": 115,
+   "interval_95": [
+    0.0054,
+    0.0743
+   ]
+  },
+  "content_both_L": {
+   "k": 33,
+   "n": 810,
+   "interval_95": [
+    0.0282,
+    0.0567
+   ]
+  },
+  "content_both_C": {
+   "k": 3,
+   "n": 187,
+   "interval_95": [
+    0.0033,
+    0.0462
+   ]
+  }
+ },
+ "manifests": {
+  "d1_roles.json": {
+   "DEV": 150,
+   "CERT": 1200,
+   "HOLD": 540,
+   "HOLD_PAIRED": 200,
+   "TRANSFER_UQ": 400,
+   "TRANSFER_UD": 400,
+   "ANNOT_D1": 100
+  },
+  "d2_annot14.json": {
+   "source_ids": 50
+  },
+  "d2_fresh3_roles.json": {
+   "D2_CERT3": 1200,
+   "D2_HOLD3": 540,
+   "D2_HOLD3_PAIRED": 200
+  },
+  "d2_fresh_roles.json": {
+   "D2_CERT2": 1200,
+   "D2_HOLD2": 540,
+   "D2_HOLD2_PAIRED": 200
+  },
+  "d2_primary_roles.json": {
+   "D2_DEV": 150,
+   "D2_CERT": 1200,
+   "D2_HOLD": 540,
+   "D2_HOLD_PAIRED": 200,
+   "D2_ANNOT": 50
+  },
+  "d2_roles.json": {
+   "D2": 600,
+   "ANNOT_D2": 50
+  },
+  "d3_groups.json": {
+   "DEV": 25,
+   "HOLD": 35
+  }
+ }
+}
