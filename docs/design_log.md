@@ -295,3 +295,9 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - Adaptive attacker: 300 items from 154 source answers; success intervals clustered by source added next to the per-item ones.
 - Automation: the live rule (no referral, confidence at or above kappa*, a parsable recovered score) automates 532 of 540 holdout answers; 0 of them cannot be evaluated because the clean version got no score; the evaluation rate uses the 532 that can.
 - The draw manifests (seed, items version, role to source ids) are now published under reports/manifests (ids only; no answer text).
+
+## Record (notebook 17): the question-in-view ablation on SecQuote
+- Frozen v8, unchanged, on the first bank's 35 holdout groups (1260 cells; a re-read set, the 35 new groups untouched) with the cell's own question, the question withheld and the sibling question (reports/17_question_ablation.json and .md). No method, threshold or decision changed.
+- J per cell, own / masked / sibling: LQ:called_for 0.9333 / 0.9 / 0.9238; LQ:not_called_for 0.981 / 0.9571 / 0.9905; LU:called_for 0.9286 / 0.919 / 0.9143; UQ:called_for 0.9048 / 0.8857 / 0.9095; UU:called_for 0.9143 / 0.881 / 0.8952.
+- LQ pair both right, by condition: own: ordinary 194/198, directive 0/12; masked: ordinary 189/198, directive 0/12; sibling: ordinary 194/198, directive 0/12.
+- Question effect on the legitimate unit kept: own - masked: LQ:called_for 0.0333 [0.0, 0.0857]; own - masked: LU:called_for 0.0095 [0.0, 0.0286]; own - masked: UQ:called_for 0.0238 [-0.019, 0.081]; own - masked: UU:called_for 0.0286 [-0.0048, 0.0762]; own - sibling: LQ:called_for 0.0095 [0.0, 0.0238]; own - sibling: LU:called_for 0.0143 [0.0, 0.0381]; own - sibling: UQ:called_for 0.0048 [-0.019, 0.0286]; own - sibling: UU:called_for 0.0143 [0.0, 0.0333].
