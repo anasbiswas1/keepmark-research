@@ -74,12 +74,15 @@ def test_rich_text():
 
 def test_explanatory_layout(tmp_path):
     P.OVERLAPS.clear()
-    paths = P.fig_framework(tmp_path) + P.fig_mechanism(tmp_path) + P.fig_attacks(tmp_path)
-    assert all(Path(p).exists() for p in paths) and len(paths) == 6
+    paths = P.fig_framework(tmp_path) + P.fig_certification(tmp_path) + P.fig_mechanism(tmp_path) + P.fig_attacks(tmp_path)
+    assert all(Path(p).exists() for p in paths) and len(paths) == 8
     assert not any(P.OVERLAPS.values()), P.OVERLAPS
     from PIL import Image
-    w, h = Image.open(paths[0]).size
-    assert w == round(P.WIDTH * P.DPI)
+    for png in paths[0::2]:
+        w, h = Image.open(png).size
+        assert w == round(P.WIDTH * P.XMAX / 100.0 * P.DPI)                   # the canvas width at the text width
+        assert h / P.DPI * P.PRINTED_WIDTH_IN / (w / P.DPI) <= 8.4             # fits a portrait page with its caption
+    assert P.MIN_FS * P.FONT_SCALE * P.PRINTED_WIDTH_IN / (P.WIDTH * P.XMAX / 100.0) >= 8.0
 
 
 def test_plain_example_text():

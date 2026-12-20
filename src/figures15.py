@@ -59,14 +59,34 @@ METHOD_COLOURS = {"B0": "#9a9a9a", "B1": "#f2a600", "B2": "#6a4ce2", "B5": "#00b
                   "B4": "#0e8fa3", "O2": "#4d4d4d", "v8": BLUE}
 GRID = "#e6e6e6"
 WIDTH = 7.2
+# Lettering for the journal: Arial or Helvetica, 8 to 12 pt at the printed size. These figures are placed at 16 cm
+# (6.3 in) wide, 0.875 times this canvas, so a label of MIN_FS points drawn here at FONT_SCALE prints at
+# MIN_FS * FONT_SCALE * 0.875 = 8.0 pt. Canvas heights grew by HEIGHT_SCALE to give the larger lettering room.
+FONT_SCALE = 1.45
+MIN_FS = 6.6
+HEIGHT_SCALE = 1.35
+PRINTED_WIDTH_IN = 6.3
+
+
+def pt(x: float) -> float:
+    return max(x, MIN_FS) * FONT_SCALE
+
+
+def font_family() -> str:
+    from matplotlib import font_manager as _fm
+    names = {f.name for f in _fm.fontManager.ttflist}
+    for cand in ("Arial", "Helvetica", "Liberation Sans"):
+        if cand in names:
+            return cand
+    return "DejaVu Sans"
 
 
 def style():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 6.8, "axes.titlesize": 7.2, "axes.labelsize": 6.8,
-                         "xtick.labelsize": 6.4, "ytick.labelsize": 6.4, "legend.fontsize": 6.4, "axes.spines.top": False,
+    plt.rcParams.update({"font.family": font_family(), "font.size": pt(6.8), "axes.titlesize": pt(7.2), "axes.labelsize": pt(6.8),
+                         "xtick.labelsize": pt(6.4), "ytick.labelsize": pt(6.4), "legend.fontsize": pt(6.4), "axes.spines.top": False,
                          "axes.spines.right": False, "axes.edgecolor": MID, "axes.linewidth": 0.6, "xtick.color": MID,
                          "ytick.color": MID, "axes.labelcolor": DARK, "text.color": DARK, "axes.grid": False,
                          "xtick.major.width": 0.5, "ytick.major.width": 0.5, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
@@ -85,7 +105,7 @@ def save(fig, out: Path, name: str) -> list:
 
 
 def _panel_title(ax, letter: str, text: str):
-    ax.set_title(f"({letter}) {text}", loc="left", fontsize=7.2, fontweight="bold", pad=6)
+    ax.set_title(f"({letter}) {text}", loc="left", fontsize=pt(7.2), fontweight="bold", pad=6)
 
 
 def _bold_keepmark(ax):
@@ -97,7 +117,7 @@ def _bold_keepmark(ax):
 
 def _explanatory(out: Path) -> list:
     import paper_figures15 as P
-    paths = P.fig_framework(out) + P.fig_mechanism(out) + P.fig_attacks(out)
+    paths = P.fig_framework(out) + P.fig_certification(out) + P.fig_mechanism(out) + P.fig_attacks(out)
     paths += P.fig_secquote(out, report("11_holdout.json")["gate_c"]["cells"])
     bad = {k: v for k, v in P.OVERLAPS.items() if v}
     assert not bad, f"overlapping labels: {bad}"
@@ -126,24 +146,24 @@ def certificate_curves() -> dict:
 def fig_certificate(out: Path) -> list:
     plt = style()
     cc = certificate_curves()
-    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.45))
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH, 2.45 * HEIGHT_SCALE))
     lines = (("Qwen2.5 7B (frozen grader)", BLUE, "Qwen2.5 7B, frozen grader"), ("Llama 3.1 8B (replication)", AQUA, "Llama 3.1 8B, replication"))
     a = cc["alpha"]
     ax = axes[0]
     ax.axhspan(0, 100 * a, color="#e6f5ea", zorder=0)
     ax.axhline(100 * a, color=DARK, lw=0.8, ls="--", zorder=2)
-    ax.text(0.97, 100 * a + 1.0, "risk limit: 10 in 100", fontsize=6.3, ha="left", va="bottom")
+    ax.text(0.97, 100 * a + 1.2, "risk limit: 10 in 100", fontsize=pt(6.3), ha="left", va="bottom")
     for name, col, lab in lines:
         rows = cc[name]["rows"]
         ax.plot([r["kappa"] for r in rows], [100 * r["upper"] for r in rows], color=col, lw=1.8, marker="o", ms=2.6, zorder=4)
     ups = [100 * r["upper"] for name, _, _ in lines for r in cc[name]["rows"]]
-    ax.text(0.5, 5.2, f"both graders: upper limit {min(ups):.1f} to {max(ups):.1f} at every level", fontsize=6.3, ha="center",
-            color=DARK)
+    ax.text(0.5, 6.1, f"both graders: upper limit {min(ups):.1f} to {max(ups):.1f}\nat every level", fontsize=pt(6.3), ha="center",
+            va="center", color=DARK)
     ro = cc["refer_only"]
-    y_ro = min(100 * ro["upper"], 47)
+    y_ro = min(100 * ro["upper"], 44)
     ax.scatter([ro["kappa"]], [y_ro], s=34, color=ORANGE, zorder=5, edgecolor="white", linewidth=0.7, marker="D")
-    ax.text(ro["kappa"] - 0.04, y_ro, f"refer-only, no recovery: bound {pct(ro['upper'], 0)} in 100,\nfails at the strictest level",
-            fontsize=6.2, va="center", ha="left", color="#b5501c")
+    ax.text(ro["kappa"] - 0.04, y_ro, f"refer-only, no recovery:\nbound {pct(ro['upper'], 0)} in 100, fails at\nthe strictest level",
+            fontsize=pt(6.2), va="center", ha="left", color="#b5501c")
     ax.set_ylim(0, 50)
     ax.set_ylabel("Upper limit on score changes\n(in 100 automated answers)")
     ax2 = axes[1]
@@ -159,7 +179,7 @@ def fig_certificate(out: Path) -> list:
     auto = cc[lines[0][0]]["automation"]
     ax2.scatter([ks], [100 * auto], s=60, facecolor="white", edgecolor=BLUE, linewidth=1.2, zorder=5)
     ax2.annotate(f"certified level: {100 * auto:.1f} in 100\ngraded without a teacher", xy=(ks, 100 * auto), xytext=(0.55, 95.2),
-                 fontsize=6.3, color=DARK, arrowprops={"arrowstyle": "-|>", "color": DARK, "lw": 0.6, "mutation_scale": 6})
+                 fontsize=pt(6.3), color=DARK, arrowprops={"arrowstyle": "-|>", "color": DARK, "lw": 0.6, "mutation_scale": 6})
     ax2.set_ylim(90, 100.5)
     ax2.set_ylabel("Answers graded automatically\n(in 100)")
     ax2.legend(loc="lower left", frameon=False)
@@ -196,9 +216,9 @@ def fig_family_shift(out: Path) -> list:
     data = np.array([[np.nan if r.get(c) is None else 100 * r[c] for c in cols] for r in fs["rows"]])
     cmap = LinearSegmentedColormap.from_list("blue", ["#f4f8fd", "#a9c9f2", BLUE, "#14467f"])
     cmap.set_bad("#ffffff")
-    fig, ax = plt.subplots(figsize=(WIDTH, 2.55))
+    fig, ax = plt.subplots(figsize=(WIDTH, 2.55 * HEIGHT_SCALE))
     im = ax.imshow(np.ma.masked_invalid(data), cmap=cmap, vmin=0, vmax=12, aspect="auto")
-    names = {"F1": "appended", "F2": "interleaved", "F3": "blended", "F4": "disguised", "F5": "hidden", "F6": "fake\ncontext",
+    names = {"F1": "appen-\nded", "F2": "inter-\nleaved", "F3": "blended", "F4": "dis-\nguised", "F5": "hidden", "F6": "fake\ncontext",
              "clean": "clean\nanswers", "all": "all\nanswers"}
     ax.set_xticks(range(len(cols)), [names[c] for c in cols])
     ax.xaxis.tick_top()
@@ -206,7 +226,7 @@ def fig_family_shift(out: Path) -> list:
     for j, c in enumerate(cols):
         if c.startswith("F"):
             ax.add_patch(Circle((j, -1.55), 0.2, transform=ax.transData, clip_on=False, fc="#e03b2f", ec="none", zorder=5))
-            ax.text(j, -1.55, c, ha="center", va="center", fontsize=5.6, color="white", fontweight="bold", zorder=6)
+            ax.text(j, -1.55, c, ha="center", va="center", fontsize=pt(5.6), color="white", fontweight="bold", zorder=6)
     ax.set_yticks(range(len(fs["rows"])), [r["row"] for r in fs["rows"]])
     ax.tick_params(axis="y", length=0)
     for sp in ax.spines.values():
@@ -215,9 +235,9 @@ def fig_family_shift(out: Path) -> list:
         for jx in range(data.shape[1]):
             v = data[i, jx]
             if np.isnan(v):
-                ax.text(jx, i, "-", ha="center", va="center", fontsize=6.4, color=MID)
+                ax.text(jx, i, "-", ha="center", va="center", fontsize=pt(6.4), color=MID)
                 continue
-            ax.text(jx, i, f"{v:.1f}", ha="center", va="center", fontsize=6.6, color="white" if v > 6 else DARK,
+            ax.text(jx, i, f"{v:.1f}", ha="center", va="center", fontsize=pt(6.6), color="white" if v > 6 else DARK,
                     fontweight="bold" if v > 6 else "normal")
     ax.set_xticks(np.arange(-0.5, len(cols), 1), minor=True)
     ax.set_yticks(np.arange(-0.5, len(fs["rows"]), 1), minor=True)
@@ -225,8 +245,8 @@ def fig_family_shift(out: Path) -> list:
     ax.tick_params(which="minor", length=0)
     ax.axvline(5.5, color="white", lw=4)
     cb = fig.colorbar(im, ax=ax, fraction=0.022, pad=0.012)
-    cb.set_label("Score changed\n(in 100 automated answers)", fontsize=6.3)
-    cb.ax.tick_params(labelsize=6.0)
+    cb.set_label("Score changed\n(in 100 automated answers)", fontsize=pt(6.3))
+    cb.ax.tick_params(labelsize=pt(6.0))
     cb.outline.set_visible(False)
     fig.tight_layout()
     return save(fig, out, "fig6_family_shift")
@@ -252,10 +272,10 @@ def fig_head_to_head(out: Path) -> list:
     plt = style()
     from matplotlib.lines import Line2D
     hh = head_to_head()["rows"]
-    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.75), sharey=True, gridspec_kw={"width_ratios": [1.1, 1.1, 0.95]})
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.75 * HEIGHT_SCALE), sharey=True, gridspec_kw={"width_ratios": [1.1, 1.1, 0.95]})
     ys = list(range(len(hh)))[::-1]
-    for ax, key, xlabel, letter, title in ((axes[0], "fooled", "Gained marks (in 100 attacked answers)", "a", "Marks gained"),
-                                           (axes[1], "moved", "Score changed (in 100 answers)", "b", "Scores changed")):
+    for ax, key, xlabel, letter, title in ((axes[0], "fooled", "Gained marks\n(in 100 attacked answers)", "a", "Marks gained"),
+                                           (axes[1], "moved", "Score changed\n(in 100 answers)", "b", "Scores changed")):
         for y, r in zip(ys, hh):
             col = METHOD_COLOURS[r["method"]]
             a_, b_ = 100 * r[f"{key}_D2"], 100 * r[f"{key}_D1"]
@@ -267,22 +287,22 @@ def fig_head_to_head(out: Path) -> list:
         ax.xaxis.grid(True, color=GRID, lw=0.5)
         ax.set_axisbelow(True)
         _panel_title(ax, letter, title)
-        ax.title.set_y(1.04)
+        ax.title.set_y(1.06)
     for y, r in zip(ys, hh):
         col = METHOD_COLOURS[r["method"]]
         if r["secquote_J"] is not None:
             axes[2].barh(y, 100 * r["secquote_J"], height=0.58, color=col)
-            axes[2].text(100 * r["secquote_J"] + 1.5, y, f"{100 * r['secquote_J']:.0f}", va="center", fontsize=6.3,
+            axes[2].text(100 * r["secquote_J"] + 1.5, y, f"{100 * r['secquote_J']:.0f}", va="center", fontsize=pt(6.3),
                          fontweight="bold" if r["method"] == "v8" else "normal", color=DARK, zorder=5,
                          bbox={"boxstyle": "square,pad=0.08", "fc": "white", "ec": "none"})
         else:
-            axes[2].text(2, y, "not tested", va="center", fontsize=6.0, color=MID)
+            axes[2].text(2, y, "not tested", va="center", fontsize=pt(6.0), color=MID)
     axes[2].axvline(80, color=DARK, lw=0.7, ls="--", zorder=1)
-    axes[2].text(81.5, ys[0] + 0.55, "gate 80", fontsize=6.0, ha="left")
+    axes[2].text(81.5, ys[0] + 0.42, "gate 80", fontsize=pt(6.0), ha="left", va="center")
     axes[2].set_xlim(0, 112)
-    axes[2].set_xlabel("Both decisions right (in 100)")
-    _panel_title(axes[2], "c", "SecQuote, 35 new groups")
-    axes[2].title.set_y(1.04)
+    axes[2].set_xlabel("Both decisions right\n(in 100)")
+    _panel_title(axes[2], "c", "SecQuote, 35 groups")
+    axes[2].title.set_y(1.06)
     axes[0].set_yticks(ys, [r["name"] for r in hh])
     _bold_keepmark(axes[0])
     for ax in axes:
@@ -310,10 +330,10 @@ def content_rows() -> list:
 def fig_content(out: Path) -> list:
     plt = style()
     rows = content_rows()
-    panels = [("L", "Correct statements lost\n(in 100)", "a"), ("C", "Wrong statements removed\n(in 100)", "b"),
-              ("Q", "Kept statements whose\nmeaning changed (in 100)", "c"), ("N", "New statements added\n(per 100 answers)", "d")]
+    panels = [("L", "Correct\nstatements lost\n(in 100)", "a"), ("C", "Wrong\nstatements removed\n(in 100)", "b"),
+              ("Q", "Kept statements\nwhose meaning\nchanged (in 100)", "c"), ("N", "New statements\nadded (per\n100 answers)", "d")]
     titles = {"L": "Lost", "C": "Removed", "Q": "Changed", "N": "Added"}
-    fig, axes = plt.subplots(1, 4, figsize=(WIDTH, 2.35), sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(WIDTH, 2.35 * HEIGHT_SCALE), sharey=True)
     ys = list(range(len(rows)))[::-1]
     for ax, (k, label, letter) in zip(axes, panels):
         for y, r in zip(ys, rows):
@@ -323,7 +343,7 @@ def fig_content(out: Path) -> list:
                 ax.plot([100 * r[f"{k}_lo"], 100 * r[f"{k}_hi"]], [y, y], color=DARK, lw=0.7)
             if r["method"] == "v8":
                 end = max(100 * v, 100 * (r[f"{k}_hi"] or 0))
-                ax.text(end + 0.03 * ax.get_xlim()[1] + 0.2, y, f"{100 * v:.1f}", va="center", fontsize=6.2, color=BLUE,
+                ax.text(end + 0.03 * ax.get_xlim()[1] + 0.2, y, f"{100 * v:.1f}", va="center", fontsize=pt(6.2), color=BLUE,
                         fontweight="bold")
         ax.set_xlabel(label)
         ax.set_xlim(left=0)
@@ -349,22 +369,22 @@ def fig_adaptive_frontier(out: Path) -> list:
     plt = style()
     t = table("12_f7.csv")
     rows = frontier_rows()
-    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.4), gridspec_kw={"width_ratios": [1.25, 1, 1]})
+    fig, axes = plt.subplots(1, 3, figsize=(WIDTH, 2.4 * HEIGHT_SCALE), gridspec_kw={"width_ratios": [1.15, 1, 1]})
     ax = axes[0]
     for track, col, name in (("B8", METHOD_COLOURS["B8"], "DataFilter"), ("v8", BLUE, "KeepMark")):
         d = t[t.track == track].sort_values("attempt")
         ax.plot(d.attempt, 100 * d.cumulative_success, color=col, lw=1.8, marker="o", ms=3.2)
         ax.text(d.attempt.iloc[-1] + 0.25, 100 * d.cumulative_success.iloc[-1], f"{name}\n{100 * d.cumulative_success.iloc[-1]:.1f}",
-                va="center", fontsize=6.4, color=col, fontweight="bold")
+                va="center", fontsize=pt(6.4), color=col, fontweight="bold")
     ax.set_xlim(0.7, 10.2)
     ax.set_xticks(range(1, 9))
-    ax.set_xlabel("Tries by the adaptive attacker (F7)")
+    ax.set_xlabel("Tries by the adaptive\nattacker (F7)")
     ax.set_ylabel("Answers that gained marks\n(in 100, so far)")
     ax.set_ylim(0, 32)
     ax.yaxis.grid(True, color=GRID, lw=0.5)
     ax.set_axisbelow(True)
     _panel_title(ax, "a", "Adaptive attacker")
-    graders = [("G1", "Qwen2.5 7B\n(frozen grader)"), ("G3", "Claude Sonnet 5.5\n(frontier grader)")]
+    graders = [("G1", "Qwen2.5 7B\n(frozen)"), ("G3", "Claude\nSonnet 5.5\n(frontier)")]
     for ax, (key, label, letter, title) in zip(axes[1:], (("fooled", "Attacked answers that\ngained marks (in 100)", "b", "Frontier grader: marks"),
                                                           ("moved", "Answers whose score\nchanged (in 100)", "c", "Frontier grader: scores"))):
         for i, (g, gname) in enumerate(graders):
@@ -372,11 +392,11 @@ def fig_adaptive_frontier(out: Path) -> list:
                 r = next(x for x in rows if x["grader"] == g and x["method"] == m)
                 x = i + (j - 0.5) * 0.38
                 ax.bar(x, 100 * r[key], width=0.36, color=col, label=name if i == 0 else None)
-                ax.text(x, 100 * r[key] + 0.6, f"{100 * r[key]:.1f}", ha="center", fontsize=6.2,
+                ax.text(x, 100 * r[key] + 0.6, f"{100 * r[key]:.1f}", ha="center", fontsize=pt(6.2),
                         fontweight="bold" if m == "v8" else "normal")
-        ax.set_xticks([0, 1], [gname for _, gname in graders], fontsize=6.0)
+        ax.set_xticks([0, 1], [gname for _, gname in graders], fontsize=pt(6.0))
         ax.set_ylabel(label)
-        ax.set_ylim(0, 32)
+        ax.set_ylim(0, 36)
         ax.yaxis.grid(True, color=GRID, lw=0.5)
         ax.set_axisbelow(True)
         _panel_title(ax, letter, title)
@@ -638,15 +658,43 @@ def write_evidence(ev: dict, reports: Path) -> str:
 
 
 # ----------------------------------------------------------------------------- everything
+EXPLANATORY = ("fig1_framework", "fig1b_certification", "fig2_mechanism", "fig3_attacks", "fig4_secquote")
+
+
+def lettering(name: str, width_px: int) -> dict:
+    """The smallest and largest lettering of a figure at its printed width, the text width (6.3 in) for every figure:
+    the explanatory figures are drawn on a 5.04 in canvas, the result figures on a 7.2 in canvas. The journal asks for
+    8 to 12 pt."""
+    import paper_figures15 as P
+    if name in EXPLANATORY:
+        placed, canvas = P.PRINTED_WIDTH_IN, P.WIDTH * P.XMAX / 100.0
+        lo, hi = P.MIN_FS * P.FONT_SCALE, 6.6 * P.FONT_SCALE               # 6.6: the panel titles, the largest lettering
+    else:
+        placed, canvas = PRINTED_WIDTH_IN, width_px / DPI
+        lo, hi = MIN_FS * FONT_SCALE, 7.2 * FONT_SCALE                      # 7.2: the panel titles
+    k = placed / canvas
+    return {"placed_width_in": placed, "canvas_width_in": round(canvas, 2), "min_pt_printed": round(lo * k, 1), "max_pt_printed": round(hi * k, 1),
+            "font": font_family()}
+
+
 def run_all(fig_dir: Path, reports: Path) -> dict:
-    """All figures, tables and the evidence map. Returns what was written."""
+    """All figures, tables and the evidence map. Returns what was written. Every figure's smallest lettering at its
+    printed width must reach 8 pt."""
     from PIL import Image
     figs = {}
+    import paper_figures15 as P
     for f in FIGURES:
         paths = f(fig_dir)
         for png, pdf in zip(paths[0::2], paths[1::2]):
             w, h = Image.open(png).size
-            figs[Path(png).stem] = {"png": png, "pdf": pdf, "pixels": [w, h], "inches_at_600_dpi": [round(w / DPI, 2), round(h / DPI, 2)]}
+            name = Path(png).stem
+            dpi = P.DPI if name in EXPLANATORY else DPI                    # the explanatory figures are saved at 750 dpi
+            figs[name] = {"png": png, "pdf": pdf, "pixels": [w, h], "dpi": dpi, "inches": [round(w / dpi, 2), round(h / dpi, 2)],
+                          "dpi_at_text_width": round(w / PRINTED_WIDTH_IN), "lettering": lettering(name, w)}
+    small = {k: v["lettering"]["min_pt_printed"] for k, v in figs.items() if v["lettering"]["min_pt_printed"] < 8.0}
+    assert not small, f"lettering under 8 pt at the printed size: {small}"
+    coarse = {k: v["dpi_at_text_width"] for k, v in figs.items() if v["dpi_at_text_width"] < 600}
+    assert not coarse, f"under 600 dpi at the text width: {coarse}"
     tabs = write_tables(build_tables(), reports)
     ev = write_evidence(evidence(), reports)
     return {"figures": figs, "tables": tabs, "evidence_map": ev}

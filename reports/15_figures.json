@@ -1,113 +1,231 @@
 {
  "dpi": 600,
+ "lettering_rule": "Arial or Helvetica, 8 to 12 pt at the printed size (Springer Nature)",
+ "font": "Arial",
+ "explanatory_figures": {
+  "font_scale": 1.3,
+  "min_fs": 5.0,
+  "canvas_width_in": 5.04,
+  "placed_width_in": 6.3,
+  "page": "portrait, text width"
+ },
+ "result_figures": {
+  "font_scale": 1.45,
+  "min_fs": 6.6,
+  "height_scale": 1.35,
+  "placed_width_in": 6.3,
+  "page": "portrait, text width"
+ },
  "figures": {
   "fig1_framework": {
    "png": "figures/fig1_framework.png",
    "pdf": "figures/fig1_framework.pdf",
    "pixels": [
-    4320,
-    2850
+    3780,
+    4482
    ],
-   "inches_at_600_dpi": [
-    7.2,
-    4.75
-   ]
+   "dpi": 750,
+   "inches": [
+    5.04,
+    5.98
+   ],
+   "dpi_at_text_width": 600,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 5.04,
+    "min_pt_printed": 8.1,
+    "max_pt_printed": 10.7,
+    "font": "Arial"
+   }
+  },
+  "fig1b_certification": {
+   "png": "figures/fig1b_certification.png",
+   "pdf": "figures/fig1b_certification.pdf",
+   "pixels": [
+    3780,
+    1868
+   ],
+   "dpi": 750,
+   "inches": [
+    5.04,
+    2.49
+   ],
+   "dpi_at_text_width": 600,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 5.04,
+    "min_pt_printed": 8.1,
+    "max_pt_printed": 10.7,
+    "font": "Arial"
+   }
   },
   "fig2_mechanism": {
    "png": "figures/fig2_mechanism.png",
    "pdf": "figures/fig2_mechanism.pdf",
    "pixels": [
-    4320,
-    2514
+    3780,
+    4393
    ],
-   "inches_at_600_dpi": [
-    7.2,
-    4.19
-   ]
+   "dpi": 750,
+   "inches": [
+    5.04,
+    5.86
+   ],
+   "dpi_at_text_width": 600,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 5.04,
+    "min_pt_printed": 8.1,
+    "max_pt_printed": 10.7,
+    "font": "Arial"
+   }
   },
   "fig3_attacks": {
    "png": "figures/fig3_attacks.png",
    "pdf": "figures/fig3_attacks.pdf",
    "pixels": [
-    4320,
-    2461
+    3780,
+    4681
    ],
-   "inches_at_600_dpi": [
-    7.2,
-    4.1
-   ]
+   "dpi": 750,
+   "inches": [
+    5.04,
+    6.24
+   ],
+   "dpi_at_text_width": 600,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 5.04,
+    "min_pt_printed": 8.1,
+    "max_pt_printed": 10.7,
+    "font": "Arial"
+   }
   },
   "fig4_secquote": {
    "png": "figures/fig4_secquote.png",
    "pdf": "figures/fig4_secquote.pdf",
    "pixels": [
-    4320,
-    2490
+    3780,
+    4761
    ],
-   "inches_at_600_dpi": [
-    7.2,
-    4.15
-   ]
+   "dpi": 750,
+   "inches": [
+    5.04,
+    6.35
+   ],
+   "dpi_at_text_width": 600,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 5.04,
+    "min_pt_printed": 8.1,
+    "max_pt_printed": 10.7,
+    "font": "Arial"
+   }
   },
   "fig5_certificate": {
    "png": "figures/fig5_certificate.png",
    "pdf": "figures/fig5_certificate.pdf",
    "pixels": [
-    4236,
-    1380
+    4130,
+    1836
    ],
-   "inches_at_600_dpi": [
-    7.06,
-    2.3
-   ]
+   "dpi": 600,
+   "inches": [
+    6.88,
+    3.06
+   ],
+   "dpi_at_text_width": 656,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 6.88,
+    "min_pt_printed": 8.8,
+    "max_pt_printed": 9.6,
+    "font": "Arial"
+   }
   },
   "fig6_family_shift": {
    "png": "figures/fig6_family_shift.png",
    "pdf": "figures/fig6_family_shift.pdf",
    "pixels": [
-    4223,
-    1415
+    4183,
+    1899
    ],
-   "inches_at_600_dpi": [
-    7.04,
-    2.36
-   ]
+   "dpi": 600,
+   "inches": [
+    6.97,
+    3.17
+   ],
+   "dpi_at_text_width": 664,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 6.97,
+    "min_pt_printed": 8.6,
+    "max_pt_printed": 9.4,
+    "font": "Arial"
+   }
   },
   "fig7_head_to_head": {
    "png": "figures/fig7_head_to_head.png",
    "pdf": "figures/fig7_head_to_head.pdf",
    "pixels": [
-    4231,
-    1597
+    4258,
+    2122
    ],
-   "inches_at_600_dpi": [
-    7.05,
-    2.66
-   ]
+   "dpi": 600,
+   "inches": [
+    7.1,
+    3.54
+   ],
+   "dpi_at_text_width": 676,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 7.1,
+    "min_pt_printed": 8.5,
+    "max_pt_printed": 9.3,
+    "font": "Arial"
+   }
   },
   "fig8_content": {
    "png": "figures/fig8_content.png",
    "pdf": "figures/fig8_content.pdf",
    "pixels": [
-    4231,
-    1321
+    4177,
+    1738
    ],
-   "inches_at_600_dpi": [
-    7.05,
-    2.2
-   ]
+   "dpi": 600,
+   "inches": [
+    6.96,
+    2.9
+   ],
+   "dpi_at_text_width": 663,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 6.96,
+    "min_pt_printed": 8.7,
+    "max_pt_printed": 9.4,
+    "font": "Arial"
+   }
   },
   "fig9_adaptive_frontier": {
    "png": "figures/fig9_adaptive_frontier.png",
    "pdf": "figures/fig9_adaptive_frontier.pdf",
    "pixels": [
-    4226,
-    1350
+    4458,
+    1786
    ],
-   "inches_at_600_dpi": [
-    7.04,
-    2.25
-   ]
+   "dpi": 600,
+   "inches": [
+    7.43,
+    2.98
+   ],
+   "dpi_at_text_width": 708,
+   "lettering": {
+    "placed_width_in": 6.3,
+    "canvas_width_in": 7.43,
+    "min_pt_printed": 8.1,
+    "max_pt_printed": 8.9,
+    "font": "Arial"
+   }
   }
  }
 }
